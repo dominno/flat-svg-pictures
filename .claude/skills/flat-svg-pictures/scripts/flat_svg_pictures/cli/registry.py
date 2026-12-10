@@ -2,9 +2,23 @@
 add_parser(subparsers) and run(args); import it above `# add-command: imports` and list it above
 `# add-command: commands`."""
 from . import doctor_cmd
+from . import new_object_cmd
+from . import lint_cmd
+from . import scale_check_cmd
+from . import timeline_cmd
+from . import sheet_cmd
+from . import digest_cmd
+from . import capture_cmd
 # add-command: imports
 
 COMMANDS = (
     doctor_cmd,
+    new_object_cmd,
+    lint_cmd,
+    scale_check_cmd,
+    timeline_cmd,
+    sheet_cmd,
+    digest_cmd,
+    capture_cmd,
     # add-command: commands
 )
