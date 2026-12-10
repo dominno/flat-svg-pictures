@@ -64,3 +64,24 @@ def test_the_use_case_asks_each_tool_with_a_minimum_for_its_version():
     with system.use.bound(FakeSystem(tools=tools, versions=old)):
         checks = doctor.run_doctor()
     assert all(check.status != health.OK for check in checks if check.name in config.MIN_TOOL_VERSIONS)
+
+
+class FakeBrowser:
+    def __init__(self, missing):
+        self._missing = missing
+
+    def missing(self):
+        return self._missing
+
+    def capture(self, shot):
+        raise AssertionError('doctor never takes a screenshot')
+
+
+def test_doctor_warns_when_the_optional_browser_is_missing():
+    from flat_svg_pictures.port import browser
+    tools = {name: '/bin/' + name for name in config.REQUIRED_TOOLS + config.OPTIONAL_TOOLS}
+    with system.use.bound(FakeSystem(tools=tools)), browser.use.bound(FakeBrowser('Playwright is not installed')):
+        checks = doctor.run_doctor()
+    assert (checks[-1].status, checks[-1].name) == (health.WARN, 'browser') and health.healthy(checks)
+    with system.use.bound(FakeSystem(tools=tools)), browser.use.bound(FakeBrowser('')):
+        assert doctor.run_doctor()[-1].status == health.OK

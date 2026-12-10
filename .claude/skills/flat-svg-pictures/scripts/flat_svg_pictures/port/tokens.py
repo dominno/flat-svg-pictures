@@ -1,21 +1,19 @@
-"""Port: tokens. The adapter that implements it is bound in cli/wiring.py."""
+"""Port: tokens. The design-token file the colours come from; the adapter is adapters/tokens.py."""
 from __future__ import annotations
 
-from typing import Protocol
+from typing import Dict, Protocol
 
 from ..core.errors import Failed
 from .binding import Slot
 
 
 class TokensUnavailable(Failed):
-    """tokens could not answer; the command line reports it with exit code 1."""
+    """The token file could not be read or holds no colour; the command line reports it with exit code 1."""
 
 
 class Tokens(Protocol):
-    """What the use cases need from tokens: one role, a few methods."""
-
-    def fetch(self, key: str) -> str:  # scaffold: replace this example method with the real operations
-        """Return the value stored under key; raise TokensUnavailable when it cannot."""
+    def load(self, path: str) -> Dict[str, str]:
+        """Colour tokens by name (#rrggbb or #rrggbbaa) from a CSS (custom properties) or JSON file."""
 
 
 use: Slot[Tokens] = Slot('tokens')

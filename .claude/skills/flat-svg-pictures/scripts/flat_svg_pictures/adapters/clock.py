@@ -1,9 +1,9 @@
-"""Adapter for the clock port: the real clock integration lives here and nowhere else."""
+"""Adapter for the clock port: the system clock, in UTC."""
 from __future__ import annotations
 
-from ..port.clock import ClockUnavailable
+from datetime import datetime, timezone
 
 
 class ClockAdapter:
-    def fetch(self, key: str) -> str:  # scaffold: implement the real operations of the port
-        raise ClockUnavailable('ClockAdapter.fetch({!r}) is not implemented yet'.format(key))
+    def now(self) -> str:
+        return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')

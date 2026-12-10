@@ -1,6 +1,38 @@
-"""Use case: timeline. Plain values in, a result out; the outside world only through port slots."""
+"""Use case: timeline. Turn a story timeline spec into CSS: print it, write it, or splice it into an SVG."""
 from __future__ import annotations
 
+import json
+from dataclasses import dataclass
+from typing import List, Optional
 
-def run(target: str) -> str:
-    return 'timeline: ' + target  # scaffold: replace this example with the real use case
+from ..core import timeline as story
+from ..core.errors import Refused
+from ..port import files
+
+
+@dataclass(frozen=True)
+class TimelineResult:
+    name: str
+    duration: float
+    arrivals: List[story.Arrival]
+    stops: int
+    written: str  # the file written, or '' when the CSS is only returned
+    css: str
+
+
+def run(spec_path: str, out: Optional[str], into: Optional[str]) -> TimelineResult:
+    try:
+        spec = json.loads(files.use().read_text(spec_path))
+    except ValueError as problem:
+        raise Refused('{} is not JSON: {}'.format(spec_path, problem))
+    if not isinstance(spec, dict):
+        raise Refused('{} must hold one JSON object'.format(spec_path))
+    plan = story.plan(spec)
+    written = ''
+    if into:
+        files.use().write_text(into, story.splice(files.use().read_text(into), plan.name, plan.css))
+        written = into
+    elif out:
+        files.use().write_text(out, plan.css + '\n')
+        written = out
+    return TimelineResult(plan.name, plan.duration, plan.arrivals, plan.stops, written, plan.css)

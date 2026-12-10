@@ -1,21 +1,37 @@
-"""digest: digest. Parses its options, calls one use case and prints the result."""
+"""digest: record (--write) or check the sha256 manifest of a folder of generated pictures and their inputs."""
 from __future__ import annotations
+
+import os
 
 from ..app import digest
 from . import output
 
 
 def add_parser(subparsers) -> None:
-    parser = subparsers.add_parser('digest', help='digest')  # scaffold: describe the command
-    parser.add_argument('target', help='what the command works on')  # scaffold: the real arguments
-    parser.add_argument('--json', action='store_true', help='print the result as JSON')
+    parser = subparsers.add_parser('digest', help='record or check a sha256 manifest of the .svg, .html and .css '
+                                                  'files in a folder: CURRENT, STALE, CHANGED or MISSING')
+    parser.add_argument('folder', help='the folder of generated files')
+    parser.add_argument('--input', action='append', default=[], help='a file the outputs are made from (tokens, '
+                                                                     'a timeline spec); repeat; with --write')
+    parser.add_argument('--write', action='store_true', help='record the manifest now (otherwise only check it)')
+    parser.add_argument('--manifest', default='digest.json', help='the manifest file name in the folder')
+    parser.add_argument('--json', action='store_true', help='print the report as JSON')
     parser.set_defaults(handler=run)
 
 
 def run(args) -> int:
-    result = digest.run(args.target)
+    folder = os.path.abspath(args.folder)
+    inputs = [os.path.relpath(os.path.abspath(path), folder).replace(os.sep, '/') for path in args.input]
+    report = digest.run(folder, inputs, args.write, args.manifest)
+    ok = report.status == 'CURRENT'
     if args.json:
-        output.emit_json({'ok': True, 'result': result})
+        output.emit_json(dict(output.plain(report), ok=ok))
+    elif args.write:
+        output.emit('digest: recorded {}'.format(os.path.join(folder, args.manifest)))
     else:
-        output.emit(output.text(result))
-    return 0
+        for label, paths in (('input changed', report.stale_inputs), ('output changed', report.changed),
+                             ('missing', report.missing), ('not recorded', report.unlisted)):
+            for path in paths:
+                output.emit('{}: {}'.format(label, path))
+        output.emit('digest: {}'.format(report.status))
+    return 0 if ok else 1

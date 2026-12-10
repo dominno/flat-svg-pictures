@@ -1,0 +1,49 @@
+/* A neutral starter palette for flat-svg-pictures. Copy it into your project and change the values; keep the
+   names, or keep the pattern: a material is <name>, <name>-shade and <name>-light; signs are sign-<kind> plus
+   sign-ink; shadow and veil are the only translucent colours. Material hues stay away from the sign hues, so a
+   colour on a body never reads as a state. */
+:root {
+  /* Materials: base, shade (bottom and right edge), light (one highlight strip). */
+  --steel: #8c9bb0;
+  --steel-shade: #6d7c91;
+  --steel-light: #b7c3d3;
+  --wood: #c99a62;
+  --wood-shade: #a67a45;
+  --wood-light: #e3bf8f;
+  --paper: #eef0f3;
+  --paper-shade: #c9cfd8;
+  --paper-light: #ffffff;
+  --teal: #3fa7a3;
+  --teal-shade: #2b8581;
+  --teal-light: #79cbc7;
+  --plum: #8e6bbf;
+  --plum-shade: #6e4f9d;
+  --plum-light: #b69ce0;
+  --slate: #4a5568;
+  --slate-shade: #343c4b;
+  --slate-light: #6d788c;
+  --rubber: #2f3440;
+  --rubber-shade: #1f232b;
+  --rubber-light: #4a505e;
+
+  /* Signs: the only places these hues appear. */
+  --sign-safe: #2e9e5b;
+  --sign-warning: #f2b233;
+  --sign-prohibit: #d64545;
+  --sign-info: #2f7fd8;
+  --sign-unknown: #8a8f98;
+  --sign-ink: #ffffff;
+
+  /* Zones: wall, floor band and slab edge behind a scene. */
+  --zone-wall: #f3f4f6;
+  --zone-floor: #e4e7ec;
+  --zone-edge: #d5dae1;
+
+  /* Translucent: the contact shadow and the "off" veil. */
+  --shadow: #1d243029;
+  --veil: #ffffffb3;
+
+  /* Captions (live text beside the drawing). */
+  --caption: #1d2430;
+  --caption-muted: #5b6472;
+}

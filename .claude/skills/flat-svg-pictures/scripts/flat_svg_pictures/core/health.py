@@ -54,3 +54,8 @@ def _tool(name: str, facts: Facts, minimum: Optional[Tuple[int, ...]], missing: 
 
 def _dotted(version: Sequence[int]) -> str:
     return '.'.join(str(part) for part in version)
+
+
+def optional(name: str, missing: str, ready: str) -> Check:
+    """A check for an optional extra: warn with what is missing, or ok."""
+    return Check(WARN, name, missing) if missing else Check(OK, name, ready)

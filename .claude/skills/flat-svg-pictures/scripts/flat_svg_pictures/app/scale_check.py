@@ -1,6 +1,11 @@
-"""Use case: scale check. Plain values in, a result out; the outside world only through port slots."""
+"""Use case: scale-check. One scale per class in a view."""
 from __future__ import annotations
 
+import posixpath
 
-def run(target: str) -> str:
-    return 'scale check: ' + target  # scaffold: replace this example with the real use case
+from ..core import scale, svg
+from ..port import files
+
+
+def run(path: str) -> scale.ScaleReport:
+    return scale.check(svg.parse(files.use().read_text(path)), posixpath.basename(path))
