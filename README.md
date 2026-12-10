@@ -1,7 +1,7 @@
 # Flat SVG Pictures
 
 Draws and animates flat vector pictures (icons, object illustrations, explainer infographics, animated diagrams and
-UI pictograms) in one consistent side-view style: rounded bodies in three tones, a flat contact shadow, no outlines,
+UI pictograms) with a side-view diagram profile: rounded bodies in three tones, a flat contact shadow, no outlines,
 colours only from design tokens, state shown by a sign plus a live-text word. Grows a project catalogue of reusable
 objects instead of substituting near misses, composes them at one scale per view with captions outside the drawing,
 and animates them with eased CSS on a story timeline. Verifies with a lint, contact sheets, frame captures and
@@ -14,6 +14,12 @@ The agent starts it when a request matches its description, or you invoke it by 
 ![Four catalogue objects and their states on the contact sheet](examples/renders/catalogue-sheet.png)
 
 ![The example explainer at second 4: the crate has reached the press, which pulses](examples/renders/explainer-at-4.0s.png)
+
+## Style packs for illustrations
+
+The default diagram workflow is unchanged. For layered posters, the installed skill includes Neon Cel and Linen Print. Both use the same helper and distinct art direction and palettes. [View the two example SVGs](examples/posters/README.md) or [write a project-local pack](.claude/skills/flat-svg-pictures/references/style-packs.md).
+
+The short-film path is in the [roadmap](docs/style-and-film-roadmap.md); multi-shot video export is not implemented.
 
 ## What you get
 
@@ -31,7 +37,7 @@ The agent starts it when a request matches its description, or you invoke it by 
   |---|---|
   | `doctor` | checks Python and the optional browser |
   | `new-object` | writes the starting file of one catalogue object (canvas, floor line, origin, states table) |
-  | `lint` | style, motion and object rules: token colours, no outlines, radius by size, flat elements, text in captions, reduced motion, at most 3 Hz, keyframe budget, states |
+  | `lint` | style, motion and object rules; diagram or a poster style pack: token colours, no outlines, radius by size, flat elements, text in captions, reduced motion, at most 3 Hz, keyframe budget, states |
   | `scale-check` | one scale per class in a view |
   | `timeline` | a story timeline spec becomes CSS: arrival times, a travelling token, station reactions, a seamless loop |
   | `sheet` | an HTML contact sheet at 1x and 2x |

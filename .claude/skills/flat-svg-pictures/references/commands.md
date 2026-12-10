@@ -9,7 +9,7 @@ to the current folder.
 | `--version` | Prints `flat-svg-pictures <version>` | no |
 | `doctor [--json]` | Checks the Python version and whether the optional browser for `capture` (Playwright with Chromium) is ready | no |
 | `new-object <name> --dir <folder> --what <text> [--state <s>] [--json]` | Writes the starting file of one catalogue object: the base file with its states table, or one state file on the base file's canvas | writes one new `.svg`; never overwrites |
-| `lint <folder or file> --tokens <file> [--strict] [--json]` | Checks every `.svg` against the style, motion and object rules; exits 1 on an error (with `--strict`, also on a warning) | no |
+| `lint <folder or file> (--tokens <file> or --style <id-or-card>) [--strict] [--json]` | Checks every `.svg` against the style, motion and object rules; exits 1 on an error (with `--strict`, also on a warning) | no |
 | `scale-check <view.svg> [--json]` | Checks that each class of placed object is drawn at one scale and that every `data-s` matches its transform; exits 1 otherwise | no |
 | `timeline <spec.json> [--into <svg> \| --out <css>] [--json]` | Turns a story timeline spec into CSS: arrival times, the travelling token, the station reactions, a seamless loop and reduced motion | writes `--out`, or the marked block of `--into`; otherwise prints |
 | `sheet <folder> [--out <html>] [--title <text>] [--json]` | Writes an HTML contact sheet of every `.svg` under the folder, each at 1x on a floor tint and at 2x on white | writes the sheet (default `<folder>/index.html`) |
@@ -35,6 +35,8 @@ Refused (exit 4): a bad name, an existing file, a state file before its base fil
 a floor line outside the lower half, a material without its tones, a sign without its colours.
 
 ## lint
+
+Use exactly one of `--tokens <file>` (existing diagram mode) and `--style <id-or-card>`. See [style packs](style-packs.md) for poster structure and local cards.
 
 Reads every `.svg` under the folder (hidden folders skipped), or the one file named. Each finding prints as
 `<file>:<line>: <level> [<rule>] <message>`. Rules: `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`,

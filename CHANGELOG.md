@@ -5,6 +5,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Add versioned style cards, two original poster packs and a poster profile with ordered SVG planes.
+  Legacy diagram lint is unchanged. Add reference artwork and a staged roadmap for multi-shot films.
+
 ## 0.1.0 — 2026-12-10
 
 ### Added

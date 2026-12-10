@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200" viewBox="0 0 1000 1200" role="img" data-view="last-tram" aria-labelledby="title description">
+ <title id="title">The last tram</title>
+ <desc id="description">A red tram arrives on a quiet bridge, drawn like a limited-ink transit print.</desc>
+ <style>
+ .label { font-family: system-ui, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 3px; }
+ .hero { font-family: system-ui, sans-serif; font-size: 76px; font-weight: 800; letter-spacing: -3px; }
+ </style>
+ <g data-plane="background" id="plane-background" class="zone">
+  <rect width="1000" height="1200" fill="#F7EBD5"/>
+  <rect x="48" y="46" width="904" height="895" fill="#EBDCC1"/>
+  <rect x="54" y="52" width="892" height="883" fill="#F7EBD5"/>
+  <circle cx="731" cy="320" r="151" fill="#E0AA5F"/>
+  <path d="M56 462 Q175 391 281 449 T507 422 T722 478 T944 456 V775 H56 Z" fill="#EBDCC1"/>
+  <path d="M55 567 L171 502 L224 520 L318 487 L434 545 L503 494 L610 549 L690 488 L768 526 L824 487 L943 539 V848 H55 Z" fill="#B9C9AC"/>
+  <path d="M56 626 L147 570 L215 616 L312 568 L373 629 L451 563 L496 593 L563 559 L630 615 L705 565 L808 626 L943 582 V826 H56 Z" fill="#8AB0A1"/>
+  <path d="M84 591 V535 H103 V508 H124 V531 H142 V562 H168 V592 Z
+           M164 613 V559 H189 V543 H207 V572 H229 V594 H260 V620 Z
+           M271 590 V530 H305 V506 H321 V526 H340 V557 H367 V591 Z
+           M746 606 V544 H767 V526 H785 V552 H809 V563 H821 V606 Z
+           M824 600 V549 H848 V505 H869 V536 H900 V568 H922 V609 Z" fill="#417F7A"/>
+  <path d="M55 718 L495 660 L945 756 V933 H55 Z" fill="#8AB0A1"/>
+  <path d="M56 765 C205 735 290 755 397 768 L943 836 V934 H56 Z" fill="#B9C9AC"/>
+  <path d="M73 864 L387 815 L414 820 L115 882 Z M574 888 L944 903 V915 L553 902 Z" fill="#EBDCC1"/>
+  <path d="M95 339 Q150 315 215 322 Q166 323 133 340 Z M172 376 Q230 348 282 361 Q224 360 207 376 Z M844 423 Q875 401 916 409 Q886 413 870 423 Z" fill="#EBDCC1"/>
+ </g>
+ <g data-plane="subject" id="plane-subject">
+  <g id="bridge">
+   <path d="M55 723 L677 589 L944 650 V688 L676 638 L55 789 Z" fill="#263638"/>
+   <path d="M55 743 L677 604 L943 661 V672 L677 623 L55 768 Z" fill="#496264"/>
+   <path d="M132 767 L182 750 V933 H132 Z M764 651 L807 663 V934 H764 Z" fill="#263638"/>
+   <path d="M183 756 L205 748 V933 H183 Z M807 664 L828 668 V934 H807 Z" fill="#496264"/>
+   <path d="M54 730 L689 570 L943 632 V636 L689 578 L54 739 Z" fill="#E0AA5F"/>
+   <path d="M54 711 L682 547 L944 613 V619 L682 555 L54 719 Z" fill="#263638"/>
+   <path d="M103 702 L103 718 L107 717 V700 Z M145 691 V709 L149 708 V690 Z M187 680 V697 L191 696 V679 Z
+            M223 669 V688 L227 687 V668 Z M263 658 V676 L267 675 V657 Z M309 648 V665 L313 664 V647 Z
+            M758 568 V588 L762 589 V570 Z M803 580 V598 L806 599 V581 Z M847 591 V609 L850 610 V592 Z
+            M890 602 V619 L894 620 V604 Z M932 612 V630 L936 631 V613 Z" fill="#263638"/>
+  </g>
+  <g id="tram-body">
+   <path d="M201 490 L623 410 Q650 402 685 419 L758 460 Q776 470 784 501 L794 579 Q793 603 765 614 L693 636 Q663 644 641 637 L204 706 Q180 708 171 687 L158 537 Q158 503 201 490 Z" fill="#263638"/>
+   <path d="M190 489 L609 402 Q650 392 679 409 L756 453 L771 482 L645 535 L167 554 L158 537 Q157 504 190 489 Z" fill="#DA7955"/>
+   <path d="M177 525 L615 438 L645 451 L662 615 L193 690 L180 674 Z" fill="#B44934"/>
+   <path d="M194 523 L615 441 L633 451 L639 486 L200 579 Z" fill="#E0AA5F"/>
+   <path d="M192 578 L637 486 L643 504 L196 596 Z M198 625 L649 539 L653 550 L201 640 Z" fill="#DA7955"/>
+   <path d="M649 449 L754 457 Q769 471 776 499 L785 573 Q788 594 759 607 L677 632 Z" fill="#B44934"/>
+   <path d="M648 453 L754 462 L766 483 L771 515 L659 539 Z" fill="#263638"/>
+   <path d="M662 469 L744 477 L756 491 L758 508 L668 525 Z" fill="#8AB0A1"/>
+   <path d="M671 471 L700 473 L682 522 L668 525 Z M714 474 L736 476 L720 515 L701 519 Z" fill="#B9C9AC"/>
+   <path d="M697 560 L774 543 L778 555 L701 574 Z M681 604 L779 579 L776 593 L687 618 Z" fill="#DA7955"/>
+   <path d="M215 530 L269 519 L273 551 L218 562 Z M279 517 L337 505 L339 536 L282 549 Z M347 503 L409 490 L412 521 L350 535 Z
+            M420 488 L486 474 L490 506 L423 520 Z M497 471 L554 460 L559 491 L500 503 Z M565 458 L614 448 L622 479 L569 490 Z" fill="#263638"/>
+   <path d="M220 532 L265 522 L267 544 L223 554 Z M285 519 L331 509 L333 530 L287 541 Z M354 505 L404 494 L407 515 L356 527 Z
+            M427 489 L482 478 L485 499 L429 512 Z M504 473 L551 463 L555 485 L507 495 Z M572 460 L610 452 L617 474 L575 484 Z" fill="#8AB0A1"/>
+   <path d="M318 544 L363 534 L371 645 L331 653 Z M507 505 L549 496 L557 612 L515 620 Z" fill="#496264"/>
+   <path d="M323 548 L341 544 L346 645 L334 648 Z M344 543 L359 539 L367 642 L350 645 Z
+            M513 509 L530 505 L537 615 L519 618 Z M533 505 L546 502 L552 610 L540 613 Z" fill="#B44934"/>
+   <path d="M199 689 L650 611 L668 626 L640 641 L198 708 Z" fill="#496264"/>
+   <ellipse cx="273" cy="690" rx="28" ry="24" fill="#263638"/>
+   <ellipse cx="273" cy="690" rx="13" ry="12" fill="#496264"/>
+   <ellipse cx="580" cy="642" rx="27" ry="24" fill="#263638"/>
+   <ellipse cx="580" cy="642" rx="12" ry="11" fill="#496264"/>
+   <circle cx="757" cy="548" r="14" fill="#263638"/>
+   <circle cx="757" cy="547" r="9" fill="#E0AA5F"/>
+   <circle cx="756" cy="545" r="4" fill="#F7EBD5"/>
+   <path d="M503 428 L523 391 L472 358 L561 342 L559 347 L482 360 L529 389 L513 425 Z" fill="#263638"/>
+   <path d="M56 410 L944 283 V287 L56 415 Z" fill="#496264"/>
+  </g>
+ </g>
+ <g data-plane="foreground" id="plane-foreground">
+  <path d="M56 858 Q83 829 126 816 Q103 833 98 844 Q133 844 146 864 Q104 858 82 891 L56 904 Z" fill="#417F7A"/>
+  <path d="M943 887 Q927 847 891 818 Q932 830 944 855 Z M944 935 H865 Q880 900 930 881 Q904 905 899 919 Q922 921 944 912 Z" fill="#417F7A"/>
+  <path d="M801 167 Q823 154 838 166 Q861 153 877 164 Q857 162 838 175 Q823 164 801 167 Z
+           M751 195 Q765 186 777 193 Q792 183 803 191 Q789 190 777 200 Q767 191 751 195 Z" fill="#263638"/>
+ </g>
+ <g class="captions">
+  <text x="54" y="982" class="label" fill="#417F7A">CITY STUDIES / 02</text>
+  <text x="48" y="1098" class="hero" fill="#263638">The last tram</text>
+  <text x="54" y="1155" class="label" fill="#B44934">LINEN PRINT / FLAT SVG PICTURES</text>
+ </g>
+</svg>

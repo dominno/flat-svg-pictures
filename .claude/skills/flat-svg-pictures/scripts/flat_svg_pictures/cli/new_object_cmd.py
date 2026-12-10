@@ -5,10 +5,9 @@ import os
 
 from ..app import new_object
 from . import output
+from .assets import ASSETS
 
-# The starter palette that ships with the skill: <skill>/assets/tokens.css.
-STARTER_TOKENS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
-    os.path.abspath(__file__))))), 'assets', 'tokens.css')
+STARTER_TOKENS = str(ASSETS / 'tokens.css')
 
 
 def add_parser(subparsers) -> None:

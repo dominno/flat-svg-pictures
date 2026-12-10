@@ -1,6 +1,6 @@
 ---
 name: flat-svg-pictures
-description: "Draws and animates flat vector pictures (icons, object illustrations, explainer infographics, animated diagrams and UI pictograms) in one consistent side-view style: rounded bodies in three tones, a flat contact shadow, no outlines, colours only from design tokens, state shown by a sign plus a live-text word. Grows a project catalogue of reusable objects (one file per object, fixed canvas and floor line, state table, review sheet) instead of substituting near misses, composes them at one scale per view with captions outside the drawing, and animates them with eased CSS on a story timeline (arrivals, reactions, seamless loops, reduced motion, at most 3 Hz). Verifies with a lint, contact sheets, frame captures and digests. Use when a project needs icons, pictures, an icon set or animated SVGs, when a diagram is too text-heavy, or when existing graphics differ in style, scale or colour."
+description: "Draws editable flat SVG diagrams, objects and layered illustrations. Use the diagram profile for reusable icons, states and short CSS explainers; use style packs for posters, characters and scenes. Checks palette, geometry, layout and motion, then reviews rendered examples. Use for code-native vector artwork and lightweight SVG animation, not full film rendering or raster image generation."
 license: MIT
 compatibility: Claude Code or Codex with Python 3.9+ (standard library only). Playwright with Chromium is optional (frame captures).
 ---
@@ -17,6 +17,15 @@ in `references/`; every command and option is in [commands](references/commands.
 The output is plain SVG with inline CSS: no script, no fonts, no external references, so a picture works in an `<img>`,
 in Markdown and inline in HTML. The helper never draws for you: you write the SVG, the helper scaffolds, checks,
 times and records it.
+
+## Choose the profile
+
+- **Diagram:** for catalogued objects, indicators and explainers. Follow the workflow below and keep using
+  `lint --tokens <palette>`.
+- **Poster:** for a character, illustration or cover. Choose an original [style pack](references/style-packs.md)
+  and follow its layered workflow. Draw one style frame, run `lint --style <id-or-card> --strict`, and inspect the
+  rendered image before adding motion. Do not apply the diagram's shared floor or one-scale rule to this profile.
+  A layered SVG is not a finished multi-shot film.
 
 ## 0. Check the environment
 

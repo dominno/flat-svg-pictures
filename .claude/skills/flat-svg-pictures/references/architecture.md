@@ -24,6 +24,8 @@ The package root holds only the version (`__init__.py`) and `__main__.py` **(tes
 
 ## This helper
 
+Style cards are data parsed in `core/style_card.py`. The application loads a card and its sibling palette through the existing Files and Tokens ports. The poster policy composes with the shared lint rules; neither the renderer nor any style-specific code lives in the core.
+
 | Layer | Modules |
 |---|---|
 | `core/` | `svg.py` (a small strict SVG reader), `colors.py` (colours and tokens), `css.py` (rules, `@keyframes`, animations), `lint.py` with `lint_style.py`, `lint_motion.py` and `lint_objects.py`, `findings.py`, `objects.py` and `signs.py` (the object scaffold), `scale.py`, `timeline.py`, `sheet.py`, `digest.py`, `capture.py` (the `Shot` to take), `markup.py` (escaping), `health.py`, `config.py` (every limit and rule value), `errors.py` |
