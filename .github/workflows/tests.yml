@@ -1,0 +1,88 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest supported Python, then the current one on every operating system.
+          - os: ubuntu-24.04
+            python-version: "3.9"
+          - os: ubuntu-latest
+            python-version: "3.15"
+          - os: macos-latest
+            python-version: "3.15"
+          - os: windows-latest
+            python-version: "3.15"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true  # the current Python may still be a release candidate on the runners
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+
+  types:
+    name: Type check
+    # The typed port slots let the type checker compare every adapter with its port's Protocol.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+          allow-prereleases: true
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m mypy .claude/skills/flat-svg-pictures/scripts
+
+  skills-install:
+    name: Install with the Skills CLI
+    # ubuntu-24.04: the newest runner that still has every Python the skill supports.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.9"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+      - name: Discover, install and run the skill in a scratch project
+        shell: bash
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/flat-svg-pictures.XXXXXX")
+          export HOME="$work/home" NPM_CONFIG_CACHE="$work/npm-cache" NPM_CONFIG_IGNORE_SCRIPTS=true DISABLE_TELEMETRY=1
+          mkdir -p "$HOME" "$work/project"
+          cd "$work/project"
+          git init -q
+          npx --yes skills@1.9.0 add "$GITHUB_WORKSPACE" --list | grep -E '(^|[^[:alnum:]-])flat-svg-pictures([^[:alnum:]-]|$)'
+          npx --yes skills@1.9.0 add "$GITHUB_WORKSPACE" --skill flat-svg-pictures --agent claude-code --agent codex --yes
+          installed=.claude/skills/flat-svg-pictures
+          # The whole skill folder is installed, identical to the source.
+          diff -r "$GITHUB_WORKSPACE/$installed" "$installed"
+          python "$installed/scripts/flat-svg-pictures.py" --version
+          python "$installed/scripts/flat-svg-pictures.py" doctor

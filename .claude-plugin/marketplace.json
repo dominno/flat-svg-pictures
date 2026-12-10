@@ -1,0 +1,14 @@
+{
+  "name": "flat-svg-pictures",
+  "owner": {
+    "name": "Dominik Szopa"
+  },
+  "description": "Draws and animates flat vector pictures (icons, object illustrations, explainer infographics, animated diagrams and UI pictograms) in one consistent side-view style: rounded bodies in three tones, a flat contact shadow, no outlines, colours only from design tokens, state shown by a sign plus a live-text word. Grows a project catalogue of reusable objects (one file per object, fixed canvas and floor line, state table, review sheet) instead of substituting near misses, composes them at one scale per view with captions outside the drawing, and animates them with eased CSS on a story timeline (arrivals, reactions, seamless loops, reduced motion, at most 3 Hz). Verifies with a lint, contact sheets, frame captures and digests. Use when a project needs icons, pictures, an icon set or animated SVGs, when a diagram is too text-heavy, or when existing graphics differ in style, scale or colour.",
+  "plugins": [
+    {
+      "name": "flat-svg-pictures",
+      "source": "./",
+      "description": "Draws and animates flat vector pictures (icons, object illustrations, explainer infographics, animated diagrams and UI pictograms) in one consistent side-view style: rounded bodies in three tones, a flat contact shadow, no outlines, colours only from design tokens, state shown by a sign plus a live-text word. Grows a project catalogue of reusable objects (one file per object, fixed canvas and floor line, state table, review sheet) instead of substituting near misses, composes them at one scale per view with captions outside the drawing, and animates them with eased CSS on a story timeline (arrivals, reactions, seamless loops, reduced motion, at most 3 Hz). Verifies with a lint, contact sheets, frame captures and digests. Use when a project needs icons, pictures, an icon set or animated SVGs, when a diagram is too text-heavy, or when existing graphics differ in style, scale or colour."
+    }
+  ]
+}

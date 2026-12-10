@@ -1,0 +1,4 @@
+# Test dependencies only; the skill itself needs nothing beyond the Python standard library.
+pytest==8.4.2
+# The type checker that CI runs over the helper; it needs Python 3.10 or later to run.
+mypy==2.4.1; python_version >= "3.10"

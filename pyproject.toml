@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flat-svg-pictures"
+dynamic = ["version"]
+description = "Draws and animates flat vector pictures (icons, object illustrations, explainer infographics, animated diagrams and UI pictograms) in one consistent side-view style: rounded bodies in three tones, a flat contact shadow, no outlines, colours only from design tokens, state shown by a sign plus a..."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dominik Szopa" }]
+dependencies = []
+
+[project.scripts]
+flat-svg-pictures = "flat_svg_pictures.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dominno/flat-svg-pictures"
+Issues = "https://github.com/dominno/flat-svg-pictures/issues"
+
+# The package lives inside the agent skill folder, so the skill ships the same code the console script runs.
+[tool.setuptools.packages.find]
+where = [".claude/skills/flat-svg-pictures/scripts"]
+include = ["flat_svg_pictures", "flat_svg_pictures.*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "flat_svg_pictures.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,6 @@
+# Codex skill metadata. allow_implicit_invocation mirrors `disable-model-invocation` in SKILL.md for Claude Code.
+interface:
+  display_name: "Flat SVG Pictures"
+  short_description: "Draws and animates flat vector pictures (icons, object..."
+policy:
+  allow_implicit_invocation: true

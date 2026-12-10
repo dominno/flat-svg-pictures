@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # A new pytest major can drop the oldest Python this skill supports: update it by hand with the CI matrix.
+      - dependency-name: pytest
+        update-types: ["version-update:semver-major"]
