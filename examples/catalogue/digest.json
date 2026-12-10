@@ -1,0 +1,44 @@
+{
+  "files": {
+    "crate.svg": {
+      "bytes": 1107,
+      "sha256": "0e50a3949e2f2b9115ae8e02bfeae99dcfa6f68d9a768c7fc444ecd23de9df71"
+    },
+    "gear--working.svg": {
+      "bytes": 2158,
+      "sha256": "8be3c1956f07e437f4e9ced9207ee33df900a05dec90aae2012fe5650a8f0712"
+    },
+    "gear.svg": {
+      "bytes": 2202,
+      "sha256": "dfabf863ddf6ae81f593c4882c3d1f5cdb3684971b23215bb2e0d8dba09ecc37"
+    },
+    "index.html": {
+      "bytes": 3027,
+      "sha256": "2e0253ef01165b886298847d8d45faa3bca8418316ecf03471310ba2273a7347"
+    },
+    "lamp--blocked.svg": {
+      "bytes": 1385,
+      "sha256": "78d91da707203c27eff9f6587d0e60785b8837819f0fbdc0313828e6db1ff219"
+    },
+    "lamp--working.svg": {
+      "bytes": 1411,
+      "sha256": "93465373b33cb6818a0696be431e6ca661a012dc69da7df70979c44afb2ebc47"
+    },
+    "lamp.svg": {
+      "bytes": 1392,
+      "sha256": "b27fa99201e8d8968e08cb7ed17c4f8058c3b2054d1d4b2896aabec9e9211f7a"
+    },
+    "robot--working.svg": {
+      "bytes": 2118,
+      "sha256": "1c33e6ebc83944f52eb17ae7361dd4a1851ca7c4eb34198f3da567b6d49d67c7"
+    },
+    "robot.svg": {
+      "bytes": 2192,
+      "sha256": "aa152a4bebe58c8ad7cb614b30f670e958b67060e1754db0cde80fc082d414df"
+    }
+  },
+  "generated": "2026-12-10T20:24:25Z",
+  "inputs": {
+    "../../.claude/skills/flat-svg-pictures/assets/tokens.css": "28bc1d15ad549fc8bec79b6752655e655f376e9a3800fd752d6b8669fc500ecb"
+  }
+}

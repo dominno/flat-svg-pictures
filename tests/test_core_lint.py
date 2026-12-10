@@ -74,6 +74,13 @@ def test_radius_follows_the_shorter_side_on_screen():
     assert rules(picture(pill + scaled)) == []
 
 
+def test_a_placed_object_is_judged_at_its_catalogue_size():
+    placed = ('<g data-class="robot" data-s="1.5" transform="scale(1.5)">'
+              '<rect width="40" height="12" rx="6" fill="#c8a165"/></g>')
+    assert rules(picture(placed)) == []
+    assert 'radius' in rules(picture(placed.replace(' data-class="robot" data-s="1.5"', '')))
+
+
 def test_text_is_allowed_only_in_the_captions_of_a_view():
     caption = '<g class="captions"><text x="1" y="9">label</text></g>'
     assert rules(picture(caption, ' data-view="v"')) == []

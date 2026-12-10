@@ -1,0 +1,10 @@
+{
+  "name": "line",
+  "duration": 9,
+  "still_at": "press",
+  "stations": [
+    {"id": "load", "x": 236, "y": 228, "dwell": 1.0, "react": "bob"},
+    {"id": "press", "x": 480, "y": 228, "dwell": 1.4, "react": "pulse"},
+    {"id": "done", "x": 706, "y": 228, "dwell": 1.4, "react": "appear"}
+  ]
+}

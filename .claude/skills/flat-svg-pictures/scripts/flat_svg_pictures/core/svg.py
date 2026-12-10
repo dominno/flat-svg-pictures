@@ -139,6 +139,19 @@ def total_scale(element: Element) -> float:
     return factor
 
 
+def scale_in_object(element: Element) -> float:
+    """The scale the element is drawn at inside its placed object: like total_scale, but stopping below the nearest
+    ancestor (or self) marked with data-class, whose placement scale belongs to the view, not to the drawing."""
+    if 'data-class' in element.attrs:
+        return 1.0
+    factor = own_scale(element)
+    for parent in ancestors(element):
+        if 'data-class' in parent.attrs:
+            break
+        factor *= own_scale(parent)
+    return factor
+
+
 def number(text: Optional[str], default: float = 0.0) -> float:
     """A length attribute as a number (a px unit allowed); default when absent or not a number."""
     if text is None:

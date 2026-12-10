@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="robot" data-state="idle" data-floor="88" data-origin="48">
+  <title>Robot</title>
+  <desc>A small wheeled robot with one arm that carries out tasks.</desc>
+  <metadata>{"states": {"idle": {"moves": false, "sign": "", "look": "still, arm down"}, "working": {"moves": true, "sign": "", "look": "waves its arm: 0.8 s per stroke, eased"}, "blocked": {"moves": false, "sign": "prohibit", "look": "still, prohibit sign"}, "unknown": {"moves": false, "sign": "unknown", "look": "grey body on hatching, unknown sign"}}}</metadata>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="27" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="16" y="51" width="14" height="6" rx="3" fill="#6d7c91"/>
+    <rect x="24" y="76" width="48" height="12" rx="6" fill="#2f3440"/>
+    <circle cx="31" cy="82" r="3.5" fill="#4a505e"/><circle cx="43.7" cy="82" r="3.5" fill="#4a505e"/><circle cx="52.3" cy="82" r="3.5" fill="#4a505e"/><circle cx="65" cy="82" r="3.5" fill="#4a505e"/>
+    <rect x="28" y="46" width="40" height="32" rx="6" fill="#2b8581"/>
+    <rect x="28" y="46" width="40" height="29" rx="6" fill="#3fa7a3"/>
+    <rect x="32" y="49" width="32" height="3" rx="1.5" fill="#79cbc7"/>
+    <rect x="38" y="58" width="20" height="9" rx="4.5" fill="#2b8581"/>
+    <circle cx="43" cy="62.5" r="2" fill="#79cbc7"/><circle cx="53" cy="62.5" r="2" fill="#8e6bbf"/>
+    <rect x="44" y="41" width="8" height="6" rx="3" fill="#6d7c91"/>
+    <rect x="46.5" y="8" width="3" height="12" rx="1.5" fill="#8c9bb0"/>
+    <circle cx="48" cy="7" r="3.5" fill="#8e6bbf"/>
+    <rect x="30" y="18" width="36" height="26" rx="4" fill="#2b8581"/>
+    <rect x="30" y="18" width="36" height="23" rx="4" fill="#3fa7a3"/>
+    <rect x="34" y="21" width="28" height="3" rx="1.5" fill="#79cbc7"/>
+    <rect x="35" y="26" width="26" height="12" rx="6" fill="#343c4b"/>
+    <circle cx="42" cy="32" r="2.5" fill="#ffffff"/><circle cx="54" cy="32" r="2.5" fill="#ffffff"/>
+    <g class="arm"><rect x="64" y="51" width="18" height="6" rx="3" fill="#8c9bb0"/><circle cx="83" cy="54" r="4.5" fill="#6d7c91"/></g>
+  </g>
+</svg>

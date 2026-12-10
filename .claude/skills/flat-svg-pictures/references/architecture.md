@@ -22,6 +22,19 @@ guard rail, not a proof.
 The package root holds only the version (`__init__.py`) and `__main__.py` **(tested)**. Dependencies point inward:
 `cli -> app -> core, port` and `adapters -> port -> core` **(tested, including imports inside functions)**.
 
+## This helper
+
+| Layer | Modules |
+|---|---|
+| `core/` | `svg.py` (a small strict SVG reader), `colors.py` (colours and tokens), `css.py` (rules, `@keyframes`, animations), `lint.py` with `lint_style.py`, `lint_motion.py` and `lint_objects.py`, `findings.py`, `objects.py` and `signs.py` (the object scaffold), `scale.py`, `timeline.py`, `sheet.py`, `digest.py`, `capture.py` (the `Shot` to take), `markup.py` (escaping), `health.py`, `config.py` (every limit and rule value), `errors.py` |
+| `port/` | `files` (read, write and list files), `tokens` (load a token file), `browser` (optional: say what is missing, take a shot), `clock` (now, for manifests only), `system` (doctor's machine facts) |
+| `adapters/` | `files.py` (the local file system), `tokens.py` (reads the file, parses it with `core.colors`), `browser.py` (Playwright with Chromium, imported inside its methods), `clock.py` (UTC), `local_system.py`, `process.py` |
+| `app/` | one use case per command: `doctor`, `new_object`, `lint`, `scale_check`, `timeline`, `sheet`, `digest`, `capture` |
+| `cli/` | one `<name>_cmd.py` per command, listed in `registry.py`; `wiring.py` binds the five ports |
+
+The clock reaches only the `generated` field of a digest manifest, so the same sources always give the same picture
+bytes. The browser is optional: without it `capture` fails with a "not run" message and `doctor` warns.
+
 ## Rules
 
 - **Hexagonal.** `core/` and `app/` import only pure standard library modules from an allowlist, by their exact

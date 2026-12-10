@@ -1,0 +1,13 @@
+{
+  "files": {
+    "line.svg": {
+      "bytes": 8448,
+      "sha256": "98fb762dc46aa6e5193f781a2ae785d71d712d07b0fbfbec58df118d8061065d"
+    }
+  },
+  "generated": "2026-12-10T20:29:44Z",
+  "inputs": {
+    "../../.claude/skills/flat-svg-pictures/assets/tokens.css": "28bc1d15ad549fc8bec79b6752655e655f376e9a3800fd752d6b8669fc500ecb",
+    "line.timeline.json": "a020107d5e49795a20835fccc4831f2769e57e82cc918a621ba294ebbecb0ad5"
+  }
+}

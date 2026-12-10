@@ -18,7 +18,9 @@ offline and needs no account.
 
 ## Project rules
 
-- Python 3.9+ standard library only at run time; `pytest` and `mypy` only for tests.
+- Python 3.9+ standard library only at run time; `pytest` and `mypy` only for tests. The optional browser adapter
+  imports Playwright inside its methods: without it `capture` reports "not run" and the real-browser tests skip;
+  install Playwright and Chromium yourself to run them.
 - Everything the skill needs at run time stays in [`.claude/skills/flat-svg-pictures/`](.claude/skills/flat-svg-pictures/README.md):
   installers copy that folder alone. Files outside it (this guide, the README, `tests/`, `.github/`) are for the
   repository only. `.agents/skills/flat-svg-pictures` is a relative symlink to it for Codex; do not replace it with a copy.

@@ -37,6 +37,8 @@ def test_svg_scale_of_reads_scale_from_transforms():
     rect = root.children[0].children[0].children[0]
     assert svg.own_scale(root.children[0]) == 0.5
     assert svg.total_scale(rect) == pytest.approx(1.0)
+    marked = svg.parse('<svg><g data-class="a" transform="scale(3)"><g transform="scale(0.5)"><rect/></g></g></svg>')
+    assert svg.scale_in_object(marked.children[0].children[0].children[0]) == 0.5
 
 
 @pytest.mark.parametrize('value,expected', [

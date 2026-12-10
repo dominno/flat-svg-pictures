@@ -30,3 +30,9 @@ version = { attr = "flat_svg_pictures.__version__" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# The optional browser adapter imports Playwright inside its methods; neither the skill nor the tests need it
+# installed (capture then reports "not run" and the browser tests skip), so the type checker may not find it.
+[[tool.mypy.overrides]]
+module = ["playwright", "playwright.*"]
+ignore_missing_imports = true

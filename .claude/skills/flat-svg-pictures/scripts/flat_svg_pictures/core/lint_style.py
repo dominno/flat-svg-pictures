@@ -83,7 +83,7 @@ def _paints(element: svg.Element) -> Dict[str, str]:
 def _radius(path: str, rect: svg.Element) -> List[Finding]:
     if any(svg.inside_class(rect, name) for name in (config.ZONE, config.SHADOW, config.SIGN, config.CAPTIONS)):
         return []
-    scale = abs(svg.total_scale(rect))
+    scale = abs(svg.scale_in_object(rect))
     side = min(svg.number(rect.attrs.get('width')), svg.number(rect.attrs.get('height'))) * scale
     radius = svg.number(rect.attrs.get('rx', rect.attrs.get('ry'))) * scale
     expected = expected_radius(side)
