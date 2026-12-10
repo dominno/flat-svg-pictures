@@ -19,6 +19,8 @@ The agent starts it when a request matches its description, or you invoke it by 
 
 The default diagram workflow is unchanged. For layered posters, the installed skill includes Neon Cel and Linen Print. Both use the same helper and distinct art direction and palettes. [View the two example SVGs](examples/posters/README.md) or [write a project-local pack](.claude/skills/flat-svg-pictures/references/style-packs.md).
 
+For a recurring character start with a model sheet and a separate [visual review](.claude/skills/flat-svg-pictures/references/visual-review.md). The CLI does not treat lint as approval.
+
 The short-film path is in the [roadmap](docs/style-and-film-roadmap.md); multi-shot video export is not implemented.
 
 ## What you get

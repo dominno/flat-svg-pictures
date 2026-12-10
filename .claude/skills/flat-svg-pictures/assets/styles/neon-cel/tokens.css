@@ -48,3 +48,8 @@
   --paper: #F6E3C8;
   --paper-muted: #A9B7BA;
 }
+/* Neutral study plane, iris white and restrained stage contrast. */
+:root {
+  --model-stage: #EBDCC1;
+  --model-eye: #FFEFDC;
+}

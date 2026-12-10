@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "reviewer": "",
+  "note": "",
+  "sha256": {
+    "frame.svg": "98b944c37c659850c58110f3a51fbdbc388b7afc3c02a540a725f9893ba4ea27",
+    "preview.png": "3aa3f2d7acb6dc35ac0bde9a518bb91ff7706a6b4523038a64ada27e61d0ed6a",
+    "thumbnail.png": "c67e4b597c65208708a6cd96d1ec2e0d8c0632c64b114caa15cf605efd31e19c"
+  }
+}

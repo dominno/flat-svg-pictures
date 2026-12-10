@@ -5,6 +5,8 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Separate visual review from structural lint: add a hash-bound review draft/check and an original unapproved Neon Cel model study.
+
 - Add versioned style cards, two original poster packs and a poster profile with ordered SVG planes.
   Legacy diagram lint is unchanged. Add reference artwork and a staged roadmap for multi-shot films.
 

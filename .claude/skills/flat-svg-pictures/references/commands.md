@@ -15,6 +15,7 @@ to the current folder.
 | `sheet <folder> [--out <html>] [--title <text>] [--json]` | Writes an HTML contact sheet of every `.svg` under the folder, each at 1x on a floor tint and at 2x on white | writes the sheet (default `<folder>/index.html`) |
 | `digest <folder> [--input <file>]... [--write] [--json]` | With `--write`, records the sha256 of the folder's `.svg`, `.html` and `.css` files and of the inputs; without, reports CURRENT, STALE, CHANGED or MISSING (exit 1 unless CURRENT) | with `--write`, writes `<folder>/digest.json` |
 | `capture <file> --out <png> [--at <s>] [--scale <k>] [--reduced-motion] [--json]` | Writes a PNG of an `.svg` or `.html` file with every animation paused at `--at` seconds; needs Playwright with Chromium, else exits 1 with "not run" | writes the PNG |
+| `review <folder> [--draft] [--json]` | Create a review draft or check the exact SVG and previews against a human verdict. | writes a fresh draft only with `--draft` |
 <!-- add-command: rows -->
 
 ## new-object
@@ -81,6 +82,10 @@ changes the manifest's file name. `--json` prints `status`, `stale_inputs`, `cha
 
 `FLAT_SVG_PICTURES_CHROMIUM` may name a Chromium or `headless_shell` binary to use instead of Playwright's own
 download. Without Playwright or a browser it exits 1 with `not run: ...` and the install command.
+
+## review
+
+See [visual review](visual-review.md). Without `--draft` only unchanged, approved evidence exits 0. Draft, rejected or stale exits 1. Invalid records or duplicate drafts exit 4. The CLI does not grant approval.
 
 ## Exit codes
 

@@ -14,5 +14,6 @@ the edge that faces a visible source. Use the skin palette directly instead of t
 - **Motion, if requested:** move the city planes before animating the face. Keep the shape of the face unchanged
   unless the design explicitly requires a different pose. Motion export is not provided by this style card.
 
+For a new character, start on a neutral stage and use the [visual review guide](../../../references/visual-review.md).
 From the skill folder, run `python3 scripts/flat-svg-pictures.py lint <poster.svg> --style neon-cel --strict`. Then
 compare a rendered PNG at full size and narrow width. The lint does not grade anatomy or continuity.

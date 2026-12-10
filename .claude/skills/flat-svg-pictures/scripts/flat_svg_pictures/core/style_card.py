@@ -1,11 +1,10 @@
 """Versioned style metadata. No file access and no per-style code."""
 
-import json
 import re
 from dataclasses import dataclass
-from typing import Dict, List, Tuple
 
 from .errors import Refused
+from . import json_object
 
 DIAGRAM = 'diagram'
 POSTER = 'poster'
@@ -28,11 +27,8 @@ def is_style_id(value: str) -> bool:
 
 
 def parse(text: str) -> StyleCard:
-    try:
-        raw = json.loads(text, object_pairs_hook=_unique)
-    except ValueError as problem:
-        raise Refused('style card is not valid JSON: {}'.format(problem)) from problem
-    if not isinstance(raw, dict) or set(raw) != _FIELDS:
+    raw = json_object.read(text, 'style card')
+    if set(raw) != _FIELDS:
         raise Refused('style card fields must be exactly: {}'.format(', '.join(sorted(_FIELDS))))
     if type(raw['schema_version']) is not int or raw['schema_version'] != 1:
         raise Refused('style card schema_version must be 1')
@@ -46,12 +42,3 @@ def parse(text: str) -> StyleCard:
     if not _TOKEN_FILE.fullmatch(tokens):
         raise Refused('tokens must name a .css or .json file beside the style card, without a path')
     return StyleCard(ident, title, profile, tokens)
-
-
-def _unique(items: List[Tuple[str, object]]) -> Dict[str, object]:
-    result = {}
-    for key, value in items:
-        if key in result:
-            raise ValueError('duplicate field: {}'.format(key))
-        result[key] = value
-    return result

@@ -34,8 +34,8 @@ extensions or generate geometry. New pack data needs no registration or rules in
 
 ## Poster contract
 
-1. Decide the subject, dominant lighting and framing. For a recurring character, outline the stable visual details and
-   draw two different angles before writing the film's shot list.
+1. Start with a value thumbnail and an undistracted head study; for a recurring character use a model sheet. Follow
+   the [visual direction workflow](visual-review.md) before committing to a frame.
 2. Draw a reference frame in SVG. Give its root a non-empty `data-view`. Use these top-level groups, in paint order:
    `<g data-plane="background">`, `<g data-plane="subject">`, `<g data-plane="foreground">`.
    Background and subject require vector shapes; foreground may be empty. Captions are a separate top-level
@@ -44,7 +44,7 @@ extensions or generate geometry. New pack data needs no registration or rules in
    rejects missing, duplicate, nested and misordered planes and art outside a plane.
 4. Render at full size and about 375 px wide. Review silhouette, lighting consistency, face/prop continuity and
    typography manually, or have a reviewer compare the renders. Structural lint is not approval of the image.
-   Inspect a different second composition before calling the style reusable.
+   Before using a frame in motion, require a matching [visual review record](visual-review.md#record-the-exact-reviewed-version).
 5. Deliver the editable SVG and a PNG preview. The current CLI supports single-view CSS animations already
    described in [animation](animation.md); it does not yet orchestrate a multi-shot movie.
 

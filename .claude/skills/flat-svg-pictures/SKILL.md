@@ -25,7 +25,7 @@ times and records it.
 - **Poster:** for a character, illustration or cover. Choose an original [style pack](references/style-packs.md)
   and follow its layered workflow. Draw one style frame, run `lint --style <id-or-card> --strict`, and inspect the
   rendered image before adding motion. Do not apply the diagram's shared floor or one-scale rule to this profile.
-  A layered SVG is not a finished multi-shot film.
+  Separate a green lint from visual approval: start with a value sketch and follow the [review workflow](references/visual-review.md).
 
 ## 0. Check the environment
 
