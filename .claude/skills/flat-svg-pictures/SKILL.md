@@ -1,6 +1,6 @@
 ---
 name: flat-svg-pictures
-description: "Draws and animates flat vector pictures (icons, object illustrations, explainer infographics, animated diagrams and UI pictograms) in one consistent side-view style: rounded bodies in three tones, a flat contact shadow, no outlines, colours only from design tokens, state shown by a sign plus a live-text word. Grows a project catalogue of reusable objects (one file per object, fixed canvas and floor line, state table, review sheet) instead of substituting near misses, composes them at one scale per view with captions outside the drawing, and animates them with eased CSS on a story timeline (arrivals, reactions, seamless loops, reduced motion, at most 3 Hz). Verifies with a lint, contact sheets, frame captures and digests. Use when a project needs icons, pictures, an icon set or animated SVGs, when a diagram is too text-heavy, or when existing graphics differ in style, scale or colour."
+description: "Draws and animates flat vector pictures (icons, object illustrations, explainer infographics, animated diagrams and UI pictograms) in a default side-view style or one of eleven named styles (drafting, sketchnote, whiteboard, cutaway, metro map, isometric, paper cut, silkscreen…). Default style: rounded bodies in three tones, a flat contact shadow, no outlines, colours only from design tokens, state shown by a sign plus a live-text word. Grows a project catalogue of reusable objects (one file per object, fixed canvas and floor line, state table, review sheet) instead of substituting near misses, composes them at one scale per view with captions outside the drawing, and animates them with eased CSS on a story timeline (arrivals, reactions, seamless loops, reduced motion, at most 3 Hz). Verifies with a lint, contact sheets, frame captures and digests. Use when a project needs icons, pictures, an icon set or animated SVGs, when a diagram is too text-heavy, or when graphics differ in style, scale or colour."
 license: MIT
 compatibility: Claude Code or Codex with Python 3.9+ (standard library only). Playwright with Chromium is optional (frame captures).
 ---
@@ -23,9 +23,13 @@ material tokens; see [Isometric family](references/style.md#isometric-family).
 Style packs are data profiles for `lint`: `--style <slug>` selects `<skill>/styles/<slug>/pack.json`; the default
 `flat` pack keeps the current side-view rules. `lint --list-styles` lists installed profiles and
 `lint --explain <rule>` shows the selected pack's advice. An optional root `data-style` must match `--style`.
-Only `flat` ships publicly today; the `_test-` packs are test-only fixtures. Print plates and generated paper are
-described in [Print family](references/style.md#print-family); pack fields and limits are in
-[style packs](styles/README.md). `doctor` validates installed packs.
+Twelve styles ship: `flat` (the default) and eleven named ones in four families: ink (`drafting`, `sketchnote`,
+`whiteboard`, `night-board`, `line-cutaway`, `transit-map`), iso (`iso-diorama`), flat (`pictogram`, `paper-cut`,
+`assembly-line`) and print (`silkscreen`). Pick one by the content it serves (the table in
+[style packs](styles/README.md)), read its `styles/<slug>/STYLE.md` before drawing, and lint with `--style <slug>
+--tokens styles/<slug>/tokens.css`. Print plates and generated paper are in [Print family](references/style.md#print-family).
+To add a style, follow [Making a new style](references/making-a-style.md). `doctor` validates installed packs; the
+`_test-` packs are test-only fixtures.
 
 ## 0. Check the environment
 

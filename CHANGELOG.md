@@ -5,6 +5,20 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Added
+- Style packs: `lint --style <slug>` checks a picture against `styles/<slug>/pack.json` (colour roles, line weights,
+  limits, rules on or off, pitfalls shown by `lint --explain`); `lint --list-styles`; `doctor` validates every pack.
+  Today's rules are the default `flat` pack, with unchanged findings.
+- Families beyond flat: `ink` (`stroke` command for seeded hand-drawn lines, stroke-order `draw` reveals),
+  `iso` (`iso` command for depth-sorted boxes, prisms, cylinders and stacks) and `print` (ink plates, misregistration,
+  `paper` command).
+- Verification: `capture --range`, `strip` contact strips, `look` measures (contrast between touching fills,
+  coverage, margins, loop closure, blank frames), a caption reading-time rule, and timeline camera keyframes with
+  per-pack camera grammar.
+- Eleven named styles, each with `STYLE.md`, tokens and a proof picture in `examples/styles`: drafting, sketchnote,
+  whiteboard, night-board, line-cutaway, transit-map, iso-diorama, pictogram, paper-cut, assembly-line, silkscreen.
+- `references/making-a-style.md`: the method for adding a new style.
+
 ## 0.1.0 — 2026-12-10
 
 ### Added

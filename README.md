@@ -20,6 +20,11 @@ The agent starts it when a request matches its description, or you invoke it by 
 - **A method** in [`SKILL.md`](.claude/skills/flat-svg-pictures/SKILL.md): settle the palette, find the mechanism,
   list the objects (use, improve or new), draw what is missing into the catalogue, compose at one scale per view,
   animate on a story timeline, verify on a ladder of checks, report what was and was not checked.
+- **Twelve styles** as data packs ([table](.claude/skills/flat-svg-pictures/styles/README.md)): the default flat
+  side view plus drafting, sketchnote, whiteboard, night-board, line-cutaway, transit-map, iso-diorama, pictogram,
+  paper-cut, assembly-line and silkscreen, each with its own `STYLE.md`, tokens and a proof picture in
+  [`examples/styles`](examples/styles). [Making a new style](.claude/skills/flat-svg-pictures/references/making-a-style.md)
+  is the method for adding one.
 - **References** for the details: [style](.claude/skills/flat-svg-pictures/references/style.md),
   [objects](.claude/skills/flat-svg-pictures/references/objects.md),
   [animation](.claude/skills/flat-svg-pictures/references/animation.md),
