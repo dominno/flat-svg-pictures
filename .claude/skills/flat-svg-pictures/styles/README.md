@@ -31,6 +31,8 @@ limits and pitfalls are immutable too. JSON lists become tuples or a frozenset, 
 | `max_accents` | nonnegative integer or `null`, `null` | Maximum distinct used colours from the role named `accent`; `null` leaves it unlimited. |
 | `allow` | list of feature names, `[]` | Families admitted beyond the flat restrictions; see below. Duplicate names are errors. |
 | `weights` | list of positive numbers, `[]` | Allowed stroke widths in px. Body strokes require both `allow: ["stroke"]` and a nonempty width list. Sign strokes remain exempt from the body restriction. |
+| `read_rate` | positive finite number, `3` | Caption reading speed in words/s. |
+| `read_pad` | nonnegative finite number, `0.6` | Extra caption reading time in seconds; zero is allowed. |
 | `limits` | object, `{}` | Numeric limits below; omitted members use their defaults. |
 | `rules` | object, `{}` | Known rule ids mapped to JSON `true` or `false`. Omitted rules are enabled. |
 | `pitfalls` | list, `[]` | Advice records with exactly `id`, `symptom`, `cause`, `fix`, all nonempty strings. `id` is a registered rule id. Advice never changes lint logic. |
@@ -80,7 +82,10 @@ count declarations even in unused selectors or definitions. The original flat ch
 
 `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`, `text`, `steps`, `reduced-motion`, `rate`, `linear`,
 `budget`, `keyframes`, `transform`, `states`, `style`, `features`, `roles`, `accents`, `inks`, `text-size`,
-`weights`, `ink-order`, `draw-ids`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`. `weights`, `ink-order` and
+`weights`, `ink-order`, `draw-ids`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`, `readtime`. `readtime` checks
+timeline caption holds against `max(1.8, words / read_rate + read_pad)` seconds, excluding fades; it skips static
+pictures. See [Caption reading time](../references/animation.md#caption-reading-time) for the source contract.
+`weights`, `ink-order` and
 `draw-ids` apply only to family `ink`: allowed widths (including signs), linked ground fills before outlines, and
 normalized reveal targets; see [Ink family](../references/style.md#ink-family) and
 [Drawing on](../references/animation.md#drawing-on). The four `iso-` rules run only for `family: iso`; their
@@ -124,6 +129,7 @@ These are the advice records shipped in `flat/pack.json` and returned by `lint -
 | `registration` | The ink plates have no visible offset. | A plate translation is missing or outside the pack range. | Give each plate a nonzero translate(x y) within the registration limits. |
 | `plates-per-area` | Three inks cover the same area. | Too many plate geometries intersect. | Cut back one plate so at most two inks cover each sampled point. |
 | `knockout` | A knockout still overprints earlier ink. | The knockout geometry intersects an earlier plate. | Cut a gap in earlier plates or move the knockout clear of them. |
+| `readtime` | A caption disappears before it can be read. | Its fully opaque hold is shorter than the pack's reading time. | Reveal it earlier or fade it out later, or shorten the caption. |
 
 ## Print-specific source contract
 

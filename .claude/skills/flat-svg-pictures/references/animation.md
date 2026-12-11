@@ -16,6 +16,7 @@ HTML alike, and a browser can pause it at any moment for a frame capture.
 | Budget | At most 16 stops per `@keyframes` and 12 `@keyframes` per file. | lint: budget |
 | Defined names | Every animation names a `@keyframes` that exists. | lint: keyframes |
 | Labels never move | Captions stay where they are. | your look |
+| Time to read | A revealed caption stays fully visible for `max(1.8, words / read_rate + read_pad)` seconds. | lint: readtime |
 
 ## Moving parts in place
 
@@ -98,6 +99,36 @@ It writes everything between `/* timeline:<name> begin */` and `/* timeline:<nam
 - **The reaction class goes inside the placement**, on a group with no transform of its own.
 - An `appear` reaction fits a lamp that lights, a sign that shows, a tick that lands: draw the "after" layer over the
   "before" layer and give the after layer the class.
+
+### Caption reading time
+
+When a timeline reveals a caption, give each caption a `<text id="...">` inside `class="captions"`. Put the
+reaction class on that text or a wrapper. A multiline caption can use `<tspan>` children in the same text element.
+For example, `<g class="captions"><text id="done-caption" class="line-at-done">Ready to ship</text></g>`
+uses the `done` station's `appear` reaction without moving the label.
+
+`lint` reads the timeline plan's emitted opacity keyframes and animation duration from the SVG; it needs no
+separate spec file or browser. The hold starts when opacity reaches 1 and ends when the fade-out begins.
+Neither fade counts. For `appear`, that means arrival + fade through the timeline's `end`, rather than the
+station's dwell. Adjacent fully opaque intervals merge; separate reveals are checked individually and their
+times are never added. A reveal that only peaks at opacity 1 has a zero-second hold.
+
+The required hold is `max(1.8, words / read_rate + read_pad)` seconds. Packs set the top-level fields `read_rate`
+(positive words/s, default 3) and `read_pad` (nonnegative seconds, default 0.6); the 1.8 s minimum is fixed.
+Words are whitespace-separated pieces containing a letter, digit or underscore, including text in tspans;
+punctuation-only pieces do not count. XML entities are decoded before counting. Four words therefore need
+1.93 s with the defaults. A short hold produces an error such as
+`[readtime] caption done-caption: hold 1.00 s; required 1.93 s; shortfall 0.93 s`.
+The finding uses the text's id, the nearest ancestor id when absent, or its source line as a fallback.
+
+Static pictures, always-visible captions and animations with no changing opacity are skipped. This is a source
+check of explicit opacity stops in embedded stylesheets, including handwritten equivalents of the generated
+keyframes. It matches type, class and id selectors with descendant/child relationships and comma lists, and
+checks animated wrappers too. Nested reactions with the same duration share the timeline clock, so their opaque
+windows must overlap for long enough. Other CSS selectors, inline animation declarations, animation delays,
+independent clocks, clipping, occlusion and the browser cascade are outside this check; use frame captures for
+those. Keep caption reveals on the generated timeline clock. Packs can disable the finding with
+`"rules": {"readtime": false}`. [Pack fields](../styles/README.md)
 
 ## Loop seams
 

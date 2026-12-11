@@ -38,8 +38,8 @@ measurements and stores the numbers, thresholds, contacts and motion evidence in
 The subject excludes `zone`, `ground`, `floor`, `shadow`, `veil` and `captions` classes and `data-role="ground"`,
 including their descendants. Definitions do not count as painted subjects. Mark backgrounds explicitly; an unmarked
 full-canvas rectangle counts as subject. Coverage and margins use the source's static pose and viewBox coordinates.
-The contact check compares all touching or overlapping subject pairs, including equal-colour pairs and contained
-shapes. It is conservative about occlusion: an earlier fill fully covered by a later fill may still be a candidate.
+The contact check compares all touching or overlapping subject pairs, including contained shapes; pairs of one
+colour are counted but left out of the minimum. It is conservative about occlusion: an earlier fill fully covered by a later fill may still be a candidate.
 Alpha is not composited; contrast uses the token's opaque RGB components. These are geometry/palette measures,
 not text accessibility ratios or a substitute for reading the picture.
 
@@ -57,6 +57,13 @@ geometry. The report lists sample count and blank times. This checks planned pos
 CSS easing, transform origins, stroke reveals and full browser layout remain the frame rung's job. Additional animations
 outside the plan, inline animations, or an animated SVG without a plan fail `motion_evidence`. Drawing-only plans are
 one-shot sequences and have no loop measurement. A static SVG needs no plan and checks its single pose.
+
+Lint also checks **readtime** for captions revealed by timeline opacity keyframes. Each fully opaque hold must
+last `max(1.8, words / read_rate + read_pad)` seconds; defaults are 3 words/s and a 0.6 s pad. A finding identifies
+the caption and reports its hold, required hold and shortfall in seconds. Static pictures are skipped. Change the
+pack's `read_rate`/`read_pad`, shorten the caption, or extend the interval between completed fade-in and the start
+of fade-out; longer fades do not add reading time. This source check does not prove that the caption is unobscured
+or readable at its rendered size. See [caption reading time](animation.md#caption-reading-time) for its scope.
 
 ## Frames
 

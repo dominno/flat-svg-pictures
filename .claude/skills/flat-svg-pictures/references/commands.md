@@ -46,7 +46,7 @@ a floor line outside the lower half, a material without its tones, a sign withou
 Reads every `.svg` under the folder (hidden folders skipped), or the one file named. Each finding prints as
 `<file>:<line>: <level> [<rule>] <message>`. Rules: `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`,
 `text`, `steps`, `reduced-motion`, `rate`, `linear` (warning), `budget`, `keyframes`, `transform`, `states`, `style`,
-`features`, `roles`, `accents`, `inks`, `text-size`; for ink packs, `weights`, `ink-order`, `draw-ids`; for
+`features`, `roles`, `accents`, `inks`, `text-size`, `readtime`; for ink packs, `weights`, `ink-order`, `draw-ids`; for
 `family: iso`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`; for `family: print`, `registration`,
 `plates-per-area`, `knockout`. What each
 one means: [style](style.md), [animation](animation.md), [objects](objects.md). A folder with no `.svg` file is a
@@ -57,6 +57,12 @@ failure (exit 1), not a pass.
 `--list-styles` and `--explain <rule>` are mutually exclusive information modes; both support `--json` and need
 neither a target nor `--tokens`. An unknown rule or invalid pack is refused (exit 4); an unreadable pack fails
 (exit 1). A known rule with no advice returns an empty pitfalls list. [Pack format and flat pitfalls](../styles/README.md).
+
+`readtime` checks fully opaque caption holds from the timeline's embedded opacity keyframes. The requirement is
+`max(1.8, words / read_rate + read_pad)` seconds, excluding fades. Packs set top-level `read_rate` (positive, default
+3 words/s) and `read_pad` (nonnegative, default 0.6 s). Each error reports the caption id, actual hold, required hold
+and shortfall in seconds, in both text and JSON messages. Static pictures are skipped. `lint --explain readtime`
+shows advice; `rules.readtime: false` disables the finding. [Reading-time scope](animation.md#caption-reading-time)
 
 ## paper
 

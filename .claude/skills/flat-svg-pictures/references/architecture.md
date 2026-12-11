@@ -38,6 +38,8 @@ bytes. The browser is optional: without it `capture` fails with a "not run" mess
 Style packs use the existing `files` port: `app/stylepacks.py` loads and validates the installed JSON files;
 `core/stylepack.py` parses them into frozen data, `core/rule_registry.py` defines the vocabulary, and
 `core/lint_profile.py` checks pack-specific declarations and budgets. `lint` and `doctor` share that loader.
+`core/lint_readtime.py` computes caption reading holds from explicit timeline opacity stops with the selected
+pack's reading rate and pad; it reads no spec files and does not change timeline output.
 `core/lint_print.py` checks print-family plates with pure bounded geometry from `core/plate_geometry.py`;
 `core/colors.py` computes explicit overprint fallback tokens. The `paper` command follows the same hexagon:
 `cli/paper_cmd.py` calls `app/paper.py`, which resolves tokens and writes through ports; `core/paper.py` owns

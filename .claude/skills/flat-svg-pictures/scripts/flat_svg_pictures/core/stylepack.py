@@ -73,6 +73,8 @@ class StylePack:
     limits: Limits = Limits()
     rules: Mapping[str, bool] = field(default_factory=FrozenMap)
     pitfalls: Tuple[Pitfall, ...] = ()
+    read_rate: float = config.READ_RATE
+    read_pad: float = config.READ_PAD
 
     def enabled(self, rule: str) -> bool:
         return self.rules.get(rule, True)
@@ -86,7 +88,7 @@ def parse(text: str) -> StylePack:
     try:
         data = _object(json.loads(text, object_pairs_hook=unique_object), 'pack', (
             'slug', 'title', 'family', 'summary', 'roles', 'max_accents', 'allow', 'weights', 'limits', 'rules',
-            'pitfalls'))
+            'pitfalls', 'read_rate', 'read_pad'))
     except ValueError as problem:
         raise Refused('pack: invalid JSON: {}'.format(problem))
     slug = validate_slug(_text(data.get('slug'), 'slug'))
@@ -101,7 +103,9 @@ def parse(text: str) -> StylePack:
                      _count(data.get('max_accents'), 'max_accents'),
                      frozenset(_strings(data.get('allow', []), 'allow', ALLOW)),
                      _weights(data.get('weights', [])), _limits(data.get('limits', {})),
-                     _rules(data.get('rules', {})), _pitfalls(data.get('pitfalls', [])))
+                     _rules(data.get('rules', {})), _pitfalls(data.get('pitfalls', [])),
+                     _number(data.get('read_rate', config.READ_RATE), 'read_rate'),
+                     _number(data.get('read_pad', config.READ_PAD), 'read_pad', allow_zero=True))
 
 
 def validate_slug(slug: str) -> str:
@@ -144,15 +148,16 @@ def _strings(value, key: str, choices=None) -> Tuple[str, ...]:
     return tuple(result)
 
 
-def _number(value, key: str) -> float:
+def _number(value, key: str, allow_zero: bool = False) -> float:
+    message = '{}: expected a finite {} number'.format(key, 'nonnegative' if allow_zero else 'positive')
     if type(value) not in (int, float):
-        raise Refused('{}: expected a finite positive number'.format(key))
+        raise Refused(message)
     try:
         number = float(value)
     except OverflowError:
-        raise Refused('{}: expected a finite positive number'.format(key))
-    if not math.isfinite(number) or number <= 0:
-        raise Refused('{}: expected a finite positive number'.format(key))
+        raise Refused(message)
+    if not math.isfinite(number) or number < 0 or (number == 0 and not allow_zero):
+        raise Refused(message)
     return number
 
 

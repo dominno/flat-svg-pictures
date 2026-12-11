@@ -18,6 +18,10 @@ MIN_TOOL_VERSIONS: Dict[str, Tuple[int, ...]] = {}
 MIN_STROKE = 1 / 3
 MAX_STOPS = 16
 MAX_KEYFRAMES = 12
+# Fully visible caption time: words / pack rate + pack pad, with this fixed floor.
+READ_RATE = 3.0
+READ_PAD = 0.6
+MIN_READ_HOLD = 1.8
 # A travelling token visits at most this many stations: 2 stops each plus 4 must fit in MAX_STOPS.
 MAX_STATIONS = 6
 # One scale per class in a view: scales may differ by this fraction at most.

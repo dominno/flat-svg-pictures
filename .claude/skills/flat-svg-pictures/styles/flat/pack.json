@@ -7,6 +7,8 @@
   "max_accents": null,
   "allow": [],
   "weights": [],
+  "read_rate": 3,
+  "read_pad": 0.6,
   "limits": {
     "max_inks": null,
     "min_text_px": null,
@@ -44,9 +46,16 @@
     "text-size": true,
     "registration": true,
     "plates-per-area": true,
-    "knockout": true
+    "knockout": true,
+    "readtime": true
   },
   "pitfalls": [
+    {
+      "id": "readtime",
+      "symptom": "A caption disappears before it can be read.",
+      "cause": "Its fully opaque hold is shorter than the pack's reading time.",
+      "fix": "Reveal it earlier or fade it out later, or shorten the caption."
+    },
     {
       "id": "xml",
       "symptom": "The SVG cannot be parsed.",
