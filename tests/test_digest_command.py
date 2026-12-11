@@ -43,3 +43,10 @@ def test_the_command_reports_stale_inputs_and_changed_outputs(tmp_path, capsys):
 def test_checking_without_a_manifest_fails(tmp_path, capsys):
     assert main(['digest', setup(tmp_path)]) == 1
     assert '--write' in capsys.readouterr().err
+
+
+def test_a_corrupt_measured_report_is_refused_instead_of_crashing(tmp_path, capsys):
+    folder = setup(tmp_path)
+    (tmp_path/'out'/'digest.json').write_text(json.dumps({'files':{}, 'inputs':{}, 'look':{'ok':'yes'}}))
+    assert main(['digest',folder,'--json']) == 4
+    assert 'manifest look' in json.loads(capsys.readouterr().out)['message']

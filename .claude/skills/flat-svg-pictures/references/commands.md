@@ -16,8 +16,10 @@ to the current folder.
 | `timeline <spec.json> [--into <svg> \| --out <css>] [--json]` | Turns a story timeline spec into CSS: arrival times, the travelling token, the station reactions, a seamless loop and reduced motion | writes `--out`, or the marked block of `--into`; otherwise prints |
 | `stroke <spec.json> --out <file.svg-fragment> [--style <slug>] [--json]` | Turns seeded polylines and curves into normalized ink paths in the selected pack's width classes | writes the fragment |
 | `sheet <folder> [--out <html>] [--title <text>] [--json]` | Writes an HTML contact sheet of every `.svg` under the folder, each at 1x on a floor tint and at 2x on white | writes the sheet (default `<folder>/index.html`) |
-| `digest <folder> [--input <file>]... [--write] [--json]` | With `--write`, records the sha256 of the folder's `.svg`, `.html` and `.css` files and of the inputs; without, reports CURRENT, STALE, CHANGED or MISSING (exit 1 unless CURRENT) | with `--write`, writes `<folder>/digest.json` |
-| `capture <file> --out <png> [--at <s>] [--scale <k>] [--reduced-motion] [--json]` | Writes a PNG of an `.svg` or `.html` file with every animation paused at `--at` seconds; needs Playwright with Chromium, else exits 1 with "not run" | writes the PNG |
+| `digest <folder> [--input <file>]... [--write] [--tokens <file>] [--style <slug>] [--timeline <spec>] [--json]` | With `--write`, records the sha256 of the folder's `.svg`, `.html`, `.css` and `.png` files and of the inputs; without, reports CURRENT, STALE, CHANGED or MISSING (exit 1 unless CURRENT) | with `--write`, writes `<folder>/digest.json` |
+| `capture <file> --out <png> [--at <s> \| --range <a:b:step>] [--scale <k>] [--reduced-motion] [--json]` | Writes a PNG of an `.svg` or `.html` file with every animation paused at `--at` seconds; needs Playwright with Chromium, else exits 1 with "not run" | writes the PNG |
+| `strip <frames...> --out <html> [--title <text>] [--json]` | Lays PNG frames on the existing sheet page at 1x and 2x, in argument order | writes HTML with relative image sources |
+| `look <file or folder> --tokens <file> [--style <slug>] [--timeline <spec>] [--json]` | Measures source geometry, token contrast and timeline evidence; exits 1 if any measure fails, including a contrast warning | no |
 | `iso <scene.json> --out <fragment> [--tokens <file>] [--json]` | Builds isometric boxes, footprint prisms, faceted cylinders and stratified stacks as depth-sorted polygons | writes a `<g>` SVG fragment |
 | `paper --seed <int> --w <px> --h <px> --kind grain\|halftone-bands\|fibres --out <svg> [--tokens <file>] [--json]` | Generates one seeded paper group in a standalone SVG | writes one new `.svg`; never overwrites |
 <!-- add-command: rows -->
@@ -149,7 +151,14 @@ together.
 ## digest
 
 `--input` paths are stored relative to the folder; a check reads them again from the manifest. `--manifest <name>`
-changes the manifest's file name. `--json` prints `status`, `stale_inputs`, `changed`, `missing` and `unlisted`.
+changes the manifest's file name. `--json` prints `status`, `stale_inputs`, `changed`, `missing`, `unlisted` and
+`look` (null when no look was recorded).
+
+Use `--write --tokens <file> [--style <slug>] [--timeline <spec>]` to run look now and store its full numeric report
+in the manifest's `look` member. The token file, selected pack and timeline spec are automatically hashed as inputs.
+`--timeline` requires `--tokens`; `--tokens` requires `--write`. A later check reuses the recorded measures and checks
+all source hashes; it does not pretend to have rerun look. Failed measures are recorded too and make both write and
+check exit 1, even if the byte status is CURRENT. Legacy digests without `--tokens` remain byte checks.
 
 ## capture
 
@@ -158,11 +167,46 @@ changes the manifest's file name. `--json` prints `status`, `stale_inputs`, `cha
 | `--out` | required | the `.png` to write |
 | `--width`, `--height` | the SVG's size; 1280 x 800 for HTML | the viewport in CSS px |
 | `--scale` | 1 | device pixels per CSS px (2 for a 2x picture), at most 4 |
-| `--at` | 0 | seconds into the animations (0 is the still pose) |
+| `--at` | 0 | seconds into the animations (0 is the still pose); exclusive with `--range` |
+| `--range` | absent | `start:end:step` seconds, inclusive when the endpoint falls on the grid; 0 <= start <= end, step > 0, at most 1000 frames |
 | `--reduced-motion` | off | emulate `prefers-reduced-motion: reduce` |
+
+For example, `capture view.svg --out frames/t.png --range 0:8:0.5` writes `t-0000.png` through `t-0016.png`.
+The output stem is a naming prefix; the unnumbered `t.png` is not written. Decimal grids avoid accumulated float
+error; a nondivisible endpoint is not appended. All requests are validated before capturing. `--json` returns
+`frames`, an ordered list of the same metadata as a single capture (`out`, dimensions, scale, `at`, bytes).
+A browser failure may leave earlier successful frames on disk and still exits 1.
 
 `FLAT_SVG_PICTURES_CHROMIUM` may name a Chromium or `headless_shell` binary to use instead of Playwright's own
 download. Without Playwright or a browser it exits 1 with `not run: ...` and the install command.
+
+## strip
+
+Pass one or more PNG paths in time order; a shell glob over capture's zero-padded names has that order. The existing
+sheet renderer shows each at native pixel dimensions and at 2x, with relative, URL-escaped image sources. PNG IHDR
+headers supply the sizes; strip does not decode pixels or infer animation times from filenames. It preserves
+argument order, even when filenames sort differently. The same arguments produce identical HTML.
+
+```sh
+fsp strip frames/t-*.png --out frames/strip.html --title "Trip frames"
+```
+
+## look
+
+`--tokens` supplies CSS or JSON token colours; `--style` selects the same installed pack as lint. `--timeline`
+supplies the spec whose generated CSS is installed in the SVG. Read the [measured look rung](verification.md#measured-look)
+for the geometry scope and limitations. A folder with no SVGs fails. Invalid XML, unknown geometry or unavailable
+motion evidence cannot pass. Contrast is labelled a warning below the pack threshold and still makes look exit 1.
+
+`--json` reports `ok`, `style` and `files` keyed by path. Each file has `measures` (name, value, minimum, maximum,
+ok, level, detail), the subject `bbox`, each contact's lines, fills and `delta_e`, `motion` evidence and `problems`.
+Null contrast means there were no touching pairs; null loop difference means no loop was checked. Inspect
+`motion_evidence` before treating an animated picture as verified.
+
+```sh
+fsp look view.svg --tokens tokens.css --timeline trip.json --json
+fsp digest output --write --tokens tokens.css --timeline trip.json
+```
 
 ## Exit codes
 

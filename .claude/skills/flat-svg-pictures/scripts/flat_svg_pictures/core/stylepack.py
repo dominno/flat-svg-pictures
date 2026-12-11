@@ -46,6 +46,10 @@ class Limits:
     max_keyframes: int = config.MAX_KEYFRAMES
     min_registration_px: float = 0.5
     max_registration_px: float = 2.0
+    min_delta_e: float = 8.0
+    min_subject_share: float = 0.01
+    max_subject_share: float = 0.9
+    min_edge_margin: float = 0.02
 
 
 @dataclass(frozen=True)
@@ -181,7 +185,8 @@ def _weights(value) -> Tuple[float, ...]:
 
 def _limits(value) -> Limits:
     data = _object(value, 'limits', ('max_inks', 'min_text_px', 'max_text_px', 'max_motion_hz',
-                                      'max_stops', 'max_keyframes', 'min_registration_px', 'max_registration_px'))
+                                      'max_stops', 'max_keyframes', 'min_registration_px', 'max_registration_px',
+                                      'min_delta_e', 'min_subject_share', 'max_subject_share', 'min_edge_margin'))
     bounds = {name: None if data.get(name) is None else _number(data[name], 'limits.' + name)
               for name in ('min_text_px', 'max_text_px')}
     limits = Limits(_count(data.get('max_inks'), 'limits.max_inks'), bounds['min_text_px'], bounds['max_text_px'],
@@ -189,12 +194,18 @@ def _limits(value) -> Limits:
                     _positive_count(data.get('max_stops', config.MAX_STOPS), 'limits.max_stops'),
                     _positive_count(data.get('max_keyframes', config.MAX_KEYFRAMES), 'limits.max_keyframes'),
                     _number(data.get('min_registration_px', 0.5), 'limits.min_registration_px'),
-                    _number(data.get('max_registration_px', 2), 'limits.max_registration_px'))
+                    _number(data.get('max_registration_px', 2), 'limits.max_registration_px'),
+                    _look_limit(data, 'min_delta_e', 8, 1000),
+                    _look_limit(data, 'min_subject_share', .01, 1),
+                    _look_limit(data, 'max_subject_share', .9, 1),
+                    _look_limit(data, 'min_edge_margin', .02, .5))
     if limits.min_registration_px > limits.max_registration_px:
         raise Refused('limits.min_registration_px: must not exceed limits.max_registration_px')
     if limits.min_text_px is not None and limits.max_text_px is not None:
         if limits.min_text_px > limits.max_text_px:
             raise Refused('limits.min_text_px: must not exceed limits.max_text_px')
+    if limits.min_subject_share > limits.max_subject_share:
+        raise Refused('limits.min_subject_share: must not exceed limits.max_subject_share')
     return limits
 
 
@@ -223,3 +234,16 @@ def _pitfalls(value) -> Tuple[Pitfall, ...]:
             raise Refused('{}.id: unknown rule {!r}'.format(key, fields['id']))
         result.append(Pitfall(**fields))
     return tuple(result)
+
+
+def _look_limit(data: dict, key: str, default: float, maximum: float) -> float:
+    value = data.get(key, default)
+    if type(value) not in (int, float):
+        raise Refused('limits.{}: expected a finite number in 0..{}'.format(key, maximum))
+    try:
+        number = float(value)
+    except OverflowError:
+        raise Refused('limits.{}: number is too large'.format(key))
+    if not math.isfinite(number) or not 0 <= number <= maximum:
+        raise Refused('limits.{}: expected a finite number in 0..{}'.format(key, maximum))
+    return number

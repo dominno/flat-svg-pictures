@@ -54,6 +54,11 @@ existing ports. `cli/iso_cmd.py` drives it. `core/lint_iso.py` adds checks only 
 screen-space transforms in `core/iso_transform.py`. `core/json_data.py` shares duplicate-key rejection between
 scene and style-pack parsing. Test-only `_test-` pack folders are excluded by the app loader.
 
+Measured verification adds `core/look.py` (numeric measures), `look_geometry.py` (sampled source outlines and affine
+transforms), `look_scene.py` (subject paint resolution), `look_motion.py` (timeline evidence), and `frames.py` (PNG
+header dimensions). The `look` and `strip` use cases use existing ports; strip reuses `core/sheet.py`. Capture range
+planning remains in `core/capture.py`. Digest may run look, recording its results and all measurement dependencies.
+
 ## Rules
 
 - **Hexagonal.** `core/` and `app/` import only pure standard library modules from an allowlist, by their exact

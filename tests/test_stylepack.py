@@ -106,3 +106,17 @@ def test_flat_pack_explicitly_encodes_the_legacy_defaults():
     legacy = {rule for rule in RULE_IDS if not rule.startswith('iso-')} - {'weights', 'ink-order', 'draw-ids'}
     assert set(parsed.rules) == legacy and all(parsed.rules.values())
     assert {pitfall.id for pitfall in parsed.pitfalls} == legacy
+
+
+def test_look_limits_have_finite_ranges_and_ordered_coverage():
+    parsed = pack(limits={'min_delta_e': 12, 'min_subject_share': .05, 'max_subject_share': .8,
+                          'min_edge_margin': .04})
+    assert parsed.limits.min_delta_e == 12 and parsed.limits.min_subject_share == .05
+    for limits, key in [({'min_delta_e': True}, 'min_delta_e'),
+                        ({'min_delta_e': float('nan')}, 'min_delta_e'),
+                        ({'min_subject_share': -1}, 'min_subject_share'),
+                        ({'max_subject_share': 1.1}, 'max_subject_share'),
+                        ({'min_edge_margin': .6}, 'min_edge_margin'),
+                        ({'min_subject_share': .9, 'max_subject_share': .5}, 'min_subject_share')]:
+        with pytest.raises(Refused, match=key):
+            pack(limits=limits)

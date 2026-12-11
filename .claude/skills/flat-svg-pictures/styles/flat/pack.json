@@ -13,7 +13,11 @@
     "max_text_px": null,
     "max_motion_hz": 3,
     "max_stops": 16,
-    "max_keyframes": 12
+    "max_keyframes": 12,
+    "min_delta_e": 8,
+    "min_subject_share": 0.01,
+    "max_subject_share": 0.9,
+    "min_edge_margin": 0.02
   },
   "rules": {
     "xml": true,

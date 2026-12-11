@@ -62,6 +62,12 @@ permitted paints. A rule switch can disable a broader restriction, such as `flat
 | `max_motion_hz` | `3` | Positive number; every changing keyframe interval lasts at least its reciprocal in seconds. |
 | `max_stops` | `16` | Positive integer; maximum stops per keyframes block. |
 | `max_keyframes` | `12` | Positive integer; maximum keyframes blocks per file. |
+| `min_delta_e` | `8` | Finite number in 0..1000; minimum CIE76 distance for touching subject fills in `look`. |
+| `min_subject_share` | `0.01` | Finite number in 0..1; minimum subject bounding-box area divided by canvas area. |
+| `max_subject_share` | `0.9` | Finite number in 0..1; maximum bounding-box share; at least `min_subject_share`. |
+| `min_edge_margin` | `0.02` | Finite number in 0..0.5; minimum edge gap, divided by the corresponding canvas side. |
+
+`look` limits are separate from lint rules: changing them never adds or removes lint findings.
 
 Pack-specific feature and palette checks inspect presentation attributes, inline style and stylesheet declarations,
 including nested blocks. Widths accept unitless numbers or `px`; the SVG stroke default is 1 px, and attribute/inline

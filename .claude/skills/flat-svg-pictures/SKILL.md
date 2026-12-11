@@ -98,10 +98,12 @@ itself. [Animation](references/animation.md)
 |---|---|---|
 | Style and motion | `fsp lint <folder> --tokens <tokens> [--strict]` | tokens only, no outlines, radius, flat elements, text in captions, reduced motion, at most 3 Hz, keyframe budget, states |
 | Scale | `fsp scale-check <view.svg>` | one scale per class, marks match transforms |
-| Look | `fsp sheet <folder>`, then read it | each object reads at 1x and 2x |
+| Contact sheet | `fsp sheet <folder>`, then read it | each object reads at 1x and 2x |
+| Measured look | `fsp look <file or folder> --tokens <tokens> [--timeline <spec>]` | contrast, subject coverage, edge margins, planned seam and blank poses |
 | Motion | `fsp capture <view.svg> --out f.png --at <t>` at each arrival, and `--reduced-motion` | the story at each moment, the still pose |
-| Record | `fsp digest <folder> --input <tokens> --input <spec> --write`, later `fsp digest <folder>` | CURRENT, or which input or output changed |
+| Record | `fsp digest <folder> --tokens <tokens> --timeline <spec> --write`, later `fsp digest <folder>` | CURRENT, or which input or output changed |
 
+Use `capture --range 0:8:0.5 --out frames/t.png` for a series, then `strip frames/t-*.png --out frames/strip.html`.
 Read every PNG you capture before you describe it. A structural check, a browser check and your own look are three
 separate results: report each as done or not run, never one for another. [Verification](references/verification.md)
 

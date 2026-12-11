@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional, Tuple
+from typing import List, Optional, Tuple
 
 from ..core import capture as shots
 from ..core import svg
@@ -38,3 +38,10 @@ def _natural_size(source: str) -> Optional[Tuple[float, float]]:
         return None
     width, height = svg.number(root.attrs.get('width')), svg.number(root.attrs.get('height'))
     return (width, height) if width and height else None
+
+
+def run_range(source: str, out: str, size: Optional[Tuple[int, int]], scale: float, value: str,
+              reduced_motion: bool) -> List[Captured]:
+    planned = shots.series(source, out, size or _natural_size(source), scale, value, reduced_motion)
+    return [Captured(shot.out, shot.width, shot.height, shot.scale, shot.at, browser.use().capture(shot))
+            for shot in planned]

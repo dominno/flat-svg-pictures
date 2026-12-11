@@ -6,7 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass, field
-from typing import Dict, List, Mapping
+from typing import Dict, List, Mapping, Optional
 
 from .errors import Refused
 
@@ -20,17 +20,21 @@ class DigestReport:
     changed: List[str] = field(default_factory=list)
     missing: List[str] = field(default_factory=list)
     unlisted: List[str] = field(default_factory=list)
+    look: Optional[dict] = None
 
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def build(files: Mapping[str, bytes], inputs: Mapping[str, bytes], generated: str) -> dict:
+def build(files: Mapping[str, bytes], inputs: Mapping[str, bytes], generated: str, look: Optional[dict] = None) -> dict:
     """The manifest: each file's sha256 and size, each input's sha256, and when it was recorded."""
-    return {'generated': generated,
+    result = {'generated': generated,
             'files': {path: {'sha256': sha256(data), 'bytes': len(data)} for path, data in sorted(files.items())},
             'inputs': {path: sha256(data) for path, data in sorted(inputs.items())}}
+    if look is not None:
+        result['look'] = look
+    return result
 
 
 def read(text: str) -> dict:
@@ -41,6 +45,10 @@ def read(text: str) -> dict:
     if not (isinstance(manifest, dict) and isinstance(manifest.get('files'), dict)
             and isinstance(manifest.get('inputs', {}), dict)):
         raise Refused('the manifest needs "files" and "inputs" objects; record it again with --write')
+    measured = manifest.get('look')
+    if measured is not None and not (isinstance(measured, dict) and type(measured.get('ok')) is bool
+                                     and isinstance(measured.get('files'), dict)):
+        raise Refused('the manifest look needs ok and files; record it again with --write')
     return manifest
 
 
@@ -55,4 +63,4 @@ def compare(manifest: dict, files: Mapping[str, bytes], inputs: Mapping[str, byt
     stale = sorted(path for path, digest in manifest.get('inputs', {}).items()
                    if path in inputs and sha256(inputs[path]) != digest)
     status = MISSING if missing else STALE if stale else CHANGED if changed or unlisted else CURRENT
-    return DigestReport(status, stale, changed, missing, unlisted)
+    return DigestReport(status, stale, changed, missing, unlisted, manifest.get('look'))
