@@ -1,0 +1,116 @@
+[
+  {
+    "source": "examples/styles/silkscreen.svg",
+    "source_style": "silkscreen",
+    "palette_from": "paper-cut",
+    "output": "examples/styles/swaps/silkscreen-with-paper-cut.svg",
+    "role_token_map": {
+      "paper": "paper",
+      "ochre": "horizon",
+      "clay": "ridge",
+      "lagoon": "water",
+      "key": "caption"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "686d7e4df564798638549341c4d3073ab0c14c3520d4f13332e5adb20608719c",
+    "lint_findings": 0,
+    "review": "Source geometry compared after a simultaneous palette swap; pixel comparison not run because Chromium could not launch."
+  },
+  {
+    "source": "examples/styles/paper-cut.svg",
+    "source_style": "paper-cut",
+    "palette_from": "silkscreen",
+    "output": "examples/styles/swaps/paper-cut-with-silkscreen.svg",
+    "role_token_map": {
+      "paper": "paper",
+      "caption": "key",
+      "shadow": "key",
+      "horizon": "ochre",
+      "ridge": "clay",
+      "grove": "lagoon",
+      "water": "lagoon",
+      "moon": "paper"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "ad426b9a92796badeb668f3898960584247bc7f20fb73785031a545d3994e3e4",
+    "lint_findings": 0,
+    "review": "Source geometry compared after a simultaneous palette swap; pixel comparison not run because Chromium could not launch."
+  },
+  {
+    "source": "examples/styles/assembly-line.svg",
+    "source_style": "assembly-line",
+    "palette_from": "flat",
+    "output": "examples/styles/swaps/assembly-line-with-flat.svg",
+    "role_token_map": {
+      "paper": "zone-wall",
+      "caption": "caption",
+      "wall": "zone-floor",
+      "floor": "zone-edge",
+      "shadow": "shadow",
+      "machine": "steel",
+      "machine-shade": "steel-shade",
+      "machine-light": "steel-light",
+      "worker": "wood",
+      "worker-shade": "wood-shade",
+      "worker-light": "wood-light",
+      "skin": "wood-light",
+      "raw": "plum",
+      "formed": "teal",
+      "fired": "wood"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "597a0913ae26fa65ccb28a73ae6dbeb7e027f3c17a774d0c2d0f1c94205900d5",
+    "lint_findings": 0,
+    "review": "Source geometry compared after a simultaneous palette swap; pixel comparison not run because Chromium could not launch."
+  },
+  {
+    "source": "examples/catalogue/crate.svg",
+    "source_style": "flat",
+    "palette_from": "assembly-line",
+    "output": "examples/styles/swaps/flat-with-assembly-line/crate.svg",
+    "role_token_map": {
+      "wood": "machine",
+      "wood-shade": "machine-shade",
+      "wood-light": "machine-light",
+      "shadow": "shadow"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "1bde6371cfc7a9215c4d3ee3a6d35fdf0569a14cd20432cb851856de30eba72b",
+    "lint_findings": 0,
+    "review": "Source geometry compared after a simultaneous palette swap; pixel comparison not run because Chromium could not launch."
+  },
+  {
+    "source": "examples/styles/line-cutaway.svg",
+    "source_style": "line-cutaway",
+    "palette_from": "transit-map",
+    "output": "examples/styles/swaps/line-cutaway-with-transit-map.svg",
+    "role_token_map": {
+      "paper": "paper",
+      "ink": "ink",
+      "flow": "branch"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "7bb89c731f199578b319cd9ecedc2c590abe8d334d746a8b1c5d375899f702e8",
+    "lint_findings": 0,
+    "review": "Source geometry compared after a simultaneous palette swap; pixel comparison not run because Chromium could not launch."
+  },
+  {
+    "source": "examples/styles/transit-map.svg",
+    "source_style": "transit-map",
+    "palette_from": "line-cutaway",
+    "output": "examples/styles/swaps/transit-map-with-line-cutaway.svg",
+    "role_token_map": {
+      "paper": "paper",
+      "ink": "ink",
+      "closed": "ink",
+      "local": "flow",
+      "branch": "ink",
+      "loop": "flow",
+      "express": "ink"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "c2db5017c5ead861a64297132d0e03966cfb857ed220ef80e30c603b8d1bcf7f",
+    "lint_findings": 0,
+    "review": "Source geometry compared after a simultaneous palette swap; pixel comparison not run because Chromium could not launch."
+  }
+]

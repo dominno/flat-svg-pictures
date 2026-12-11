@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" data-style="line-cutaway">
+  <title>Why the bell rings</title>
+  <desc>A bicycle bell is opened in section to show the spring and striker beneath its shell. One accent path explains force transfer from the lever.</desc>
+  <rect x="0" y="0" width="1120" height="760" class="zone ground" fill="#f8efd9" />
+  <g data-class="bell-section" data-s="1" transform="scale(1)">
+    <path d="M252 396 C252 90 712 90 712 396 L690 418 H274 Z" fill="#f8efd9" data-ink-fill-for="bell-shell" />
+    <path d="M252 396 C252 90 712 90 712 396 L690 418 H274 Z" fill="none" stroke="#242625" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="bell-shell" pathLength="1" />
+    <path d="M272 390 C272 118 692 118 692 390" fill="none" stroke="#242625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" id="inner-shell" pathLength="1" />
+    <path d="M316 406 H628 V428 H316 V406" fill="none" stroke="#242625" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="base" pathLength="1" />
+    <path d="M470 274 V406 M486 274 V406" fill="none" stroke="#242625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M376 396 L410 340 L526 340 L544 366" fill="none" stroke="#242625" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="striker" pathLength="1" />
+    <circle cx="544" cy="366" r="12" fill="#f8efd9" stroke="#242625" stroke-width="2" />
+    <path d="M408 340 L394 328 L408 316 L394 304 L408 292" fill="none" stroke="#242625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M318 416 H240 L218 448" fill="none" stroke="#242625" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="lever" pathLength="1" />
+    <path d="M220 448 L270 416 L365 416 L412 344 L532 344 L546 358" fill="none" stroke="#b65332" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="force-path" pathLength="1" />
+    <path d="M539 355 L546 358 L546 350" fill="none" stroke="#b65332" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g class="leaders">
+    <path d="M620 306 H752 V232 H792" fill="none" stroke="#242625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M544 366 H752 V352 H792" fill="none" stroke="#242625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M394 304 H200 V232 H160" fill="none" stroke="#242625" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g class="captions" fill="#242625" font-family="sans-serif" font-size="20">
+    <text x="76" y="74" font-size="36">Why the bell rings</text>
+    <text x="76" y="122" font-size="20">A force path in section</text>
+    <text x="78" y="212">1  Spring</text>
+    <text x="812" y="238">2  Shell</text>
+    <text x="812" y="358">3  Striker</text>
+    <text x="274" y="590" font-size="20">The lever releases the striker</text>
+  </g>
+</svg>

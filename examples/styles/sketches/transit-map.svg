@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" data-style="transit-map">
+  <title>A kitchen order</title>
+  <desc>A meal order reaches a conditional junction, then either cooks for service or chills for packing. The current train is at Cook.</desc>
+  <rect x="0" y="0" width="1200" height="820" class="zone ground" fill="#fbfaf3" />
+  <g data-class="meal-map" data-s="1" transform="scale(1)">
+    <path d="M140 380 H580 L710 250 Q720 240 734 240 H1010" fill="none" stroke="#256f86" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" id="meal-line" pathLength="1" />
+    <path d="M580 380 L710 510 Q720 520 734 520 H1010" fill="none" stroke="#b3523e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" id="cold-line" pathLength="1" />
+    <circle cx="140" cy="380" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="360" cy="380" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="580" cy="380" r="12" fill="#fbfaf3" stroke="#303a43" stroke-width="4" />
+    <circle cx="800" cy="240" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="1010" cy="240" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="800" cy="520" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="1010" cy="520" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <path d="M140 368 V392" fill="none" stroke="#303a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M1010 228 V252" fill="none" stroke="#303a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M1010 508 V532" fill="none" stroke="#303a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M564 370 H590 L606 354" fill="none" stroke="#303a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="800" cy="240" r="23" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <rect x="789" y="231" width="22" height="18" rx="4" fill="#256f86" />
+    <rect x="793" y="234" width="14" height="5" rx="2.5" fill="#fbfaf3" />
+  </g>
+  <g class="captions" fill="#303a43" font-family="sans-serif" font-size="20">
+    <text x="76" y="72" font-size="36">A kitchen order</text>
+    <text x="76" y="116" font-size="22">Two services share one preparation</text>
+    <text x="116" y="430" font-size="18">Order / MEAL LINE</text>
+    <text x="322" y="430">Prepare</text>
+    <text x="450" y="336">Hot meal?</text>
+    <text x="776" y="206">Cook</text>
+    <text x="980" y="206">Serve</text>
+    <text x="776" y="568">Chill</text>
+    <text x="980" y="568">Pack</text>
+    <text x="736" y="310" font-size="18">You are here</text>
+  </g>
+  <g class="captions" font-family="sans-serif" font-size="20" fill="#303a43">
+    <path d="M76 716 H130" fill="none" stroke="#256f86" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="146" y="723">Hot service</text>
+    <path d="M448 716 H502" fill="none" stroke="#b3523e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="518" y="723">Cold service</text>
+  </g>
+</svg>

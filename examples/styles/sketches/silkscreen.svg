@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" data-style="silkscreen">
+  <title>One load changes both sides</title>
+  <desc>A beam balance uses separate stepped ink regions rather than tonal shading. Its print band and paper gaps survive a change of subject.</desc>
+  <g class="paper zone">
+    <rect x="0" y="0" width="1000" height="700" fill="#fff3d6" />
+  </g>
+  <g class="plate" data-class="ink-plate" data-s="1" data-ink="ochre" fill="#e4b343" transform="translate(1 0)" style="mix-blend-mode:multiply">
+    <polygon points="160,220 370,220 330,350 200,350" />
+    <polygon points="630,300 840,300 800,430 670,430" />
+  </g>
+  <g class="plate" data-class="ink-plate" data-s="1" data-ink="clay" fill="#c9765b" transform="translate(-1 0.5)" style="mix-blend-mode:multiply">
+    <polygon points="200,354 330,354 310,390 220,390" />
+    <rect x="630" y="290" width="210" height="10" />
+  </g>
+  <g class="plate" data-class="ink-plate" data-s="1" data-ink="lagoon" fill="#367779" transform="translate(0 -1)" style="mix-blend-mode:multiply">
+    <polygon points="220,394 310,394 298,414 232,414" />
+    <polygon points="670,434 800,434 780,470 690,470" />
+    <polygon points="494,202 510,202 510,500 494,500" />
+  </g>
+  <g class="plate" data-class="ink-plate" data-s="1" data-ink="key" fill="#263c47" transform="translate(0.8 1)" style="mix-blend-mode:multiply">
+    <polygon points="170,200 840,280 838,292 168,212" />
+    <polygon points="410,526 590,526 540,490 460,490" />
+    <rect x="68" y="560" width="864" height="96" />
+  </g>
+  <g class="captions" fill="#263c47" font-family="sans-serif" font-size="24">
+    <text x="68" y="74">BALANCE / A second impression</text>
+    <g fill="#fff3d6">
+      <text x="96" y="625" font-size="36">ONE LOAD CHANGES BOTH SIDES</text>
+    </g>
+  </g>
+</svg>

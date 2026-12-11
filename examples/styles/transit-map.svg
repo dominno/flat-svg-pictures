@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" data-style="transit-map">
+  <title>An archive request</title>
+  <desc>An archive request travels from intake to delivery. A points switch branches to refusal at a buffer stop; a review circle returns to the decision. A closed legacy station has no serving line. The train and ring locate the current check.</desc>
+  <rect x="0" y="0" width="1200" height="820" class="zone ground" fill="#fbfaf3" />
+  <g data-class="request-map" data-s="1" transform="scale(1)">
+    <path d="M130 360 H1010" fill="none" stroke="#256f86" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" id="request-line" pathLength="1" />
+    <path d="M570 360 L670 260 Q680 250 694 250 H970" fill="none" stroke="#b3523e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" id="refusal-line" pathLength="1" />
+    <path d="M570 360 V440 Q570 460 550 460 H480 Q470 460 460 470 L430 500 Q420 510 420 524 V556 Q420 570 430 580 L460 610 Q470 620 484 620 H656 Q670 620 680 610 L710 580 Q720 570 720 556 V524 Q720 510 710 500 L680 470 Q670 460 656 460 H590 Q570 460 570 440" fill="none" stroke="#77628c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" id="review-circle" pathLength="1" />
+    <path d="M554 350 L580 350 L596 334" fill="none" stroke="#303a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M580 350 L596 350" fill="none" stroke="#303a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="130" cy="360" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="350" cy="360" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="570" cy="360" r="12" fill="#fbfaf3" stroke="#303a43" stroke-width="4" />
+    <circle cx="790" cy="360" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="1010" cy="360" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="750" cy="250" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="970" cy="250" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="420" cy="540" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="570" cy="620" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <circle cx="720" cy="540" r="7" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <path d="M130 348 V372" fill="none" stroke="#303a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M1010 348 V372" fill="none" stroke="#303a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M970 234 V266 M960 238 H980 M960 262 H980" fill="none" stroke="#303a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="350" cy="360" r="23" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <rect x="339" y="351" width="22" height="18" rx="4" fill="#256f86" />
+    <rect x="343" y="354" width="14" height="5" rx="2.5" fill="#fbfaf3" />
+    <path d="M350 337 V298" fill="none" stroke="#303a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="1000" cy="605" r="8" fill="#fbfaf3" stroke="#82898a" stroke-width="2" />
+    <path d="M989 616 L1011 594" fill="none" stroke="#82898a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g class="captions" fill="#303a43" font-family="sans-serif" font-size="20">
+    <text x="76" y="72" font-size="36">An archive request</text>
+    <text x="76" y="116" font-size="22">Read the workflow as a journey</text>
+    <text x="116" y="413" font-size="20">Intake</text>
+    <text x="116" y="443" font-size="18">REQUEST LINE</text>
+    <text x="302" y="292" font-size="18">You are here</text>
+    <text x="306" y="413" font-size="20">Check</text>
+    <text x="590" y="413" font-size="20">Decision</text>
+    <text x="755" y="413" font-size="20">Retrieve</text>
+    <text x="980" y="413" font-size="20">Deliver</text>
+    <text x="724" y="218" font-size="20">Refuse</text>
+    <text x="922" y="218" font-size="20">Stop</text>
+    <text x="296" y="546" font-size="20">Review</text>
+    <text x="538" y="666" font-size="20">Retry</text>
+    <text x="748" y="546" font-size="20">Recheck</text>
+    <text x="910" y="650" font-size="18">Legacy / closed</text>
+  </g>
+  <g class="captions" font-family="sans-serif" font-size="18" fill="#303a43">
+    <path d="M76 750 H120" fill="none" stroke="#256f86" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="136" y="756">Request</text>
+    <path d="M350 750 H394" fill="none" stroke="#b3523e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="410" y="756">Refusal</text>
+    <path d="M624 750 H668" fill="none" stroke="#77628c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="684" y="756">Review circle</text>
+  </g>
+</svg>

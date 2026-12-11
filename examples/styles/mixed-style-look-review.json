@@ -1,0 +1,674 @@
+[
+  {
+    "path": "examples/styles/silkscreen.svg",
+    "style": "silkscreen",
+    "ok": true,
+    "bbox": [
+      64.8,
+      112.0,
+      776.8,
+      937.0
+    ],
+    "measures": [
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "geometry",
+        "ok": true,
+        "value": 0.0
+      },
+      {
+        "detail": "7 touching pair(s) of different fills (0 of one fill ignored); CIE76, opaque RGB components",
+        "level": "warning",
+        "maximum": null,
+        "minimum": 8.0,
+        "name": "delta_e",
+        "ok": true,
+        "value": 26.670558382931482
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0.85,
+        "minimum": 0.1,
+        "name": "subject_share",
+        "ok": true,
+        "value": 0.6992857142857143
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": null,
+        "minimum": 0.04,
+        "name": "edge_margin",
+        "ok": true,
+        "value": 0.063
+      },
+      {
+        "detail": "static",
+        "level": "error",
+        "maximum": null,
+        "minimum": null,
+        "name": "motion_evidence",
+        "ok": true,
+        "value": 1.0
+      },
+      {
+        "detail": "endpoint declaration differences",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "loop_difference",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "sampled timeline stops and interval midpoints, or the static pose",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "blank_frames",
+        "ok": true,
+        "value": 0.0
+      }
+    ],
+    "motion": {
+      "blank_times": [],
+      "loop_difference": null,
+      "ok": true,
+      "samples": 1,
+      "source": "static"
+    },
+    "problems": []
+  },
+  {
+    "path": "examples/styles/sketches/silkscreen.svg",
+    "style": "silkscreen",
+    "ok": true,
+    "bbox": [
+      68.8,
+      201.0,
+      932.8,
+      657.0
+    ],
+    "measures": [
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "geometry",
+        "ok": true,
+        "value": 0.0
+      },
+      {
+        "detail": "5 touching pair(s) of different fills (0 of one fill ignored); CIE76, opaque RGB components",
+        "level": "warning",
+        "maximum": null,
+        "minimum": 8.0,
+        "name": "delta_e",
+        "ok": true,
+        "value": 26.670558382931482
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0.85,
+        "minimum": 0.1,
+        "name": "subject_share",
+        "ok": true,
+        "value": 0.5628342857142857
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": null,
+        "minimum": 0.04,
+        "name": "edge_margin",
+        "ok": true,
+        "value": 0.06142857142857143
+      },
+      {
+        "detail": "static",
+        "level": "error",
+        "maximum": null,
+        "minimum": null,
+        "name": "motion_evidence",
+        "ok": true,
+        "value": 1.0
+      },
+      {
+        "detail": "endpoint declaration differences",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "loop_difference",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "sampled timeline stops and interval midpoints, or the static pose",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "blank_frames",
+        "ok": true,
+        "value": 0.0
+      }
+    ],
+    "motion": {
+      "blank_times": [],
+      "loop_difference": null,
+      "ok": true,
+      "samples": 1,
+      "source": "static"
+    },
+    "problems": []
+  },
+  {
+    "path": "examples/styles/assembly-line.svg",
+    "style": "assembly-line",
+    "ok": true,
+    "bbox": [
+      100.0,
+      300.0,
+      1020.0,
+      510.0
+    ],
+    "measures": [
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "geometry",
+        "ok": true,
+        "value": 0.0
+      },
+      {
+        "detail": "115 touching pair(s) of different fills (26 of one fill ignored); CIE76, opaque RGB components",
+        "level": "warning",
+        "maximum": null,
+        "minimum": 8.0,
+        "name": "delta_e",
+        "ok": true,
+        "value": 13.012188922813896
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0.85,
+        "minimum": 0.1,
+        "name": "subject_share",
+        "ok": true,
+        "value": 0.23958333333333334
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": null,
+        "minimum": 0.04,
+        "name": "edge_margin",
+        "ok": true,
+        "value": 0.08928571428571429
+      },
+      {
+        "detail": "static",
+        "level": "error",
+        "maximum": null,
+        "minimum": null,
+        "name": "motion_evidence",
+        "ok": true,
+        "value": 1.0
+      },
+      {
+        "detail": "endpoint declaration differences",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "loop_difference",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "sampled timeline stops and interval midpoints, or the static pose",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "blank_frames",
+        "ok": true,
+        "value": 0.0
+      }
+    ],
+    "motion": {
+      "blank_times": [],
+      "loop_difference": null,
+      "ok": true,
+      "samples": 1,
+      "source": "static"
+    },
+    "problems": []
+  },
+  {
+    "path": "examples/styles/sketches/assembly-line.svg",
+    "style": "assembly-line",
+    "ok": true,
+    "bbox": [
+      160.0,
+      310.0,
+      990.0,
+      510.0
+    ],
+    "measures": [
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "geometry",
+        "ok": true,
+        "value": 0.0
+      },
+      {
+        "detail": "56 touching pair(s) of different fills (19 of one fill ignored); CIE76, opaque RGB components",
+        "level": "warning",
+        "maximum": null,
+        "minimum": 8.0,
+        "name": "delta_e",
+        "ok": true,
+        "value": 14.075311102972744
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0.85,
+        "minimum": 0.1,
+        "name": "subject_share",
+        "ok": true,
+        "value": 0.2058531746031746
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": null,
+        "minimum": 0.04,
+        "name": "edge_margin",
+        "ok": true,
+        "value": 0.11607142857142858
+      },
+      {
+        "detail": "static",
+        "level": "error",
+        "maximum": null,
+        "minimum": null,
+        "name": "motion_evidence",
+        "ok": true,
+        "value": 1.0
+      },
+      {
+        "detail": "endpoint declaration differences",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "loop_difference",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "sampled timeline stops and interval midpoints, or the static pose",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "blank_frames",
+        "ok": true,
+        "value": 0.0
+      }
+    ],
+    "motion": {
+      "blank_times": [],
+      "loop_difference": null,
+      "ok": true,
+      "samples": 1,
+      "source": "static"
+    },
+    "problems": []
+  },
+  {
+    "path": "examples/styles/line-cutaway.svg",
+    "style": "line-cutaway",
+    "ok": true,
+    "bbox": [
+      280.0,
+      134.0,
+      680.0,
+      512.0
+    ],
+    "measures": [
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "geometry",
+        "ok": true,
+        "value": 0.0
+      },
+      {
+        "detail": "0 touching pair(s) of different fills (0 of one fill ignored); CIE76, opaque RGB components",
+        "level": "warning",
+        "maximum": null,
+        "minimum": 8.0,
+        "name": "delta_e",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0.85,
+        "minimum": 0.1,
+        "name": "subject_share",
+        "ok": true,
+        "value": 0.17763157894736842
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": null,
+        "minimum": 0.04,
+        "name": "edge_margin",
+        "ok": true,
+        "value": 0.1763157894736842
+      },
+      {
+        "detail": "static",
+        "level": "error",
+        "maximum": null,
+        "minimum": null,
+        "name": "motion_evidence",
+        "ok": true,
+        "value": 1.0
+      },
+      {
+        "detail": "endpoint declaration differences",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "loop_difference",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "sampled timeline stops and interval midpoints, or the static pose",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "blank_frames",
+        "ok": true,
+        "value": 0.0
+      }
+    ],
+    "motion": {
+      "blank_times": [],
+      "loop_difference": null,
+      "ok": true,
+      "samples": 1,
+      "source": "static"
+    },
+    "problems": []
+  },
+  {
+    "path": "examples/styles/sketches/line-cutaway.svg",
+    "style": "line-cutaway",
+    "ok": true,
+    "bbox": [
+      252.0,
+      166.5,
+      712.0,
+      418.0
+    ],
+    "measures": [
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "geometry",
+        "ok": true,
+        "value": 0.0
+      },
+      {
+        "detail": "0 touching pair(s) of different fills (1 of one fill ignored); CIE76, opaque RGB components",
+        "level": "warning",
+        "maximum": null,
+        "minimum": 8.0,
+        "name": "delta_e",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0.85,
+        "minimum": 0.1,
+        "name": "subject_share",
+        "ok": true,
+        "value": 0.1359140037593985
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": null,
+        "minimum": 0.04,
+        "name": "edge_margin",
+        "ok": true,
+        "value": 0.21907894736842104
+      },
+      {
+        "detail": "static",
+        "level": "error",
+        "maximum": null,
+        "minimum": null,
+        "name": "motion_evidence",
+        "ok": true,
+        "value": 1.0
+      },
+      {
+        "detail": "endpoint declaration differences",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "loop_difference",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "sampled timeline stops and interval midpoints, or the static pose",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "blank_frames",
+        "ok": true,
+        "value": 0.0
+      }
+    ],
+    "motion": {
+      "blank_times": [],
+      "loop_difference": null,
+      "ok": true,
+      "samples": 1,
+      "source": "static"
+    },
+    "problems": []
+  },
+  {
+    "path": "examples/styles/transit-map.svg",
+    "style": "transit-map",
+    "ok": true,
+    "bbox": [
+      123.0,
+      243.0,
+      1017.0,
+      627.0
+    ],
+    "measures": [
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "geometry",
+        "ok": true,
+        "value": 0.0
+      },
+      {
+        "detail": "3 touching pair(s) of different fills (3 of one fill ignored); CIE76, opaque RGB components",
+        "level": "warning",
+        "maximum": null,
+        "minimum": 8.0,
+        "name": "delta_e",
+        "ok": true,
+        "value": 60.78411972608338
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0.85,
+        "minimum": 0.1,
+        "name": "subject_share",
+        "ok": true,
+        "value": 0.3488780487804878
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": null,
+        "minimum": 0.04,
+        "name": "edge_margin",
+        "ok": true,
+        "value": 0.1025
+      },
+      {
+        "detail": "static",
+        "level": "error",
+        "maximum": null,
+        "minimum": null,
+        "name": "motion_evidence",
+        "ok": true,
+        "value": 1.0
+      },
+      {
+        "detail": "endpoint declaration differences",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "loop_difference",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "sampled timeline stops and interval midpoints, or the static pose",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "blank_frames",
+        "ok": true,
+        "value": 0.0
+      }
+    ],
+    "motion": {
+      "blank_times": [],
+      "loop_difference": null,
+      "ok": true,
+      "samples": 1,
+      "source": "static"
+    },
+    "problems": []
+  },
+  {
+    "path": "examples/styles/sketches/transit-map.svg",
+    "style": "transit-map",
+    "ok": true,
+    "bbox": [
+      133.0,
+      217.0,
+      1017.0,
+      527.0
+    ],
+    "measures": [
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "geometry",
+        "ok": true,
+        "value": 0.0
+      },
+      {
+        "detail": "3 touching pair(s) of different fills (3 of one fill ignored); CIE76, opaque RGB components",
+        "level": "warning",
+        "maximum": null,
+        "minimum": 8.0,
+        "name": "delta_e",
+        "ok": true,
+        "value": 60.78411972608338
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": 0.85,
+        "minimum": 0.1,
+        "name": "subject_share",
+        "ok": true,
+        "value": 0.2784959349593496
+      },
+      {
+        "detail": "",
+        "level": "error",
+        "maximum": null,
+        "minimum": 0.04,
+        "name": "edge_margin",
+        "ok": true,
+        "value": 0.11083333333333334
+      },
+      {
+        "detail": "static",
+        "level": "error",
+        "maximum": null,
+        "minimum": null,
+        "name": "motion_evidence",
+        "ok": true,
+        "value": 1.0
+      },
+      {
+        "detail": "endpoint declaration differences",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "loop_difference",
+        "ok": true,
+        "value": null
+      },
+      {
+        "detail": "sampled timeline stops and interval midpoints, or the static pose",
+        "level": "error",
+        "maximum": 0,
+        "minimum": 0,
+        "name": "blank_frames",
+        "ok": true,
+        "value": 0.0
+      }
+    ],
+    "motion": {
+      "blank_times": [],
+      "loop_difference": null,
+      "ok": true,
+      "samples": 1,
+      "source": "static"
+    },
+    "problems": []
+  }
+]

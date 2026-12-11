@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="1000" viewBox="0 0 840 1000" role="img" data-style="silkscreen">
+  <title>The tide leaves salt</title>
+  <desc>Four opaque ink pulls form stepped evaporation pans. Unprinted gaps are the brightest bands; the dark type band is the last pull.</desc>
+  <g class="paper zone">
+    <rect x="0" y="0" width="840" height="1000" fill="#fbf1db" />
+  </g>
+  <g class="plate" data-class="ink-plate" data-s="1" data-ink="ochre" fill="#e7c791" transform="translate(1 0)" style="mix-blend-mode:multiply">
+    <circle cx="225" cy="250" r="138" />
+    <polygon points="80,440 760,440 700,492 140,492" />
+    <polygon points="140,560 700,560 640,612 200,612" />
+  </g>
+  <g class="plate" data-class="ink-plate" data-s="1" data-ink="clay" fill="#ce8268" transform="translate(-1 0.5)" style="mix-blend-mode:multiply">
+    <polygon points="80,448 760,448 760,480 80,480" />
+    <polygon points="140,568 700,568 700,600 140,600" />
+    <polygon points="200,688 640,688 640,720 200,720" />
+  </g>
+  <g class="plate" data-class="ink-plate" data-s="1" data-ink="lagoon" fill="#5f859b" transform="translate(0 -1)" style="mix-blend-mode:multiply">
+    <polygon points="140,496 700,496 648,540 192,540" />
+    <polygon points="200,616 640,616 588,660 252,660" />
+    <polygon points="260,696 580,696 556,716 284,716" />
+    <polygon points="610,174 750,174 750,182 610,182" />
+    <polygon points="570,198 750,198 750,206 570,206" />
+  </g>
+  <g class="plate" data-class="ink-plate" data-s="1" data-ink="key" fill="#433934" transform="translate(0.8 1)" style="mix-blend-mode:multiply">
+    <rect x="64" y="778" width="712" height="158" />
+    <polygon points="80,486 760,486 760,494 80,494" />
+    <polygon points="140,606 700,606 700,614 140,614" />
+    <polygon points="200,726 640,726 640,734 200,734" />
+  </g>
+  <g class="captions" fill="#433934" font-family="sans-serif" font-size="20">
+    <text x="64" y="72">FIELD IMPRESSION / 01</text>
+    <text x="64" y="110">Sea water becomes a harvest</text>
+    <g fill="#fbf1db" font-weight="800">
+      <text x="92" y="842" font-size="64">THE TIDE</text>
+      <text x="92" y="909" font-size="64">LEAVES SALT</text>
+    </g>
+  </g>
+</svg>

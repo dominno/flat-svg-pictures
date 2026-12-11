@@ -1,0 +1,94 @@
+{
+  "slug": "assembly-line",
+  "title": "Assembly Line",
+  "family": "flat",
+  "summary": "A front-elevation cutaway carries cargo through readable machines in adjoining rooms; approved reveals are a complete line, a room arrival and an eased cargo handoff.",
+  "roles": {
+    "ground": [
+      "paper"
+    ],
+    "type": [
+      "caption"
+    ],
+    "architecture": [
+      "wall",
+      "floor"
+    ],
+    "contact": [
+      "shadow"
+    ],
+    "equipment": [
+      "machine",
+      "machine-shade",
+      "machine-light"
+    ],
+    "labour": [
+      "worker",
+      "worker-shade",
+      "worker-light"
+    ],
+    "skin": [
+      "skin"
+    ],
+    "raw-output": [
+      "raw"
+    ],
+    "formed-output": [
+      "formed"
+    ],
+    "fired-output": [
+      "fired"
+    ]
+  },
+  "max_accents": 0,
+  "allow": [],
+  "weights": [],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 15,
+    "min_text_px": 18,
+    "max_text_px": 40,
+    "max_motion_hz": 2,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 8,
+    "min_subject_share": 0.1,
+    "max_subject_share": 0.85,
+    "min_edge_margin": 0.04
+  },
+  "camera": {
+    "hold": "Compare the stations on the same floor.",
+    "pan": "Follow one production dependency into the next room.",
+    "ride": "Stay with the cargo while the surrounding work changes.",
+    "return": "Reconnect a downstream result with its earlier input.",
+    "full-view": "Show the complete route and its output legend."
+  },
+  "rules": {},
+  "pitfalls": [
+    {
+      "id": "stroke",
+      "symptom": "Candidate: the machines look like wire diagrams.",
+      "cause": "Outlines replaced filled parts.",
+      "fix": "Build each machine from three opaque equipment tones."
+    },
+    {
+      "id": "radius",
+      "symptom": "Candidate: a machine reads as another room.",
+      "cause": "Its body has architectural square corners.",
+      "fix": "Round machine bodies and reserve square zones for building surfaces."
+    },
+    {
+      "id": "colour",
+      "symptom": "Candidate: a stage colour is ambiguous.",
+      "cause": "A spare hue was introduced for cargo.",
+      "fix": "Use the output token assigned in the legend."
+    },
+    {
+      "id": "transform",
+      "symptom": "Candidate: a travelling tray jumps away from the conveyor.",
+      "cause": "CSS motion replaces the tray placement.",
+      "fix": "Move an outer wrapper and place the tray on its child."
+    }
+  ]
+}

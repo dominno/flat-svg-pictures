@@ -6,7 +6,8 @@ from flat_svg_pictures.app import stylepacks
 from flat_svg_pictures.core import colors, lint, look
 
 
-@pytest.mark.parametrize('slug', ['iso-diorama', 'pictogram', 'paper-cut'])
+@pytest.mark.parametrize('slug', ['iso-diorama', 'pictogram', 'paper-cut', 'silkscreen',
+                                 'assembly-line', 'line-cutaway', 'transit-map'])
 @pytest.mark.parametrize('folder', ['', 'sketches'])
 def test_proof_and_second_subject_meet_selected_profile(slug, folder):
     pack = stylepacks.load(slug)

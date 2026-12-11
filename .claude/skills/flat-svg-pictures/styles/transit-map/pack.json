@@ -1,0 +1,84 @@
+{
+  "slug": "transit-map",
+  "title": "Transit Map",
+  "family": "ink",
+  "summary": "Orthogonal and diagonal routes join evenly spaced stations with a passenger at the current stop; approved reveals are a complete map, route drawing and an eased station-to-station journey.",
+  "roles": {
+    "ground": [
+      "paper"
+    ],
+    "ink": [
+      "ink"
+    ],
+    "closed": [
+      "closed"
+    ],
+    "accent": [
+      "local",
+      "branch",
+      "loop",
+      "express"
+    ]
+  },
+  "max_accents": 4,
+  "allow": [
+    "stroke",
+    "stroke-dasharray",
+    "pathLength"
+  ],
+  "weights": [
+    2,
+    4,
+    8
+  ],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 7,
+    "min_text_px": 18,
+    "max_text_px": 36,
+    "max_motion_hz": 2,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 8,
+    "min_subject_share": 0.1,
+    "max_subject_share": 0.85,
+    "min_edge_margin": 0.04
+  },
+  "camera": {
+    "hold": "Compare the available routes at the current station.",
+    "pan": "Connect neighbouring stops without changing station scale.",
+    "ride": "Keep the passenger in view as its reachable choices change.",
+    "return": "Revisit a junction after taking a branch.",
+    "full-view": "Show reachability and every terminus together."
+  },
+  "rules": {
+    "radius": false
+  },
+  "pitfalls": [
+    {
+      "id": "accents",
+      "symptom": "Candidate: the legend cannot explain a fifth line.",
+      "cause": "A route received a new decorative hue.",
+      "fix": "Reuse a route colour or simplify to four lines."
+    },
+    {
+      "id": "weights",
+      "symptom": "Candidate: the passenger hides the interchange.",
+      "cause": "The station mark was enlarged with an arbitrary width.",
+      "fix": "Use the 2, 4 and 8 px classes for detail, rings and routes."
+    },
+    {
+      "id": "text",
+      "symptom": "Candidate: a stop name is attached to a moving train.",
+      "cause": "The label was placed inside the route group.",
+      "fix": "Keep horizontal station names in the captions group."
+    },
+    {
+      "id": "draw-ids",
+      "symptom": "Candidate: a route reveal never reaches its terminus.",
+      "cause": "The reveal target is absent or not normalized.",
+      "fix": "Give the entire route a unique path id and pathLength=1."
+    }
+  ]
+}

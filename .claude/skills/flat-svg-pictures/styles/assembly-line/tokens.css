@@ -1,0 +1,17 @@
+:root {
+  --paper: #f6f1e7;
+  --caption: #263c43;
+  --wall: #e2d9c9;
+  --floor: #b9b3a5;
+  --shadow: #a39e91;
+  --machine: #869ba1;
+  --machine-shade: #546f77;
+  --machine-light: #c6d6d6;
+  --worker: #364c64;
+  --worker-shade: #1c303d;
+  --worker-light: #a5baca;
+  --skin: #d6ac80;
+  --raw: #bc6450;
+  --formed: #d7a643;
+  --fired: #39877b;
+}

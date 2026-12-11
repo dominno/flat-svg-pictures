@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" data-style="line-cutaway">
+  <title>Inside a hand grinder</title>
+  <desc>A technical front section of a hand coffee grinder shows the crank, hopper, burr gap and drawer with numbered leaders. A single rust-coloured path traces beans into grounds.</desc>
+  <rect x="0" y="0" width="1120" height="760" class="zone ground" fill="#fbfaf3" />
+  <g data-class="grinder-section" data-s="1" transform="scale(1)">
+    <path d="M280 270 H680 V488 Q680 512 656 512 H304 Q280 512 280 488 Z" fill="#fbfaf3" data-ink-fill-for="case" />
+    <path d="M280 270 H680 V488 Q680 512 656 512 H304 Q280 512 280 488 Z" fill="none" stroke="#303a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="case" pathLength="1" />
+    <path d="M332 182 H628 L594 270 H366 Z" fill="none" stroke="#303a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="hopper" pathLength="1" />
+    <path d="M390 197 H570 M395 206 H565" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M478 270 V169 H617 V154" fill="none" stroke="#303a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="crank" pathLength="1" />
+    <circle cx="632" cy="150" r="16" fill="#fbfaf3" stroke="#303a43" stroke-width="2" />
+    <path d="M464 272 V352 M496 272 V352" fill="none" stroke="#303a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="shaft" pathLength="1" />
+    <path d="M390 322 L426 350 V380 L392 410 M570 322 L516 350 V380 L568 410" fill="none" stroke="#303a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="fixed-burr" pathLength="1" />
+    <path d="M454 326 L476 306 L502 326 L510 380 H446 Z" fill="none" stroke="#303a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="rotor" pathLength="1" />
+    <path d="M396 330 l14 10 M396 396 l14 -9" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M408 330 l14 10 M408 396 l14 -9" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M420 330 l14 10 M420 396 l14 -9" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M542 330 l-14 10 M542 396 l-14 -9" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M554 330 l-14 10 M554 396 l-14 -9" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M566 330 l-14 10 M566 396 l-14 -9" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M358 430 H602 V488 H358 V430" fill="none" stroke="#303a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="drawer" pathLength="1" />
+    <path d="M430 452 H530 V466 H430 V452" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M282 284 l16 -12 M662 284 l16 -12" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M282 302 l16 -12 M662 302 l16 -12" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M282 320 l16 -12 M662 320 l16 -12" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M282 338 l16 -12 M662 338 l16 -12" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M282 356 l16 -12 M662 356 l16 -12" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M282 374 l16 -12 M662 374 l16 -12" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M282 392 l16 -12 M662 392 l16 -12" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M282 410 l16 -12 M662 410 l16 -12" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M415 224 L432 258 L436 298 L436 350 L436 384 L480 420" fill="none" stroke="#b3523e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="bean-path" pathLength="1" />
+    <path d="M471 414 L480 420 L479 409" fill="none" stroke="#b3523e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g class="leaders">
+    <path d="M612 218 H750 V195 H790" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M630 150 H744 V120 H790" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M513 366 H764 V330 H790" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M602 478 H750 V500 H790" fill="none" stroke="#303a43" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g class="captions" fill="#303a43" font-family="sans-serif" font-size="20">
+    <text x="76" y="74" font-size="36">Inside a hand grinder</text>
+    <text x="76" y="116" font-size="20">One route: beans to grounds</text>
+    <text x="810" y="126">1  Crank</text>
+    <text x="810" y="201">2  Hopper</text>
+    <text x="810" y="336">3  Burr gap</text>
+    <text x="810" y="506">4  Drawer</text>
+    <text x="280" y="598" font-size="18">SECTION / FRONT</text>
+    <text x="280" y="644" font-size="20">The accent follows the material</text>
+  </g>
+</svg>

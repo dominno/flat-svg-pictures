@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" data-style="assembly-line">
+  <title>Clay becomes a cup</title>
+  <desc>A pugmill, wheel and open kiln occupy adjoining cutaway rooms. Three workers collect clay, shape a blank and operate the kiln. Cargo colours identify the three output types.</desc>
+  <rect x="0" y="0" width="1120" height="720" class="zone ground" fill="#f3f4f6" />
+  <g data-class="works" data-s="1" transform="scale(1)">
+    <g class="zone">
+      <rect x="80" y="216" width="960" height="18" fill="#e4e7ec" />
+      <rect x="80" y="234" width="16" height="292" fill="#e4e7ec" />
+      <rect x="368" y="234" width="16" height="172" fill="#e4e7ec" />
+      <rect x="704" y="234" width="16" height="172" fill="#e4e7ec" />
+      <rect x="1024" y="234" width="16" height="292" fill="#e4e7ec" />
+      <rect x="80" y="516" width="960" height="22" fill="#d5dae1" />
+    </g>
+    <g class="shadow">
+      <rect x="132" y="502" width="168" height="10" rx="5.0" fill="#1d243029" />
+      <rect x="450" y="502" width="156" height="10" rx="5.0" fill="#1d243029" />
+      <rect x="792" y="502" width="156" height="10" rx="5.0" fill="#1d243029" />
+    </g>
+    <rect x="100" y="438" width="920" height="12" rx="6.0" fill="#6d7c91" />
+    <rect x="100" y="438" width="920" height="5" rx="2.5" fill="#b7c3d3" />
+    <polygon points="340,420 354,426 340,432" fill="#1d2430" />
+    <polygon points="676,420 690,426 676,432" fill="#1d2430" />
+    <polygon points="988,420 1002,426 988,432" fill="#1d2430" />
+    <g data-class="pugmill" data-s="1" transform="scale(1)">
+      <rect x="140" y="350" width="112" height="136" rx="8" fill="#6d7c91" />
+      <rect x="140" y="350" width="112" height="124" rx="8" fill="#8c9bb0" />
+      <rect x="148" y="357" width="96" height="6" rx="3.0" fill="#b7c3d3" />
+      <polygon points="142,302 236,302 218,350 160,350" fill="#8c9bb0" />
+      <polygon points="150,308 228,308 221,320 157,320" fill="#b7c3d3" />
+      <rect x="252" y="388" width="44" height="28" rx="4" fill="#6d7c91" />
+      <rect x="150" y="480" width="14" height="24" rx="4" fill="#6d7c91" />
+      <rect x="230" y="480" width="14" height="24" rx="4" fill="#6d7c91" />
+      <rect x="282" y="408" width="30" height="26" rx="4" fill="#8e6bbf" />
+    </g>
+    <g data-class="worker" data-s="1" transform="translate(318 510) scale(1)">
+      <circle cx="0" cy="-70" r="8" fill="#e3bf8f" />
+      <rect x="-10" y="-56" width="20" height="34" rx="4" fill="#a67a45" />
+      <rect x="-10" y="-56" width="20" height="26" rx="4" fill="#c99a62" />
+      <rect x="-6" y="-53" width="7" height="5" rx="2.5" fill="#e3bf8f" />
+      <rect x="-10" y="-26" width="7" height="26" rx="3.5" fill="#a67a45" />
+      <rect x="3" y="-26" width="7" height="26" rx="3.5" fill="#a67a45" />
+      <polygon points="-5,-50 -11,-46 -29,-82 -23,-88" fill="#c99a62" />
+    </g>
+    <g data-class="wheel" data-s="1" transform="scale(1)">
+      <rect x="480" y="452" width="104" height="44" rx="6" fill="#6d7c91" />
+      <rect x="480" y="452" width="104" height="32" rx="6" fill="#8c9bb0" />
+      <rect x="488" y="459" width="88" height="6" rx="3.0" fill="#b7c3d3" />
+      <rect x="486" y="490" width="12" height="16" rx="6.0" fill="#6d7c91" />
+      <rect x="564" y="490" width="12" height="16" rx="6.0" fill="#6d7c91" />
+      <rect x="468" y="436" width="128" height="12" rx="6.0" fill="#6d7c91" />
+      <rect x="468" y="432" width="128" height="8" rx="4.0" fill="#b7c3d3" />
+      <path d="M506 396 h32 l-4 30 q-12 5 -24 0 Z" fill="#3fa7a3" />
+      <path d="M536 401 q22 -3 20 12 q-1 13 -24 10 l2 -6 q13 3 14 -5 q2 -8 -12 -5 Z" fill="#3fa7a3" />
+    </g>
+    <g data-class="worker" data-s="1" transform="translate(574 510) scale(1)">
+      <circle cx="0" cy="-70" r="8" fill="#e3bf8f" />
+      <rect x="-10" y="-56" width="20" height="34" rx="4" fill="#a67a45" />
+      <rect x="-10" y="-56" width="20" height="26" rx="4" fill="#c99a62" />
+      <rect x="-6" y="-53" width="7" height="5" rx="2.5" fill="#e3bf8f" />
+      <rect x="-10" y="-26" width="7" height="26" rx="3.5" fill="#a67a45" />
+      <rect x="3" y="-26" width="7" height="26" rx="3.5" fill="#a67a45" />
+      <polygon points="-5,-50 -11,-46 -40,-89 -34,-95" fill="#c99a62" />
+    </g>
+    <g data-class="kiln" data-s="1" transform="scale(1)">
+      <rect x="790" y="300" width="150" height="194" rx="8" fill="#6d7c91" />
+      <rect x="790" y="300" width="150" height="182" rx="8" fill="#8c9bb0" />
+      <rect x="798" y="307" width="134" height="6" rx="3.0" fill="#b7c3d3" />
+      <rect x="810" y="338" width="110" height="132" rx="8" fill="#6d7c91" />
+      <rect x="822" y="350" width="86" height="108" rx="8" fill="#f3f4f6" />
+      <rect x="794" y="488" width="14" height="16" rx="4" fill="#6d7c91" />
+      <rect x="922" y="488" width="14" height="16" rx="4" fill="#6d7c91" />
+      <rect x="828" y="364" width="9" height="16" rx="4.5" fill="#3fa7a3" />
+      <rect x="893" y="364" width="9" height="16" rx="4.5" fill="#3fa7a3" />
+      <rect x="828" y="388" width="9" height="16" rx="4.5" fill="#3fa7a3" />
+      <rect x="893" y="388" width="9" height="16" rx="4.5" fill="#3fa7a3" />
+      <rect x="828" y="412" width="9" height="16" rx="4.5" fill="#3fa7a3" />
+      <rect x="893" y="412" width="9" height="16" rx="4.5" fill="#3fa7a3" />
+      <path d="M846 404 h32 l-4 30 q-12 5 -24 0 Z" fill="#c99a62" />
+      <path d="M876 409 q22 -3 20 12 q-1 13 -24 10 l2 -6 q13 3 14 -5 q2 -8 -12 -5 Z" fill="#c99a62" />
+    </g>
+    <g data-class="worker" data-s="1" transform="translate(978 510) scale(1)">
+      <circle cx="0" cy="-70" r="8" fill="#e3bf8f" />
+      <rect x="-10" y="-56" width="20" height="34" rx="4" fill="#a67a45" />
+      <rect x="-10" y="-56" width="20" height="26" rx="4" fill="#c99a62" />
+      <rect x="-6" y="-53" width="7" height="5" rx="2.5" fill="#e3bf8f" />
+      <rect x="-10" y="-26" width="7" height="26" rx="3.5" fill="#a67a45" />
+      <rect x="3" y="-26" width="7" height="26" rx="3.5" fill="#a67a45" />
+      <polygon points="-5,-50 -11,-46 -40,-63 -36,-69" fill="#c99a62" />
+    </g>
+    <rect x="386" y="414" width="26" height="20" rx="4" fill="#8e6bbf" />
+    <path d="M722 404 h32 l-4 30 q-12 5 -24 0 Z" fill="#3fa7a3" />
+    <path d="M752 409 q22 -3 20 12 q-1 13 -24 10 l2 -6 q13 3 14 -5 q2 -8 -12 -5 Z" fill="#3fa7a3" />
+  </g>
+  <g class="captions" fill="#1d2430" font-family="sans-serif" font-size="20">
+    <text x="80" y="78" font-size="40">Clay becomes a cup</text>
+    <text x="80" y="124" font-size="22">A production graph on one floor</text>
+    <text x="142" y="270">01 / MIX</text>
+    <text x="470" y="270">02 / SHAPE</text>
+    <text x="800" y="270">03 / FIRE</text>
+    <text x="80" y="594" font-size="18">OUTPUT KEY</text>
+    <rect x="80" y="618" width="20" height="20" rx="4" fill="#8e6bbf" />
+    <text x="112" y="635">Clay</text>
+    <rect x="268" y="618" width="20" height="20" rx="4" fill="#3fa7a3" />
+    <text x="300" y="635">Formed</text>
+    <rect x="486" y="618" width="20" height="20" rx="4" fill="#c99a62" />
+    <text x="518" y="635">Fired</text>
+    <text x="780" y="635" font-size="18">Cargo moves right</text>
+  </g>
+</svg>

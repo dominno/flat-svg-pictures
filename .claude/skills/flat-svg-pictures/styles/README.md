@@ -16,6 +16,10 @@ test fixtures, excluded from discovery and doctor and parsed directly by tests.
 | [sketchnote](sketchnote/STYLE.md) | ink | Double fineliner, lower-right grey marker and one connecting accent on warm dots. | Workshop memory and connected practical ideas. |
 | [whiteboard](whiteboard/STYLE.md) | ink | Three purposeful marker inks and ghost traces on a glossy board with continuous camera travel. | Sequential reasoning and diagnosis. |
 | [night-board](night-board/STYLE.md) | ink | Chalk and slate with four fixed signals and a broken wrong route. | Teaching comparisons and visible misconceptions. |
+| [silkscreen](silkscreen/STYLE.md) | print | Separate opaque pulls form stepped regions and exposed paper gaps. | Posters, bold comparisons and print-order explanations. |
+| [assembly-line](assembly-line/STYLE.md) | flat | Cargo crosses occupied production rooms in a front-elevation cutaway. | Transformation chains and node-and-edge processes. |
+| [line-cutaway](line-cutaway/STYLE.md) | ink | Thin technical sections name parts and follow one accent path. | Hidden mechanisms and material or force transfer inside an object. |
+| [transit-map](transit-map/STYLE.md) | ink | Coloured services join stations around a current passenger. | Branching workflows, retries and reachability. |
 
 Run `fsp lint --list-styles` to see installed packs, `fsp lint <target> --tokens <file> --style flat` to select one,
 and `fsp lint --style flat --explain stroke` to read its advice. All three support `--json`. `fsp doctor` validates

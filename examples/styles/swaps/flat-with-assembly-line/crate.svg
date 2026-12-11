@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" data-object="crate" data-state="idle" data-floor="56" data-origin="32">
+  <title>Crate</title>
+  <desc>A wooden crate that holds goods.</desc>
+  <metadata>{"states": {"idle": {"moves": false, "sign": "", "look": "still, wood tones"}, "blocked": {"moves": false, "sign": "prohibit", "look": "still, prohibit sign"}, "unknown": {"moves": false, "sign": "unknown", "look": "unknown sign"}}}</metadata>
+  <g class="shadow"><ellipse cx="32" cy="56" rx="23" ry="3" fill="#a39e91"/></g>
+  <g class="body">
+    <rect x="10" y="22" width="44" height="34" rx="6" fill="#546f77"/>
+    <rect x="10" y="22" width="44" height="31" rx="6" fill="#869ba1"/>
+    <rect x="14" y="25" width="36" height="3" rx="1.5" fill="#c6d6d6"/>
+    <rect x="15" y="34" width="34" height="3" rx="1.5" fill="#546f77"/>
+    <rect x="15" y="43" width="34" height="3" rx="1.5" fill="#546f77"/>
+    <rect x="14" y="30" width="4" height="20" rx="2" fill="#c6d6d6"/>
+    <rect x="46" y="30" width="4" height="20" rx="2" fill="#546f77"/>
+  </g>
+</svg>

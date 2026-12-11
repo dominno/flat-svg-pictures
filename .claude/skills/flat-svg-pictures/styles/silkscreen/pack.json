@@ -1,0 +1,78 @@
+{
+  "slug": "silkscreen",
+  "title": "Silkscreen",
+  "family": "print",
+  "summary": "Opaque light-to-dark ink pulls build stepped regions on exposed paper; approved reveals are a finished impression and separate plate proofs before a settled composite.",
+  "roles": {
+    "ground": [
+      "paper"
+    ],
+    "light-pass": [
+      "ochre"
+    ],
+    "middle-pass": [
+      "clay"
+    ],
+    "deep-pass": [
+      "lagoon"
+    ],
+    "key-pass": [
+      "key"
+    ]
+  },
+  "max_accents": 0,
+  "allow": [
+    "mix-blend-mode"
+  ],
+  "weights": [],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 6,
+    "min_text_px": 20,
+    "max_text_px": 64,
+    "max_motion_hz": 2,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 8,
+    "min_subject_share": 0.1,
+    "max_subject_share": 0.85,
+    "min_edge_margin": 0.04,
+    "min_registration_px": 0.5,
+    "max_registration_px": 2
+  },
+  "camera": {
+    "hold": "Let the ink layers and unprinted gaps read together.",
+    "pan": "Connect successive regions of one impression.",
+    "full-view": "Return all pulls to one complete poster."
+  },
+  "rules": {
+    "radius": false
+  },
+  "pitfalls": [
+    {
+      "id": "registration",
+      "symptom": "Candidate: the impression looks digitally perfect.",
+      "cause": "All plates share the same origin.",
+      "fix": "Translate every plate by 0.5 to 2 px."
+    },
+    {
+      "id": "plates-per-area",
+      "symptom": "Candidate: a muddy patch hides the bands.",
+      "cause": "Three ink regions intersect.",
+      "fix": "Separate the bands so at most two plates cover a point."
+    },
+    {
+      "id": "inks",
+      "symptom": "Candidate: the key plate changes colour halfway through.",
+      "cause": "One group contains several ink fills.",
+      "fix": "Use a single opaque matching data-ink fill per plate."
+    },
+    {
+      "id": "text",
+      "symptom": "Candidate: type disappears into a colour layer.",
+      "cause": "Live type was nested inside the illustration.",
+      "fix": "Print the type band last and keep its live letters in a following captions group."
+    }
+  ]
+}

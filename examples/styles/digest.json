@@ -1,5 +1,13 @@
 {
   "files": {
+    "assembly-line.png": {
+      "bytes": 41498,
+      "sha256": "a351e2f6213cca92bd10a6e9ded7fbfa3b8d558add02cec54ceeb72d50add8e2"
+    },
+    "assembly-line.svg": {
+      "bytes": 7196,
+      "sha256": "832eeb1a0200b71142901ef2f59b3f6b633e2d356d01dc320919e7318e23b9af"
+    },
     "drafting.png": {
       "bytes": 42476,
       "sha256": "4d8b6eb5e1999465f989a8ee9640b44e153eb3cb17ce64a014a9bc8606b78be9"
@@ -19,6 +27,18 @@
     "iso-diorama.svg": {
       "bytes": 71010,
       "sha256": "975800e8f62b9d19bcd50b97857243c446e154118e1f30aab21c0ef4cdbc37ff"
+    },
+    "line-cutaway.png": {
+      "bytes": 42280,
+      "sha256": "97b53d5bbb4bb1e42f2fd28082442cc12ed08d5051a0ce280b6f90a75f8c03d7"
+    },
+    "line-cutaway.svg": {
+      "bytes": 5690,
+      "sha256": "da8f47e103b3ce2b485b1f836df7c6c65f001c601ec4d1cc3673c28af00e5f19"
+    },
+    "mixed-styles-review.html": {
+      "bytes": 5381,
+      "sha256": "03e92bd28166e75087ea57bd201e8b9d9cc1074bdb2ca25a889999f814fbfd8d"
     },
     "night-board.png": {
       "bytes": 39408,
@@ -44,6 +64,18 @@
       "bytes": 4248,
       "sha256": "e0aec9f48c69f204432ec7fea3879b3254462c371a1676f82f644c22f2afee1a"
     },
+    "silkscreen.png": {
+      "bytes": 30550,
+      "sha256": "b51c177194e02d843d13f36bd16361f49efab7f96dc853a5b9f48b716b6d03e4"
+    },
+    "silkscreen.svg": {
+      "bytes": 2222,
+      "sha256": "0e3eb0f0447a71e6f3aeefd9da6456510d7bf360145112d82b2ad2829513cdc7"
+    },
+    "sketches/assembly-line.svg": {
+      "bytes": 5364,
+      "sha256": "ffb2d1088cddcb389aae06ea5f4ba1b548dfbacef3b7b1d00f42b27ecc9dc0cd"
+    },
     "sketches/drafting.svg": {
       "bytes": 1553,
       "sha256": "bbe03d6bef9bcf4b2a4bf822776f93d5d1479bea96e31820b97771dfd301da81"
@@ -51,6 +83,10 @@
     "sketches/iso-diorama.svg": {
       "bytes": 29417,
       "sha256": "852d2e823670708827d614813090b5c3d9995b15ff42c575322523369453ae6e"
+    },
+    "sketches/line-cutaway.svg": {
+      "bytes": 3028,
+      "sha256": "fdf9eb3d0925bef900a4e5e9a203149b1f8ee28ea8cf1cd7b5cd2f2d6aa26d90"
     },
     "sketches/night-board.svg": {
       "bytes": 7959,
@@ -64,9 +100,17 @@
       "bytes": 2278,
       "sha256": "4ee0a9707bbb34d5f5e112d731b0b754aaa311ac5a7bee6a13cad55ebc27264c"
     },
+    "sketches/silkscreen.svg": {
+      "bytes": 1853,
+      "sha256": "3b892a6e4fd969955ddff34e846e2c62c343ec755e69d2ef7c7280ad26e0d5f0"
+    },
     "sketches/sketchnote.svg": {
       "bytes": 91488,
       "sha256": "177e1bd7f8752b6a4e337a411dd7134fa3045a07ba5f2099260190ee69508922"
+    },
+    "sketches/transit-map.svg": {
+      "bytes": 3208,
+      "sha256": "44959b3eb08b650bc5f64e7a268579161dda9b9b8cf7a1f9d05420b63ac3d2b6"
     },
     "sketches/whiteboard.svg": {
       "bytes": 9414,
@@ -80,9 +124,17 @@
       "bytes": 138062,
       "sha256": "433354b10e0e6ecc77d92703506af3e994c3aedcc885e38513bf20a08c7ed682"
     },
+    "swaps/assembly-line-with-flat.svg": {
+      "bytes": 7202,
+      "sha256": "006f6f14443a3061434295de1989f6f50da5313a5b5cd23df730e5de14d5c24d"
+    },
     "swaps/drafting-in-night-board-colours.svg": {
       "bytes": 6352,
       "sha256": "b86ecbd9a382d1d7616426848337fe72cf0df0f4de3d5bcbfe3fca4a514d53fc"
+    },
+    "swaps/flat-with-assembly-line/crate.svg": {
+      "bytes": 1105,
+      "sha256": "bb6528d6a38758776bdd25425cdae69c466243e83c2451bae9d8746705f35791"
     },
     "swaps/flat-with-iso-diorama.svg": {
       "bytes": 1105,
@@ -92,6 +144,10 @@
       "bytes": 71010,
       "sha256": "01030bbb64f432cf67bc8b5ca9a39250a4ae2d5e2434d4b31bc06f057740d4a8"
     },
+    "swaps/line-cutaway-with-transit-map.svg": {
+      "bytes": 5690,
+      "sha256": "fae0a4b6980d69bea2037e269406dd429421baf612076ec7933707f868d7b35b"
+    },
     "swaps/night-board-in-drafting-colours.svg": {
       "bytes": 18966,
       "sha256": "24e6a0ac370b87fe9359c4cf0d28040285f6364aa30a47e74fb22cb31af221d4"
@@ -100,17 +156,37 @@
       "bytes": 2772,
       "sha256": "f108809dbc5462235e3de4cd4af3507877918d81183b78613db71b4b993c4a70"
     },
+    "swaps/paper-cut-with-silkscreen.svg": {
+      "bytes": 2775,
+      "sha256": "0d69cab946f3e69033c6fb467131fbb91191f8ae0dde68bbb5dd9742936e0917"
+    },
     "swaps/pictogram-with-paper-cut.svg": {
       "bytes": 4248,
       "sha256": "0e69a2090a2a0ddf39235e5f353a136dae7a680761836e47c7f5e247a20dd871"
+    },
+    "swaps/silkscreen-with-paper-cut.svg": {
+      "bytes": 2222,
+      "sha256": "18e9777d9b737391789645eec9911a64cab0e6521b839fa62539434c10412f26"
     },
     "swaps/sketchnote-in-whiteboard-colours.svg": {
       "bytes": 138062,
       "sha256": "34c86fb53fc8bcbe66a9c584545b7d94c475b5ba744513918e00d2f775dcaab0"
     },
+    "swaps/transit-map-with-line-cutaway.svg": {
+      "bytes": 4984,
+      "sha256": "dce61e1ecc9cf5774367d3b07470c5b8a79ebf85b23b9cf44fe9cda23db81201"
+    },
     "swaps/whiteboard-in-sketchnote-colours.svg": {
       "bytes": 29801,
       "sha256": "7ca395f6650b21c84b06847eaeb587c5791b0799180cb8147348f2fdfa65765b"
+    },
+    "transit-map.png": {
+      "bytes": 50123,
+      "sha256": "fe8da240a457b3b59f49cf6eaaaaf3914921e964ae2ef924966fd464dadb8004"
+    },
+    "transit-map.svg": {
+      "bytes": 4984,
+      "sha256": "889b24ed1c5a6b9ba7b808336cc3f256f258b7b20f11e105a92a753bac860b65"
     },
     "whiteboard.png": {
       "bytes": 39290,
@@ -121,15 +197,21 @@
       "sha256": "77903499b8af6190e5c7021381e7ccb8b1ae8a056d19bde61291ac41b2a1b860"
     }
   },
-  "generated": "2026-12-11T08:38:36Z",
+  "generated": "2026-12-11T08:56:24Z",
   "inputs": {
-    "../../.claude/skills/flat-svg-pictures/styles/README.md": "0a43153b3f45f8a41ff9bf3f37be56bcd8a6742780f4edfbf61c42f1ac7f93c5",
+    "../../.claude/skills/flat-svg-pictures/styles/README.md": "527bbe2832cb3b2ab68bc1120cb3e7e41ff051c91c5f6703a74207e7eb050404",
+    "../../.claude/skills/flat-svg-pictures/styles/assembly-line/STYLE.md": "e26f96b8c185e77ad25ca0e75efec837dbd184a3ea878242071ef6c4dbfa7384",
+    "../../.claude/skills/flat-svg-pictures/styles/assembly-line/pack.json": "6146bd429f6be88c63b56f5754a8bcb2bf8d101ec50f0a6f1124086b1b5e4925",
+    "../../.claude/skills/flat-svg-pictures/styles/assembly-line/tokens.css": "961167ba7bd43350a6bc56c88df412e5ae7fee234bcf5464ea1c447b799daa80",
     "../../.claude/skills/flat-svg-pictures/styles/drafting/STYLE.md": "244d29300e44b6cd1ed1f9f1fd31757e936c30b49ee1cd09f9967ad6c4a3e2ed",
     "../../.claude/skills/flat-svg-pictures/styles/drafting/pack.json": "f7ec25e67db51f889d4e8505094e7f47297e7c59a0ab5683afa58ce8a153d02a",
     "../../.claude/skills/flat-svg-pictures/styles/drafting/tokens.css": "5f0d90c557af75eb2fec7920d80100923adee29feb2b3f81d88ebf63a2b8d22a",
     "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/STYLE.md": "a3373d0e4ce9deefd78717fae88a7eb5b00e1f69d07eebb4b8e637e9ec9480e1",
     "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/pack.json": "62a1e979e2f7422dbf618b5ed3ca1bc6e98c019be981be30a01bb4a9b0ef4bf5",
     "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/tokens.css": "cb678fa094b7127dff6c5b98066b714acb3ca407635f869dff9242288652d759",
+    "../../.claude/skills/flat-svg-pictures/styles/line-cutaway/STYLE.md": "0e1d74629b300d8e2272b9b7eb86a40778c2b7087deea469788bdc2fe2063b0a",
+    "../../.claude/skills/flat-svg-pictures/styles/line-cutaway/pack.json": "8c60a726377a78df7af718260de24a4ba1525d56efe3bd42755b2ecec101ea5e",
+    "../../.claude/skills/flat-svg-pictures/styles/line-cutaway/tokens.css": "6748852c3ce4bc188fcf289504899a1f49bfa22bc47b3de38137d088102f4cd6",
     "../../.claude/skills/flat-svg-pictures/styles/night-board/STYLE.md": "d038512aef6f1c2be18354532e04a2b211e241e0f62a1bb96a855e0d47f0414d",
     "../../.claude/skills/flat-svg-pictures/styles/night-board/pack.json": "9e7b4fefbcf6bb49ac90b1d68b3146a12c0f82912b948887f4e0391d92767608",
     "../../.claude/skills/flat-svg-pictures/styles/night-board/tokens.css": "1ba3b05080af14833f32a0655fe5ea53e340092102668b1d1044c558028d9e16",
@@ -139,13 +221,21 @@
     "../../.claude/skills/flat-svg-pictures/styles/pictogram/STYLE.md": "46d08791f61a54decd0df602e4b32c74e9f1bce6bb8c881e11ccd258b8999755",
     "../../.claude/skills/flat-svg-pictures/styles/pictogram/pack.json": "f697f2376d40db0218e4149739f02695d2374cd152a03bbe1801ebf7b7393c03",
     "../../.claude/skills/flat-svg-pictures/styles/pictogram/tokens.css": "ea48fa96b378b74719336a3399d50a9b6ae8c7da0f0e0f1f5d7fbab9115995e7",
+    "../../.claude/skills/flat-svg-pictures/styles/silkscreen/STYLE.md": "bcf11abb754ee78e7344146e21f9214fb7f7a80a2008ea09af8cef6b7290fc99",
+    "../../.claude/skills/flat-svg-pictures/styles/silkscreen/pack.json": "e49e540fa96cc2b8b4aa70bb9b6b6bd1bda78f9ccd63f849fc10730b7342c55d",
+    "../../.claude/skills/flat-svg-pictures/styles/silkscreen/tokens.css": "b01a8de41d4757a4341c75821dc5e8ecc2d59aada972fdbda89a1967c5db0bed",
     "../../.claude/skills/flat-svg-pictures/styles/sketchnote/STYLE.md": "ed1c772e94f766dd28d48f77f5c118ec17ac7326f0b64885387944c359288bf2",
     "../../.claude/skills/flat-svg-pictures/styles/sketchnote/pack.json": "553779cebd262d215506bcb8836e234cb3974c0f697ae9de0db7026b052daf9b",
     "../../.claude/skills/flat-svg-pictures/styles/sketchnote/tokens.css": "d32acdd3da21ea3a80c74e92b7f083c8820ee602d03f49384584bce6e6a28a6a",
+    "../../.claude/skills/flat-svg-pictures/styles/transit-map/STYLE.md": "dff7a09f859157ed3e7e90f0fa9ead92b5c6db7a6e9fd69240b24bfa2092a8ad",
+    "../../.claude/skills/flat-svg-pictures/styles/transit-map/pack.json": "6b0d344b723c387b40f55524cf5134dc105c3aab06fd2f33ac35c4c04308857a",
+    "../../.claude/skills/flat-svg-pictures/styles/transit-map/tokens.css": "b19964cffa0d233c105e26aa4d6bb5b68232086fbb9f66fe836987d4bbdea633",
     "../../.claude/skills/flat-svg-pictures/styles/whiteboard/STYLE.md": "5fdbe5a043aaebe6c99e79d9a4d27d93796029b16deb4a342668efad0d617b94",
     "../../.claude/skills/flat-svg-pictures/styles/whiteboard/pack.json": "edefc9b35ba83a7c3545deaf6e813ab04624d48f99a098e9855efce7cf24c756",
     "../../.claude/skills/flat-svg-pictures/styles/whiteboard/tokens.css": "03f4ac9ae38c2ec8e4237f02efe01fa0392deec066f563fbe1db041fa8623d01",
     "iso-diorama.scene.json": "6df43382f47db827b8740ce0a45221078071b1386b3e8110d26ac2be3b08b714",
+    "mixed-style-look-review.json": "3cc56f755b93716e26825d1002c196fdd6deaaaae071d6a8e59f1a2ec3c9fc92",
+    "mixed-style-token-swap-review.json": "1870299448c943a9e78fb9f418bce02ad52e70a74a9c7d21c39eac22e79f6daf",
     "token-swap-review.json": "cb04a4b816d5fa8067452e67ec4a4681a48f55a8c3fe990b5ee8e2aaf9a72b0a"
   }
 }

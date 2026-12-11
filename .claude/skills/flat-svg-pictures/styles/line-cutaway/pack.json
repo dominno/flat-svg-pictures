@@ -1,0 +1,78 @@
+{
+  "slug": "line-cutaway",
+  "title": "Line Cutaway",
+  "family": "ink",
+  "summary": "A thin technical section opens a real object on warm paper and follows one accent path; approved reveals are a complete section and ordered contour-to-interior-to-path drawing.",
+  "roles": {
+    "ground": [
+      "paper"
+    ],
+    "ink": [
+      "ink"
+    ],
+    "accent": [
+      "flow"
+    ]
+  },
+  "max_accents": 1,
+  "allow": [
+    "stroke",
+    "stroke-dasharray",
+    "pathLength"
+  ],
+  "weights": [
+    1,
+    2
+  ],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 3,
+    "min_text_px": 18,
+    "max_text_px": 36,
+    "max_motion_hz": 2,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 8,
+    "min_subject_share": 0.1,
+    "max_subject_share": 0.85,
+    "min_edge_margin": 0.04
+  },
+  "camera": {
+    "hold": "Read the numbered part references against the open object.",
+    "push": "Inspect one internal connection without losing its part number.",
+    "pull": "Relate a mechanism to its housing.",
+    "pan": "Trace the single explained path between parts.",
+    "return": "Reconnect an internal detail with the external object.",
+    "full-view": "Restore the complete section and its references."
+  },
+  "rules": {
+    "radius": false
+  },
+  "pitfalls": [
+    {
+      "id": "weights",
+      "symptom": "Candidate: leaders compete with the shell.",
+      "cause": "Unlisted heavy strokes were introduced.",
+      "fix": "Use 2 px for cut contours and 1 px for leaders and hidden detail."
+    },
+    {
+      "id": "ink-order",
+      "symptom": "Candidate: the casing has a filled black face.",
+      "cause": "Fill and outline share one stroked path.",
+      "fix": "Draw the paper-coloured linked fill before the unfilled contour."
+    },
+    {
+      "id": "accents",
+      "symptom": "Candidate: two routes look equally active.",
+      "cause": "A second accent hue was added.",
+      "fix": "Keep only the one flow token on the explained path."
+    },
+    {
+      "id": "draw-ids",
+      "symptom": "Candidate: the reveal skips a component.",
+      "cause": "A target lacks a unique normalized path.",
+      "fix": "Give each revealed contour one id and pathLength=1."
+    }
+  ]
+}
