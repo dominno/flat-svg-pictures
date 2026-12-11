@@ -14,7 +14,7 @@ PALETTE = {'wood': '#c99a62', 'ink': '#ffffff', 'accent': '#d64545'}
 
 
 def findings(body='', style='', **changes):
-    changes.setdefault('family', 'iso')  # Generic pack checks; ink adds its own language rules.
+    changes.setdefault('family', 'flat')  # Generic pack checks; ink and iso add their own rules.
     return lint.check_files({'p.svg': view(body, style=style)}, PALETTE, pack(**changes))
 
 
@@ -41,7 +41,7 @@ def test_every_example_has_the_same_findings_with_default_and_loaded_flat():
 def test_switches_remove_only_the_named_rules_from_legacy_findings():
     fixture = json.loads((ROOT / 'tests/fixtures/flat-findings.json').read_text())
     for rule in {f['rule'] for f in fixture['findings']}:
-        selected = pack(family='iso', rules={rule: False})
+        selected = pack(family='flat', rules={rule: False})
         actual = [asdict(f) for f in lint.check_files(fixture['files'], fixture['tokens'], selected)]
         assert actual == [f for f in fixture['findings'] if f['rule'] != rule]
 

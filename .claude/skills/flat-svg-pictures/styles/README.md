@@ -2,7 +2,9 @@
 
 A pack is a lint profile, stored as `styles/<slug>/pack.json` inside the installed skill. The helper loads it
 through the files port and parses it in pure core code. A family names a visual direction; it does not select
-another implementation. This release ships only `flat`, the default profile for the existing pictures.
+another implementation for a slug. Family `iso` adds geometry checks; this release ships only `flat` as a selectable
+profile. The `_test-iso` folder is a private test fixture, excluded from discovery and doctor, with slug `test-iso`
+for direct parsing in tests. Folders beginning `_test-` are reserved for these fixtures.
 
 Run `fsp lint --list-styles` to see installed packs, `fsp lint <target> --tokens <file> --style flat` to select one,
 and `fsp lint --style flat --explain stroke` to read its advice. All three support `--json`. `fsp doctor` validates
@@ -23,7 +25,7 @@ limits and pitfalls are immutable too. JSON lists become tuples or a frozenset, 
 |---|---|---|
 | `slug` | required string | Lowercase words separated by single hyphens, beginning with a letter; matches its folder. |
 | `title` | required nonempty string | Human-readable name. |
-| `family` | required string | One of `flat`, `ink`, `iso`, `print`; `ink` also enables its line-language checks. |
+| `family` | required string | One of `flat`, `ink`, `iso`, `print`; `ink` adds its line-language checks, `iso` its geometry checks. |
 | `summary` | required nonempty string | One sentence on one line. |
 | `roles` | object, `{}` | Role name to a nonempty list of token names without `--`; names use letters, digits, underscores and hyphens, starting with a letter or underscore. |
 | `max_accents` | nonnegative integer or `null`, `null` | Maximum distinct used colours from the role named `accent`; `null` leaves it unlimited. |
@@ -70,9 +72,11 @@ count declarations even in unused selectors or definitions. The original flat ch
 
 `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`, `text`, `steps`, `reduced-motion`, `rate`, `linear`,
 `budget`, `keyframes`, `transform`, `states`, `style`, `features`, `roles`, `accents`, `inks`, `text-size`,
-`weights`, `ink-order`, `draw-ids`. The last three apply only to family `ink`: allowed widths (including signs),
-linked ground fills before outlines, and normalized reveal targets. See [Ink family](../references/style.md#ink-family)
-and [Drawing on](../references/animation.md#drawing-on).
+`weights`, `ink-order`, `draw-ids`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`. `weights`, `ink-order` and
+`draw-ids` apply only to family `ink`: allowed widths (including signs), linked ground fills before outlines, and
+normalized reveal targets; see [Ink family](../references/style.md#ink-family) and
+[Drawing on](../references/animation.md#drawing-on). The four `iso-` rules run only for `family: iso`; their
+contracts are in [Isometric family](../references/style.md#isometric-family).
 The fixed registry is `scripts/flat_svg_pictures/core/rule_registry.py`. Switches filter findings by id after the
 same lint pipeline runs. Disabling `xml` suppresses its finding but an unparseable file still cannot be inspected.
 

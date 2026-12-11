@@ -15,8 +15,10 @@ Below, `<skill>` is the absolute path of the folder that holds this SKILL.md: Cl
 in `references/`; every command and option is in [commands](references/commands.md).
 
 The output is plain SVG with inline CSS: no script, no fonts, no external references, so a picture works in an `<img>`,
-in Markdown and inline in HTML. You write the geometry; the helper scaffolds, checks, times and records it.
-For `ink` packs, `stroke` renders seeded polylines and curves; see [Ink family](references/style.md#ink-family).
+in Markdown and inline in HTML. For flat objects you write the SVG; the helper scaffolds, checks, times and records
+it. For `ink` packs, `stroke` renders seeded polylines and curves; see [Ink family](references/style.md#ink-family).
+For isometric primitives, `fsp iso <scene.json> --out <fragment>` generates depth-sorted polygon geometry from
+material tokens; see [Isometric family](references/style.md#isometric-family).
 
 Style packs are data profiles for `lint`: `--style <slug>` selects `<skill>/styles/<slug>/pack.json`; the default
 `flat` pack keeps the current side-view rules. `lint --list-styles` lists installed profiles and

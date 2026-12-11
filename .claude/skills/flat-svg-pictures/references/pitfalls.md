@@ -22,5 +22,6 @@ Mistakes that happen again and again with drawn and animated pictures, what they
 | A still state that moves | A blocked or unknown object looks alive | States table: `moves: false`; ship no animation in that file | lint: states |
 | A state file on another canvas | The object jumps or resizes when its state changes | One canvas, floor line and origin for all of an object's files | lint: states; `new-object --state` copies them |
 | Outlines | Ink lines make the style heavy and break the flat look | No stroke on bodies; strokes only inside signs | lint: stroke |
+| Isometric composite overlap | A cap or a hatch covers a neighbouring component that should be in front | Leave screen clearance between projected parts; average x+y+z sorting does not resolve every intersection. Add a deliberate component `bias` and regenerate when overlap is intentional | lint: iso-order checks declared depth order; inspect the composition for clearance |
 | Gradients and filters | Soft shading and blurred shadows break the flat style and slow rendering | Three flat tones and one flat contact shadow | lint: flat |
 | Claimed but not checked | A report says "looks right" for a frame nobody captured | Report each rung of the ladder as done or not run | [verification](verification.md) |

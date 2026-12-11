@@ -18,6 +18,7 @@ to the current folder.
 | `sheet <folder> [--out <html>] [--title <text>] [--json]` | Writes an HTML contact sheet of every `.svg` under the folder, each at 1x on a floor tint and at 2x on white | writes the sheet (default `<folder>/index.html`) |
 | `digest <folder> [--input <file>]... [--write] [--json]` | With `--write`, records the sha256 of the folder's `.svg`, `.html` and `.css` files and of the inputs; without, reports CURRENT, STALE, CHANGED or MISSING (exit 1 unless CURRENT) | with `--write`, writes `<folder>/digest.json` |
 | `capture <file> --out <png> [--at <s>] [--scale <k>] [--reduced-motion] [--json]` | Writes a PNG of an `.svg` or `.html` file with every animation paused at `--at` seconds; needs Playwright with Chromium, else exits 1 with "not run" | writes the PNG |
+| `iso <scene.json> --out <fragment> [--tokens <file>] [--json]` | Builds isometric boxes, footprint prisms, faceted cylinders and stratified stacks as depth-sorted polygons | writes a `<g>` SVG fragment |
 <!-- add-command: rows -->
 
 ## new-object
@@ -42,7 +43,8 @@ a floor line outside the lower half, a material without its tones, a sign withou
 Reads every `.svg` under the folder (hidden folders skipped), or the one file named. Each finding prints as
 `<file>:<line>: <level> [<rule>] <message>`. Rules: `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`,
 `text`, `steps`, `reduced-motion`, `rate`, `linear` (warning), `budget`, `keyframes`, `transform`, `states`, `style`,
-`features`, `roles`, `accents`, `inks`, `text-size`; for ink packs, `weights`, `ink-order`, `draw-ids`. What each
+`features`, `roles`, `accents`, `inks`, `text-size`; for ink packs, `weights`, `ink-order`, `draw-ids`; for
+`family: iso`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`. What each
 one means: [style](style.md), [animation](animation.md), [objects](objects.md). A folder with no `.svg` file is a
 failure (exit 1), not a pass.
 
@@ -147,3 +149,53 @@ download. Without Playwright or a browser it exits 1 with `not run: ...` and the
 
 `0` success; `1` a check found a problem, or a command could not finish (a missing file, no browser); `2` invalid
 arguments; `4` a rule refused the input; `130` interrupted. See [architecture](architecture.md#exit-codes).
+
+## iso
+
+`iso <scene.json> --out <fragment> [--tokens <file>] [--json]` writes a reusable SVG `<g>` fragment. `--out` is
+required. `--tokens` defaults to the installed `assets/tokens.css`; a project can pass CSS or JSON tokens.
+`--json` reports `ok` and the absolute `written` path. Invalid scenes are refused (exit 4), missing files fail
+(exit 1), and validation happens before output is written or replaced. Wrap the fragment as described in
+[Isometric family](style.md#isometric-family).
+
+```json
+{
+  "seed": 7,
+  "objects": [
+    {"type": "box", "at": [0, 0, 0], "size": [40, 30, 20], "material": "wood"},
+    {"type": "prism", "at": [60, 0, 0], "height": 20, "material": "steel",
+     "footprint": [[0, 0], [30, 0], [30, 12], [15, 12], [15, 30], [0, 30]]},
+    {"type": "cyl", "at": [0, 60, 0], "radius": 15, "height": 25, "facets": 24, "material": "teal"},
+    {"type": "stack", "at": [60, 60, 0], "size": [35, 25], "material": "paper",
+     "layers": [{"height": 5}, {"height": 7, "material": "wood"}]}
+  ]
+}
+```
+
+The scene has only `objects` (1 to 1000 entries) and optional integer `seed` (default 0). Geometry uses no random
+choices; seed is accepted for repeatable scene pipelines and does not change these primitives. Repeated inputs
+produce byte-identical bytes, without clocks or global random state. Duplicate keys, unknown fields, booleans in
+numeric fields and non-finite numbers are refused. Coordinates and bias have absolute magnitude at most 1,000,000;
+dimensions are positive and at most 1,000,000. Values use world units. Output numbers have six decimal places at
+most; leave room for rounding when choosing very small dimensions.
+
+Every object needs `type` and `material`. Common optional fields are `at` (three coordinates, default `[0,0,0]`),
+`bias` (default 0, added to each face's mean x+y+z sort key), and `cut` (below). A material requires opaque base,
+`-light` and `-shade` tokens. Faces across all objects and strata are sorted together; exact ties keep input order.
+
+| Type | Additional fields |
+|---|---|
+| `box` | `size: [width, depth, height]`; the lower rear corner is `at`. |
+| `prism` | `height` and `footprint: [[x,y], ...]`, 4 to 64 perimeter points relative to `at`, without a repeated closing point. A simple orthogonal perimeter can be concave; clockwise input is reversed. Edges must follow world x or y. |
+| `cyl` | `radius`, `height`, and optional `facets` (default 24, a multiple of 4 from 8 to 96). `at` is the bottom centre. The visible half of the rim is extruded into vertical facets. |
+| `stack` | `size: [width, depth]` and `layers`, 1 to 64 objects with positive `height` and optional `material` overriding the parent. Strata rise in list order; total height is the sum. |
+
+For example, add `"cut": {"face": "right", "depth": 12, "steps": 3}` to any object to remove a stair-shaped
+region. `face` is `top` (default), `left` or `right`. A right cut retreats from maximum x; left and top cuts open
+from maximum y. Each higher stratum of the cut retreats farther, reaching `depth` at the final level. The original
+full cap/side is replaced by stepped surfaces and opaque filled hatch strips. `depth` defaults to half the
+footprint span along the cut axis and must be smaller than that span. `steps` defaults to 3, from 2 to 16. A stack
+applies the same cut to each material layer. Choose a footprint whose clipped portions stay connected.
+
+The helper sorts average depths, not a general solid model. It does not resolve intersecting composites, subtract
+one object from another or detect screen clearance; use placement and `bias` deliberately and inspect the result.

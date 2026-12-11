@@ -10,6 +10,7 @@ from typing import FrozenSet, Generic, Iterator, Optional, Tuple, TypeVar
 
 from . import config
 from .errors import Refused
+from .json_data import unique_object
 from .rule_registry import ALLOW, RULE_IDS
 
 T = TypeVar('T')
@@ -77,7 +78,7 @@ FLAT = StylePack('flat', 'Flat side view', 'flat', 'Rounded side-view objects in
 def parse(text: str) -> StylePack:
     """Reject unknown keys, duplicate keys, wrong JSON types and invalid values, naming the offending key."""
     try:
-        data = _object(json.loads(text, object_pairs_hook=_unique), 'pack', (
+        data = _object(json.loads(text, object_pairs_hook=unique_object), 'pack', (
             'slug', 'title', 'family', 'summary', 'roles', 'max_accents', 'allow', 'weights', 'limits', 'rules',
             'pitfalls'))
     except ValueError as problem:
@@ -101,15 +102,6 @@ def validate_slug(slug: str) -> str:
     if not SLUG.fullmatch(slug):
         raise Refused('slug: expected lowercase words joined by single hyphens, starting with a letter')
     return slug
-
-
-def _unique(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise Refused('{}: duplicate key'.format(key))
-        result[key] = value
-    return result
 
 
 def _object(value, key: str, keys=None) -> dict:

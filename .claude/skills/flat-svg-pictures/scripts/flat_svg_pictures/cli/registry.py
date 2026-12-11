@@ -10,6 +10,7 @@ from . import stroke_cmd
 from . import sheet_cmd
 from . import digest_cmd
 from . import capture_cmd
+from . import iso_cmd
 # add-command: imports
 
 COMMANDS = (
@@ -22,5 +23,6 @@ COMMANDS = (
     sheet_cmd,
     digest_cmd,
     capture_cmd,
+    iso_cmd,
     # add-command: commands
 )

@@ -44,6 +44,12 @@ Ink geometry stays pure in `core/stroke.py` (local seeded generator and path out
 and output. `core/draw.py` builds one-shot reveal CSS and validates its targets; `core/lint_ink.py` checks explicit
 ground-fill paint order. The existing timeline composes draw CSS with travel without changing station-only output.
 
+Isometric generation uses `core/iso.py` for scene validation and fragment serialization, `core/iso_geometry.py`
+for world-space surfaces and projection, and `app/iso.py` for scene/token reads and the fragment write through
+existing ports. `cli/iso_cmd.py` drives it. `core/lint_iso.py` adds checks only for packs of family `iso`, with
+screen-space transforms in `core/iso_transform.py`. `core/json_data.py` shares duplicate-key rejection between
+scene and style-pack parsing. Test-only `_test-` pack folders are excluded by the app loader.
+
 ## Rules
 
 - **Hexagonal.** `core/` and `app/` import only pure standard library modules from an allowlist, by their exact

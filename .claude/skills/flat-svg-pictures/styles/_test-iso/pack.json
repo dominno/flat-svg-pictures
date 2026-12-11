@@ -1,0 +1,14 @@
+{
+  "slug": "test-iso",
+  "title": "Isometric test fixture",
+  "family": "iso",
+  "summary": "Three opaque material tones on projected polygon faces.",
+  "allow": ["stroke"],
+  "weights": [1, 2],
+  "pitfalls": [
+    {"id": "iso-axes", "symptom": "A straight edge drifts off the grid.", "cause": "A point or transform changes its projected axis.", "fix": "Project x and y at 30 degrees and keep z vertical."},
+    {"id": "iso-tones", "symptom": "Lighting changes between faces.", "cause": "A face uses another material tone.", "fix": "Use light on top, base on the left and shade on the right."},
+    {"id": "iso-order", "symptom": "A rear face covers a front face.", "cause": "Composite depths interleave.", "fix": "Leave clearance or set an explicit bias on the affected component."},
+    {"id": "iso-alpha", "symptom": "A solid shows objects behind it.", "cause": "A paint or group lowers its opacity.", "fix": "Use opaque material tokens and opacity one."}
+  ]
+}

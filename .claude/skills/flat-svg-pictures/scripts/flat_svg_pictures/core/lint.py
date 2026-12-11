@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Mapping, Tuple
 
-from . import lint_ink, lint_motion, lint_objects, lint_profile, lint_style, svg
+from . import lint_ink, lint_iso, lint_motion, lint_objects, lint_profile, lint_style, svg
 from .errors import Refused
 from .findings import Finding
 from .stylepack import FLAT, StylePack
@@ -29,6 +29,7 @@ def check_files(files: Mapping[str, str], tokens: Mapping[str, str], pack: Style
         found += lint_profile.check(path, root, tokens, pack)
         if pack.family == 'ink':
             found += lint_ink.check(path, root, tokens, pack)
+        found += lint_iso.check(path, root, tokens, pack)
     found += lint_objects.check(parsed)
     return sorted((finding for finding in found if pack.enabled(finding.rule)), key=_order)
 
