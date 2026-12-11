@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" data-style="drafting" aria-labelledby="title desc">
+<title id="title">Leaf aperture study</title>
+<desc id="desc">Original ink study; reduced motion shows the complete drawing.</desc>
+<style>
+
+</style>
+<g class="zone"><rect width="960" height="640" fill="#142f4d"/></g>
+<path id="leaf-axis" d="M210 310H716" fill="none" stroke="#7894aa" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="18 5 3 5"/>
+<path d="M230 310Q470 110 710 310Q470 510 230 310Z" fill="#142f4d" data-ink-fill-for="leaf"/>
+<path id="leaf" d="M230 310Q470 110 710 310Q470 510 230 310" fill="none" stroke="#edf6fc" stroke-width="2.5" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+<path id="veins" d="M230 310H710 M390 310L450 240 M490 310L550 240 M390 310L450 380 M490 310L550 380" fill="none" stroke="#edf6fc" stroke-width="1.5" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+<path id="measure" d="M230 440V472 M710 440V472 M230 460H710 M230 460L243 454 M710 460L697 466" fill="none" stroke="#edf6fc" stroke-width="0.75" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" /><g class="captions" font-family="monospace"><text x="70" y="80" font-size="30" fill="#edf6fc">LEAF APERTURE</text>
+<text x="450" y="494" font-size="20" fill="#edf6fc">480</text></g>
+</svg>

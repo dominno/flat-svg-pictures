@@ -12,7 +12,7 @@ from flat_svg_pictures.core import colors, iso, lint, stylepack, svg
 from flat_svg_pictures.core.errors import Refused
 from flat_svg_pictures.core.iso_geometry import project
 from flat_svg_pictures.port import files
-from helpers import view
+from helpers import view, public_styles
 from test_files_port import FakeFiles
 
 TOKENS = colors.parse_tokens((SKILL / 'assets/tokens.css').read_text(), 'css')
@@ -229,7 +229,7 @@ def test_iso_rules_only_run_for_family_iso_and_obey_rule_switches():
 
 
 def test_private_fixture_does_not_change_style_discovery_or_doctor():
-    assert [p.slug for p in stylepacks.list_styles()] == ['flat', 'iso-diorama', 'paper-cut', 'pictogram']
+    assert [p.slug for p in stylepacks.list_styles()] == public_styles()
     assert not any('_test-' in c.name for c in stylepacks.validate_all())
     assert PACK.family == 'iso'
 

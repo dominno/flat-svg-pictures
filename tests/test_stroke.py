@@ -7,6 +7,8 @@ import re
 
 import pytest
 
+from helpers import public_styles
+
 from conftest import SKILL
 from flat_svg_pictures.app import stroke as usecase, stylepacks
 from flat_svg_pictures.cli.main import main
@@ -133,7 +135,7 @@ def test_style_flag_can_select_the_pack_and_flat_cannot_generate_ink():
 
 
 def test_test_pack_is_not_listed_or_validated_as_an_installed_style():
-    slugs = ['flat', 'iso-diorama', 'paper-cut', 'pictogram']
+    slugs = public_styles()
     assert [pack.slug for pack in stylepacks.list_styles()] == slugs
     assert [check.name for check in stylepacks.validate_all()] == ['styles/' + slug for slug in slugs]
 

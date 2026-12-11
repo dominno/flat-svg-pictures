@@ -3,7 +3,7 @@
 RULE_IDS = frozenset(('xml', 'root', 'flat', 'stroke', 'colour', 'opacity', 'radius', 'text', 'steps',
                       'reduced-motion', 'rate', 'linear', 'budget', 'keyframes', 'transform', 'states',
                       'style', 'features', 'roles', 'accents', 'inks', 'text-size',
-                      'weights', 'ink-order', 'draw-ids', 'camera',
+                      'weights', 'ink-order', 'ink-dashes', 'draw-ids', 'camera',
                       'iso-axes', 'iso-tones', 'iso-order', 'iso-alpha',
                       'registration', 'plates-per-area', 'knockout', 'readtime', 'pictogram-count'))
 

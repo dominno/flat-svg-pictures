@@ -12,7 +12,7 @@ from flat_svg_pictures.app import doctor, lint, stylepacks
 from flat_svg_pictures.cli.main import main
 from flat_svg_pictures.core.errors import Refused
 from flat_svg_pictures.port import files
-from helpers import TOKENS, view
+from helpers import TOKENS, view, public_styles
 from test_files_port import FakeFiles
 from test_stylepack import BASE
 
@@ -85,7 +85,7 @@ def test_lint_uses_the_selected_file_profile_instead_of_builtin_defaults():
 def test_list_styles_and_explain_need_neither_target_nor_tokens(capsys):
     assert main(['lint', '--list-styles', '--json']) == 0
     result = json.loads(capsys.readouterr().out)
-    assert result['ok'] and [p['slug'] for p in result['styles']] == ['flat', 'iso-diorama', 'paper-cut', 'pictogram']
+    assert result['ok'] and [p['slug'] for p in result['styles']] == public_styles()
     assert main(['lint', '--explain', 'stroke', '--json']) == 0
     result = json.loads(capsys.readouterr().out)
     assert result['style'] == 'flat' and result['rule'] == 'stroke'

@@ -1,0 +1,97 @@
+{
+  "title": "Night board",
+  "summary": "Chalk and slate teach one branching decision with four fixed signals and a broken wrong route.",
+  "roles": {
+    "ground": [
+      "board"
+    ],
+    "scaffold": [
+      "slate"
+    ],
+    "ink": [
+      "chalk"
+    ],
+    "attention": [
+      "attention"
+    ],
+    "value": [
+      "value"
+    ],
+    "correct": [
+      "correct"
+    ],
+    "wrong": [
+      "wrong"
+    ],
+    "accent": [
+      "attention",
+      "value",
+      "correct",
+      "wrong"
+    ]
+  },
+  "weights": [
+    1.5,
+    3,
+    5
+  ],
+  "max_accents": 4,
+  "camera": {
+    "hold": "Allow the learner to compare both outcomes.",
+    "push": "Isolate the decision that changes the result.",
+    "pull": "Restore the alternatives around the decision.",
+    "pan": "Connect a premise with its consequence.",
+    "full-view": "Return the lesson to one teachable screen."
+  },
+  "slug": "night-board",
+  "family": "ink",
+  "allow": [
+    "stroke",
+    "stroke-dasharray",
+    "pathLength"
+  ],
+  "read_rate": 2.7,
+  "read_pad": 0.8,
+  "limits": {
+    "max_inks": 7,
+    "min_text_px": 20,
+    "max_text_px": 36,
+    "max_motion_hz": 2,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 8,
+    "min_subject_share": 0.01,
+    "max_subject_share": 0.9,
+    "min_edge_margin": 0.02
+  },
+  "rules": {
+    "radius": false
+  },
+  "dash_role": "wrong",
+  "pitfalls": [
+    {
+      "id": "weights",
+      "symptom": "Candidate: a contour changes apparent tool halfway through.",
+      "cause": "A width outside the tool set was introduced.",
+      "fix": "Choose a width from this pack and use it consistently."
+    },
+    {
+      "id": "draw-ids",
+      "symptom": "Candidate: a line fails to appear during the explanation.",
+      "cause": "A draw entry lost its unique normalized path.",
+      "fix": "Restore one path with the target id and pathLength=\"1\"."
+    },
+    {
+      "id": "camera",
+      "symptom": "Candidate: the explanation jumps or its lettering travels.",
+      "cause": "An unsupported move or a caption inside the world was used.",
+      "fix": "Use the listed camera moves with captions in the separate screen group."
+    },
+    {
+      "id": "ink-dashes",
+      "symptom": "A correct route reads as a rejected alternative.",
+      "cause": "A patterned dash was applied outside the wrong role.",
+      "fix": "Keep repeated dash patterns on wrong-role strokes; draw the accepted route solid."
+    }
+  ]
+}

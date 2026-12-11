@@ -28,6 +28,8 @@ def declarations(text: str) -> Dict[str, str]:
 
 def matches(element: svg.Element, selector: str) -> bool:
     """Type, id, class and descendant selectors; generated timeline selectors are simple classes."""
+    if ',' in selector:
+        return any(matches(element, part) for part in selector.split(','))
     if selector.strip() == ':root':
         return element.parent is None
     parts = selector.strip().split()
@@ -44,6 +46,9 @@ def matches(element: svg.Element, selector: str) -> bool:
 
 
 def _compound(element: svg.Element, selector: str) -> bool:
+    owner = re.fullmatch(r'\[data-ink-owner="([\w-]+)"\]', selector)
+    if owner:
+        return element.attrs.get('data-ink-owner') == owner[1]
     if not re.fullmatch(r'(?:[\w*-]+)?(?:[.#][\w-]+)*', selector):
         raise Refused('look cannot resolve selector: ' + selector)
     tag = re.match(r'^[\w*-]+', selector)

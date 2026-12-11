@@ -12,6 +12,10 @@ test fixtures, excluded from discovery and doctor and parsed directly by tests.
 | [iso-diorama](iso-diorama/STYLE.md) | iso | A floating sectional board, quiet context and a followed subject. | Surface activity explained by hidden layers or local routes. |
 | [pictogram](pictogram/STYLE.md) | flat | Identical unit glyphs form checked bars, grids and outlines. | Countable inventory, allocation and shared-denominator comparisons. |
 | [paper-cut](paper-cut/STYLE.md) | flat | Opaque rounded sheets separate through overlap and offset shadows. | Containment, nesting and ordered construction. |
+| [drafting](drafting/STYLE.md) | ink | A measured white-line sheet with axes, hidden edges, dimensions and numbered balloons. | Fit, structure and inspectable geometry. |
+| [sketchnote](sketchnote/STYLE.md) | ink | Double fineliner, lower-right grey marker and one connecting accent on warm dots. | Workshop memory and connected practical ideas. |
+| [whiteboard](whiteboard/STYLE.md) | ink | Three purposeful marker inks and ghost traces on a glossy board with continuous camera travel. | Sequential reasoning and diagnosis. |
+| [night-board](night-board/STYLE.md) | ink | Chalk and slate with four fixed signals and a broken wrong route. | Teaching comparisons and visible misconceptions. |
 
 Run `fsp lint --list-styles` to see installed packs, `fsp lint <target> --tokens <file> --style flat` to select one,
 and `fsp lint --style flat --explain stroke` to read its advice. All three support `--json`. `fsp doctor` validates
@@ -20,6 +24,9 @@ The exact path `_test-ink/pack.json` is reserved for the internal test fixture a
 its `test-ink` slug is loaded directly by tests, not offered as an installed style.
 The file must live directly inside the folder named by its slug. A picture may declare `data-style="flat"` on
 its root; when present, it must agree with the selected pack. The marker never selects the pack automatically.
+
+Each named ink folder contains its own ten-section `STYLE.md` and `tokens.css`. Draw reveals use the existing
+ordered, one-shot `draw` timeline grammar admitted by stroke/pathLength; camera permissions are explicit below.
 
 ## Format
 
@@ -37,6 +44,7 @@ limits and pitfalls are immutable too. JSON lists become tuples or a frozenset, 
 | `roles` | object, `{}` | Role name to a nonempty list of token names without `--`; names use letters, digits, underscores and hyphens, starting with a letter or underscore. |
 | `max_accents` | nonnegative integer or `null`, `null` | Maximum distinct used colours from the role named `accent`; `null` leaves it unlimited. |
 | `allow` | list of feature names, `[]` | Families admitted beyond the flat restrictions; see below. Duplicate names are errors. |
+| `dash_role` | string or `null`, `null` | Ink only: a declared role whose paints alone may carry patterned dashes (`ink-dashes`); normalized continuous draw masks remain permitted. |
 | `weights` | list of positive numbers, `[]` | Allowed stroke widths in px. Body strokes require both `allow: ["stroke"]` and a nonempty width list. Sign strokes remain exempt from the body restriction. |
 | `read_rate` | positive finite number, `3` | Caption reading speed in words/s. |
 | `read_pad` | nonnegative finite number, `0.6` | Extra caption reading time in seconds; zero is allowed. |
@@ -96,7 +104,7 @@ count declarations even in unused selectors or definitions. The original flat ch
 
 `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`, `text`, `steps`, `reduced-motion`, `rate`, `linear`,
 `budget`, `keyframes`, `transform`, `states`, `style`, `features`, `roles`, `accents`, `inks`, `text-size`,
-`weights`, `ink-order`, `draw-ids`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`, `readtime`, `camera`, `pictogram-count`. `readtime` checks
+`weights`, `ink-order`, `ink-dashes`, `draw-ids`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`, `readtime`, `camera`, `pictogram-count`. `readtime` checks
 timeline caption holds against `max(1.8, words / read_rate + read_pad)` seconds, excluding fades; it skips static
 pictures. See [Caption reading time](../references/animation.md#caption-reading-time) for the source contract.
 `weights`, `ink-order` and
@@ -184,3 +192,14 @@ in the pack. Other families keep their existing declaration-based ink budget and
 Paper and captions are outside the print ink budget. Geometry and sampling limits, paper approximation and browser
 probe status are in [Print family](../references/style.md#print-family). Print-only rule switches filter findings
 just like other rule switches.
+
+
+## Optional ink dash role
+
+`dash_role` must name an existing role in an ink pack; omit it to keep the current unrestricted dash language.
+`ink-dashes` resolves shape attributes, inline declarations, inherited group paint and simple tag/id/class plus
+descendant stylesheet selectors. Patterned dashes on shapes must use a literal stroke from that role; a simple
+`var(--token)` stroke is resolved against the supplied tokens. Unknown stroke expressions and unsupported dashed
+selectors fail rather than being guessed. A `stroke-dasharray: 1` on a path with `pathLength="1"` is a continuous
+drawing mask and is exempt. The rule does not infer a branch's meaning from geometry: night-board associates the
+wrong role with the rejected route, and the author still reviews whether the route is actually wrong.

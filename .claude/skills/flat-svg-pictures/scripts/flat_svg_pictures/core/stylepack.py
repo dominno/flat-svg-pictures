@@ -77,6 +77,7 @@ class StylePack:
     read_rate: float = config.READ_RATE
     read_pad: float = config.READ_PAD
     camera: Mapping[str, str] = field(default_factory=FrozenMap)
+    dash_role: Optional[str] = None
 
     def enabled(self, rule: str) -> bool:
         return self.rules.get(rule, True)
@@ -97,7 +98,7 @@ def parse(text: str) -> StylePack:
     try:
         data = _object(json.loads(text, object_pairs_hook=unique_object), 'pack', (
             'slug', 'title', 'family', 'summary', 'roles', 'max_accents', 'allow', 'weights', 'limits', 'rules',
-            'pitfalls', 'read_rate', 'read_pad', 'camera'))
+            'pitfalls', 'read_rate', 'read_pad', 'camera', 'dash_role'))
     except ValueError as problem:
         raise Refused('pack: invalid JSON: {}'.format(problem))
     slug = validate_slug(_text(data.get('slug'), 'slug'))
@@ -115,7 +116,16 @@ def parse(text: str) -> StylePack:
                      _rules(data.get('rules', {})), _pitfalls(data.get('pitfalls', [])),
                      _number(data.get('read_rate', config.READ_RATE), 'read_rate'),
                      _number(data.get('read_pad', config.READ_PAD), 'read_pad', allow_zero=True),
-                     _camera(data.get('camera', {})))
+                     _camera(data.get('camera', {})), _dash_role(data))
+
+
+def _dash_role(data: dict) -> Optional[str]:
+    value = data.get('dash_role')
+    if value is not None:
+        _text(value, 'dash_role')
+        if data.get('family') != 'ink' or value not in data.get('roles', {}):
+            raise Refused('dash_role: expected a declared role in an ink pack')
+    return value
 
 
 def _camera(value) -> Mapping[str, str]:

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" data-style="drafting" aria-labelledby="title desc">
+<title id="title">Tilt tray cradle</title>
+<desc id="desc">Original ink study; reduced motion shows the complete drawing.</desc>
+<style>
+/* timeline:drafting begin */
+#tray, [data-ink-owner="tray"] { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drafting-draw-0 0.8s ease-in-out 0.8s both }
+@keyframes drafting-draw-0 { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+#lip, [data-ink-owner="lip"] { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drafting-draw-1 0.8s ease-in-out 2.05s both }
+@keyframes drafting-draw-1 { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+#foot, [data-ink-owner="foot"] { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drafting-draw-2 0.8s ease-in-out 3.3s both }
+@keyframes drafting-draw-2 { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+#pin, [data-ink-owner="pin"] { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drafting-draw-3 0.8s ease-in-out 4.55s both }
+@keyframes drafting-draw-3 { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+#base, [data-ink-owner="base"] { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drafting-draw-4 0.8s ease-in-out 5.8s both }
+@keyframes drafting-draw-4 { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+#dimension, [data-ink-owner="dimension"] { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drafting-draw-5 0.8s ease-in-out 7.05s both }
+@keyframes drafting-draw-5 { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+#balloons, [data-ink-owner="balloons"] { stroke-dasharray: 1; stroke-dashoffset: 0; animation: drafting-draw-6 0.8s ease-in-out 8.3s both }
+@keyframes drafting-draw-6 { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@media (prefers-reduced-motion: reduce) { #tray, [data-ink-owner="tray"], #lip, [data-ink-owner="lip"], #foot, [data-ink-owner="foot"], #pin, [data-ink-owner="pin"], #base, [data-ink-owner="base"], #dimension, [data-ink-owner="dimension"], #balloons, [data-ink-owner="balloons"] { animation: none !important; stroke-dasharray: 1; stroke-dashoffset: 0 !important } }
+/* timeline:drafting end */
+</style>
+<g class="zone"><rect width="960" height="640" fill="#17263b"/></g>
+<path id="sheet-border" d="M32 100V604H928V100Z" fill="none" stroke="#8394a7" stroke-width="0.75" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+<path id="centre" d="M140 286H588 M330 135V442" fill="none" stroke="#8394a7" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="18 5 3 5"/>
+<path id="phantom" d="M156 188L488 116L506 191L174 263Z" fill="none" stroke="#8394a7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="28 5 3 5 3 5"/>
+<g data-class="tray-cradle" data-s="1">
+<path d="M164 220H508V294H164Z" fill="#17263b" data-ink-fill-for="tray"/>
+<path id="tray" d="M164 220H508V294H164V220" fill="none" stroke="#ecede3" stroke-width="4" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+<path id="hidden" d="M180 268H492" fill="none" stroke="#ecede3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" stroke-dasharray="8 5"/>
+<path id="lip" d="M164 238H508 M180 220V238 M492 220V238" fill="none" stroke="#ecede3" stroke-width="2.5" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+<path d="M300 294H360L398 410H262Z" fill="#17263b" data-ink-fill-for="foot"/>
+<path id="foot" d="M300 294H360L398 410H262L300 294" fill="none" stroke="#ecede3" stroke-width="4" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+<path id="pin" d="M352 286C352 315 308 315 308 286C308 257 352 257 352 286 M339 286C339 298 321 298 321 286C321 274 339 274 339 286" fill="none" stroke="#ecede3" stroke-width="2.5" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+<path id="base" d="M238 410H422V430H238V410" fill="none" stroke="#ecede3" stroke-width="4" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+</g>
+<path id="dimension" d="M164 180V207 M508 180V207 M164 188H508 M174 183L164 188L174 193 M498 183L508 188L498 193 M546 220H574 M546 430H574 M562 220V430 M557 230L562 220L567 230 M557 420L562 430L567 420" fill="none" stroke="#ecede3" stroke-width="0.75" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+<path id="balloons" d="M500 279L652 212H688 M420 414L660 355H688 M722 212C722 234 688 234 688 212C688 190 722 190 722 212 M722 355C722 377 688 377 688 355C688 333 722 333 722 355" fill="none" stroke="#ecede3" stroke-width="1.5" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+<path id="title-block" d="M596 460H900V580H596V460 M596 510H900 M596 548H900 M752 510V580" fill="none" stroke="#ecede3" stroke-width="1.5" pathLength="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" /><g class="captions" font-family="monospace"><text x="52" y="65" font-size="30" fill="#ecede3">TILT TRAY CRADLE</text>
+<text x="316" y="177" font-size="18" fill="#ecede3">344</text>
+<text x="574" y="332" font-size="18" fill="#ecede3">210</text>
+<text x="698" y="218" font-size="16" fill="#ecede3">1</text>
+<text x="698" y="361" font-size="16" fill="#ecede3">2</text>
+<text x="738" y="218" font-size="20" fill="#ecede3">Tray</text>
+<text x="738" y="361" font-size="20" fill="#ecede3">Foot</text>
+<text x="612" y="490" font-size="20" fill="#ecede3">ASSEMBLY / SIDE</text>
+<text x="612" y="536" font-size="16" fill="#ecede3">UNITS mm</text>
+<text x="768" y="536" font-size="16" fill="#ecede3">REV 01</text>
+<text x="612" y="571" font-size="16" fill="#ecede3">SHEET 1</text>
+<text x="768" y="571" font-size="16" fill="#ecede3">SCALE NTS</text>
+<text x="64" y="542" font-size="18" fill="#ecede3">Solid: visible</text>
+<text x="64" y="568" font-size="18" fill="#ecede3">Broken: concealed</text></g>
+</svg>

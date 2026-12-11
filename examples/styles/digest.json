@@ -1,5 +1,13 @@
 {
   "files": {
+    "drafting.png": {
+      "bytes": 42476,
+      "sha256": "4d8b6eb5e1999465f989a8ee9640b44e153eb3cb17ce64a014a9bc8606b78be9"
+    },
+    "drafting.svg": {
+      "bytes": 6352,
+      "sha256": "96f840f4298849523e7ff05b5712dfbaeb860e7cdfe12ef9e7900cf895c5c8a6"
+    },
     "index.html": {
       "bytes": 3944,
       "sha256": "a5b8962392e3b5e3f48720e4d6ba30d1dbc1c988a1041749b7e57ebd7a322dee"
@@ -11,6 +19,14 @@
     "iso-diorama.svg": {
       "bytes": 71010,
       "sha256": "975800e8f62b9d19bcd50b97857243c446e154118e1f30aab21c0ef4cdbc37ff"
+    },
+    "night-board.png": {
+      "bytes": 39408,
+      "sha256": "4661af85d45889cae2df75197e82583f9b9ae417ec99e924a408645800d57958"
+    },
+    "night-board.svg": {
+      "bytes": 18966,
+      "sha256": "71bb2f81a6da4f3edcd32645ab206fd3fda64c1d80c72032bb158969cff62bfa"
     },
     "paper-cut.png": {
       "bytes": 40268,
@@ -28,9 +44,17 @@
       "bytes": 4248,
       "sha256": "e0aec9f48c69f204432ec7fea3879b3254462c371a1676f82f644c22f2afee1a"
     },
+    "sketches/drafting.svg": {
+      "bytes": 1553,
+      "sha256": "bbe03d6bef9bcf4b2a4bf822776f93d5d1479bea96e31820b97771dfd301da81"
+    },
     "sketches/iso-diorama.svg": {
       "bytes": 29417,
       "sha256": "852d2e823670708827d614813090b5c3d9995b15ff42c575322523369453ae6e"
+    },
+    "sketches/night-board.svg": {
+      "bytes": 7959,
+      "sha256": "7cf46c8d46078512423aaf57824b1dcd7d4e7401f374dbc2ab9c4967fc8944cf"
     },
     "sketches/paper-cut.svg": {
       "bytes": 2746,
@@ -40,6 +64,26 @@
       "bytes": 2278,
       "sha256": "4ee0a9707bbb34d5f5e112d731b0b754aaa311ac5a7bee6a13cad55ebc27264c"
     },
+    "sketches/sketchnote.svg": {
+      "bytes": 91488,
+      "sha256": "177e1bd7f8752b6a4e337a411dd7134fa3045a07ba5f2099260190ee69508922"
+    },
+    "sketches/whiteboard.svg": {
+      "bytes": 9414,
+      "sha256": "5322acde56ce9d72351f6275214534001bc034b140ec4cece396670a0e9b0b69"
+    },
+    "sketchnote.png": {
+      "bytes": 59673,
+      "sha256": "0abc21cca7a4570df7d38ffe05be3c77f3fd608a2e6f115269a0d00e1c20a7a1"
+    },
+    "sketchnote.svg": {
+      "bytes": 138062,
+      "sha256": "433354b10e0e6ecc77d92703506af3e994c3aedcc885e38513bf20a08c7ed682"
+    },
+    "swaps/drafting-in-night-board-colours.svg": {
+      "bytes": 6352,
+      "sha256": "b86ecbd9a382d1d7616426848337fe72cf0df0f4de3d5bcbfe3fca4a514d53fc"
+    },
     "swaps/flat-with-iso-diorama.svg": {
       "bytes": 1105,
       "sha256": "7deb639663071909908d561c32044bced9130f980e14ab3122dd8aee946785b6"
@@ -48,6 +92,10 @@
       "bytes": 71010,
       "sha256": "01030bbb64f432cf67bc8b5ca9a39250a4ae2d5e2434d4b31bc06f057740d4a8"
     },
+    "swaps/night-board-in-drafting-colours.svg": {
+      "bytes": 18966,
+      "sha256": "24e6a0ac370b87fe9359c4cf0d28040285f6364aa30a47e74fb22cb31af221d4"
+    },
     "swaps/paper-cut-with-pictogram.svg": {
       "bytes": 2772,
       "sha256": "f108809dbc5462235e3de4cd4af3507877918d81183b78613db71b4b993c4a70"
@@ -55,20 +103,48 @@
     "swaps/pictogram-with-paper-cut.svg": {
       "bytes": 4248,
       "sha256": "0e69a2090a2a0ddf39235e5f353a136dae7a680761836e47c7f5e247a20dd871"
+    },
+    "swaps/sketchnote-in-whiteboard-colours.svg": {
+      "bytes": 138062,
+      "sha256": "34c86fb53fc8bcbe66a9c584545b7d94c475b5ba744513918e00d2f775dcaab0"
+    },
+    "swaps/whiteboard-in-sketchnote-colours.svg": {
+      "bytes": 29801,
+      "sha256": "7ca395f6650b21c84b06847eaeb587c5791b0799180cb8147348f2fdfa65765b"
+    },
+    "whiteboard.png": {
+      "bytes": 39290,
+      "sha256": "f78e3de661dbc0156b99af8f578a5bfe0cc2220debe357697edc6739c4912301"
+    },
+    "whiteboard.svg": {
+      "bytes": 29801,
+      "sha256": "77903499b8af6190e5c7021381e7ccb8b1ae8a056d19bde61291ac41b2a1b860"
     }
   },
-  "generated": "2026-12-11T08:29:57Z",
+  "generated": "2026-12-11T08:38:36Z",
   "inputs": {
-    "../../.claude/skills/flat-svg-pictures/styles/README.md": "fdcaf394e7425b57681025dca9907e77c459036545f32450de00ad54c52b1cb1",
+    "../../.claude/skills/flat-svg-pictures/styles/README.md": "0a43153b3f45f8a41ff9bf3f37be56bcd8a6742780f4edfbf61c42f1ac7f93c5",
+    "../../.claude/skills/flat-svg-pictures/styles/drafting/STYLE.md": "244d29300e44b6cd1ed1f9f1fd31757e936c30b49ee1cd09f9967ad6c4a3e2ed",
+    "../../.claude/skills/flat-svg-pictures/styles/drafting/pack.json": "f7ec25e67db51f889d4e8505094e7f47297e7c59a0ab5683afa58ce8a153d02a",
+    "../../.claude/skills/flat-svg-pictures/styles/drafting/tokens.css": "5f0d90c557af75eb2fec7920d80100923adee29feb2b3f81d88ebf63a2b8d22a",
     "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/STYLE.md": "a3373d0e4ce9deefd78717fae88a7eb5b00e1f69d07eebb4b8e637e9ec9480e1",
     "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/pack.json": "62a1e979e2f7422dbf618b5ed3ca1bc6e98c019be981be30a01bb4a9b0ef4bf5",
     "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/tokens.css": "cb678fa094b7127dff6c5b98066b714acb3ca407635f869dff9242288652d759",
+    "../../.claude/skills/flat-svg-pictures/styles/night-board/STYLE.md": "d038512aef6f1c2be18354532e04a2b211e241e0f62a1bb96a855e0d47f0414d",
+    "../../.claude/skills/flat-svg-pictures/styles/night-board/pack.json": "9e7b4fefbcf6bb49ac90b1d68b3146a12c0f82912b948887f4e0391d92767608",
+    "../../.claude/skills/flat-svg-pictures/styles/night-board/tokens.css": "1ba3b05080af14833f32a0655fe5ea53e340092102668b1d1044c558028d9e16",
     "../../.claude/skills/flat-svg-pictures/styles/paper-cut/STYLE.md": "dd1e2f7668c03ef0f6572cd30dd038b3da75f8443df0c38b2800182230a5bb78",
     "../../.claude/skills/flat-svg-pictures/styles/paper-cut/pack.json": "7105e30cb7e1cf246e76f1030ca6defc35e4b683ceecf5745910f719eb6dbff5",
     "../../.claude/skills/flat-svg-pictures/styles/paper-cut/tokens.css": "eca5c49d9a148de56f7ce48a596460d6813ba634cd12b40779d13707dca4b71c",
     "../../.claude/skills/flat-svg-pictures/styles/pictogram/STYLE.md": "46d08791f61a54decd0df602e4b32c74e9f1bce6bb8c881e11ccd258b8999755",
     "../../.claude/skills/flat-svg-pictures/styles/pictogram/pack.json": "f697f2376d40db0218e4149739f02695d2374cd152a03bbe1801ebf7b7393c03",
     "../../.claude/skills/flat-svg-pictures/styles/pictogram/tokens.css": "ea48fa96b378b74719336a3399d50a9b6ae8c7da0f0e0f1f5d7fbab9115995e7",
+    "../../.claude/skills/flat-svg-pictures/styles/sketchnote/STYLE.md": "ed1c772e94f766dd28d48f77f5c118ec17ac7326f0b64885387944c359288bf2",
+    "../../.claude/skills/flat-svg-pictures/styles/sketchnote/pack.json": "553779cebd262d215506bcb8836e234cb3974c0f697ae9de0db7026b052daf9b",
+    "../../.claude/skills/flat-svg-pictures/styles/sketchnote/tokens.css": "d32acdd3da21ea3a80c74e92b7f083c8820ee602d03f49384584bce6e6a28a6a",
+    "../../.claude/skills/flat-svg-pictures/styles/whiteboard/STYLE.md": "5fdbe5a043aaebe6c99e79d9a4d27d93796029b16deb4a342668efad0d617b94",
+    "../../.claude/skills/flat-svg-pictures/styles/whiteboard/pack.json": "edefc9b35ba83a7c3545deaf6e813ab04624d48f99a098e9855efce7cf24c756",
+    "../../.claude/skills/flat-svg-pictures/styles/whiteboard/tokens.css": "03f4ac9ae38c2ec8e4237f02efe01fa0392deec066f563fbe1db041fa8623d01",
     "iso-diorama.scene.json": "6df43382f47db827b8740ce0a45221078071b1386b3e8110d26ac2be3b08b714",
     "token-swap-review.json": "cb04a4b816d5fa8067452e67ec4a4681a48f55a8c3fe990b5ee8e2aaf9a72b0a"
   }
