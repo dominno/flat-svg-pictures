@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160" role="img">
+<title>Explicit overlap token reference</title>
+<g class="zone">
+  <rect x="21" y="20" width="120" height="120" fill="#ff8080"/>
+  <rect x="99" y="20" width="120" height="120" fill="#8080ff"/>
+  <rect x="99" y="20" width="42" height="120" data-overprint="rose blue" fill="#804080"/>
+</g>
+</svg>

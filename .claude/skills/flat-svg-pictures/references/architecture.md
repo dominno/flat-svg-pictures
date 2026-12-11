@@ -38,6 +38,10 @@ bytes. The browser is optional: without it `capture` fails with a "not run" mess
 Style packs use the existing `files` port: `app/stylepacks.py` loads and validates the installed JSON files;
 `core/stylepack.py` parses them into frozen data, `core/rule_registry.py` defines the vocabulary, and
 `core/lint_profile.py` checks pack-specific declarations and budgets. `lint` and `doctor` share that loader.
+`core/lint_print.py` checks print-family plates with pure bounded geometry from `core/plate_geometry.py`;
+`core/colors.py` computes explicit overprint fallback tokens. The `paper` command follows the same hexagon:
+`cli/paper_cmd.py` calls `app/paper.py`, which resolves tokens and writes through ports; `core/paper.py` owns
+validation, a specified seeded PRNG and SVG generation. It never uses the clock or process-global random state.
 
 Ink geometry stays pure in `core/stroke.py` (local seeded generator and path output) and `core/stroke_geometry.py`
 (polyline/Bezier sampling). `app/stroke.py` reads and writes through `files`; `cli/stroke_cmd.py` only handles flags

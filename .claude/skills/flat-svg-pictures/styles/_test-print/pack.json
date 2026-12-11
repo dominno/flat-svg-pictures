@@ -1,0 +1,37 @@
+{
+  "slug": "_test-print",
+  "title": "Print test fixture",
+  "family": "print",
+  "summary": "Test-only two-ink overprint with explicit plate offsets.",
+  "allow": [
+    "mix-blend-mode"
+  ],
+  "limits": {
+    "max_inks": 2,
+    "min_registration_px": 0.5,
+    "max_registration_px": 2
+  },
+  "rules": {
+    "radius": false
+  },
+  "pitfalls": [
+    {
+      "id": "registration",
+      "symptom": "The ink plates have no visible offset.",
+      "cause": "A plate translation is missing or outside the pack range.",
+      "fix": "Give each plate a nonzero translate(x y) within the registration limits."
+    },
+    {
+      "id": "plates-per-area",
+      "symptom": "Three inks cover the same area.",
+      "cause": "Too many plate geometries intersect.",
+      "fix": "Cut back one plate so at most two inks cover each sampled point."
+    },
+    {
+      "id": "knockout",
+      "symptom": "A knockout still overprints earlier ink.",
+      "cause": "The knockout geometry intersects an earlier plate.",
+      "fix": "Cut a gap in earlier plates or move the knockout clear of them."
+    }
+  ]
+}

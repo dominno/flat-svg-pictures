@@ -73,7 +73,7 @@ def _palette(path: str, line: int, used: Set[str], tokens: Mapping[str, str], pa
             found.append(Finding(path, line, 'roles', 'colours outside the pack roles: {}'.format(
                 ', '.join(sorted(outside)))))
     accents = used & {tokens[name] for name in pack.roles.get('accent', ()) if name in tokens}
-    for rule, count, maximum in (('inks', len(used), pack.limits.max_inks),
+    for rule, count, maximum in (('inks', len(used), None if pack.family == 'print' else pack.limits.max_inks),
                                  ('accents', len(accents), pack.max_accents)):
         if maximum is not None and count > maximum:
             found.append(Finding(path, line, rule, '{} distinct {}; at most {} in style {}'.format(

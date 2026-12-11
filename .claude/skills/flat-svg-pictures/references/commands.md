@@ -19,6 +19,7 @@ to the current folder.
 | `digest <folder> [--input <file>]... [--write] [--json]` | With `--write`, records the sha256 of the folder's `.svg`, `.html` and `.css` files and of the inputs; without, reports CURRENT, STALE, CHANGED or MISSING (exit 1 unless CURRENT) | with `--write`, writes `<folder>/digest.json` |
 | `capture <file> --out <png> [--at <s>] [--scale <k>] [--reduced-motion] [--json]` | Writes a PNG of an `.svg` or `.html` file with every animation paused at `--at` seconds; needs Playwright with Chromium, else exits 1 with "not run" | writes the PNG |
 | `iso <scene.json> --out <fragment> [--tokens <file>] [--json]` | Builds isometric boxes, footprint prisms, faceted cylinders and stratified stacks as depth-sorted polygons | writes a `<g>` SVG fragment |
+| `paper --seed <int> --w <px> --h <px> --kind grain\|halftone-bands\|fibres --out <svg> [--tokens <file>] [--json]` | Generates one seeded paper group in a standalone SVG | writes one new `.svg`; never overwrites |
 <!-- add-command: rows -->
 
 ## new-object
@@ -44,7 +45,8 @@ Reads every `.svg` under the folder (hidden folders skipped), or the one file na
 `<file>:<line>: <level> [<rule>] <message>`. Rules: `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`,
 `text`, `steps`, `reduced-motion`, `rate`, `linear` (warning), `budget`, `keyframes`, `transform`, `states`, `style`,
 `features`, `roles`, `accents`, `inks`, `text-size`; for ink packs, `weights`, `ink-order`, `draw-ids`; for
-`family: iso`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`. What each
+`family: iso`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`; for `family: print`, `registration`,
+`plates-per-area`, `knockout`. What each
 one means: [style](style.md), [animation](animation.md), [objects](objects.md). A folder with no `.svg` file is a
 failure (exit 1), not a pass.
 
@@ -53,6 +55,23 @@ failure (exit 1), not a pass.
 `--list-styles` and `--explain <rule>` are mutually exclusive information modes; both support `--json` and need
 neither a target nor `--tokens`. An unknown rule or invalid pack is refused (exit 4); an unreadable pack fails
 (exit 1). A known rule with no advice returns an empty pitfalls list. [Pack format and flat pitfalls](../styles/README.md).
+
+## paper
+
+`--seed`, `--w`, `--h`, `--kind` and `--out` are required. The integer dimensions must be 1 to 16384 px, inclusive.
+`--seed` accepts signed integers; the generator uses their low 32 bits and records the supplied seed. `--tokens`
+defaults to the skill's `assets/tokens.css`; a custom CSS/JSON palette must define one opaque `paper-tone` colour.
+`--kind` selects `grain` (stepped flecks), `halftone-bands` (rows of stepped dots) or `fibres` (stepped strips).
+
+The output has width, height, matching viewBox and title, plus one `<g class="paper" data-paper="<kind>"
+data-seed="<seed>" data-tone="paper-tone">` with an inherited token-value fill. Copy this group before ink plates
+in a print picture. There are at most 384 marks, all within the canvas. No patterns, filters, scripts, fonts or
+external references are emitted. These marks suggest paper texture; they do not simulate ink spread or physical
+grain. The same seed, dimensions, kind and resolved token value produce identical SVG bytes.
+
+An existing output, invalid dimensions, or missing/translucent paper tone is refused (exit 4). Unreadable token
+files fail (exit 1). JSON success prints `ok`, `written`, `seed` and `kind`. See [Print family](style.md#print-family)
+for plate markup, geometry limits and browser verification status.
 
 ## scale-check
 

@@ -37,7 +37,10 @@
     "roles": true,
     "accents": true,
     "inks": true,
-    "text-size": true
+    "text-size": true,
+    "registration": true,
+    "plates-per-area": true,
+    "knockout": true
   },
   "pitfalls": [
     {
@@ -171,6 +174,24 @@
       "symptom": "A declared text size is outside the pack range.",
       "cause": "The font-size uses another unit or exceeds a bound.",
       "fix": "Declare a font-size in px within the selected pack limits."
+    },
+    {
+      "id": "registration",
+      "symptom": "The ink plates have no visible offset.",
+      "cause": "A plate translation is missing or outside the pack range.",
+      "fix": "Give each plate a nonzero translate(x y) within the registration limits."
+    },
+    {
+      "id": "plates-per-area",
+      "symptom": "Three inks cover the same area.",
+      "cause": "Too many plate geometries intersect.",
+      "fix": "Cut back one plate so at most two inks cover each sampled point."
+    },
+    {
+      "id": "knockout",
+      "symptom": "A knockout still overprints earlier ink.",
+      "cause": "The knockout geometry intersects an earlier plate.",
+      "fix": "Cut a gap in earlier plates or move the knockout clear of them."
     }
   ]
 }

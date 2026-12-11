@@ -11,6 +11,7 @@ from . import sheet_cmd
 from . import digest_cmd
 from . import capture_cmd
 from . import iso_cmd
+from . import paper_cmd
 # add-command: imports
 
 COMMANDS = (
@@ -24,5 +25,6 @@ COMMANDS = (
     digest_cmd,
     capture_cmd,
     iso_cmd,
+    paper_cmd,
     # add-command: commands
 )

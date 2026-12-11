@@ -23,7 +23,8 @@ material tokens; see [Isometric family](references/style.md#isometric-family).
 Style packs are data profiles for `lint`: `--style <slug>` selects `<skill>/styles/<slug>/pack.json`; the default
 `flat` pack keeps the current side-view rules. `lint --list-styles` lists installed profiles and
 `lint --explain <rule>` shows the selected pack's advice. An optional root `data-style` must match `--style`.
-Only `flat` ships publicly today; the ink fixture is test-only. Pack fields and limits are in
+Only `flat` ships publicly today; the `_test-` packs are test-only fixtures. Print plates and generated paper are
+described in [Print family](references/style.md#print-family); pack fields and limits are in
 [style packs](styles/README.md). `doctor` validates installed packs.
 
 ## 0. Check the environment

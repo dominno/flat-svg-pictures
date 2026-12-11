@@ -85,3 +85,13 @@ def literals_in_css(text: str) -> Iterator[str]:
     """Every colour literal written in CSS text, as written."""
     for match in LITERAL_IN_CSS.finditer(CSS_COMMENT.sub('', text)):
         yield match.group(0)
+
+
+def overprint_token(first: str, second: str) -> str:
+    """Opaque RGB multiply token for an explicitly drawn fallback intersection (not a third ink)."""
+    pair = (normalize(first), normalize(second))
+    if any(value is None or not value.startswith('#') or len(value) != 7 for value in pair):
+        raise Refused('overprint needs two opaque RGB token colours')
+    a, b = str(pair[0]), str(pair[1])
+    return '#' + ''.join('{:02x}'.format(round(int(a[i:i+2], 16) * int(b[i:i+2], 16) / 255))
+                         for i in (1, 3, 5))

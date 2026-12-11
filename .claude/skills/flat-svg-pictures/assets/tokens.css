@@ -34,6 +34,9 @@
   --sign-unknown: #8a8f98;
   --sign-ink: #ffffff;
 
+  /* Generated paper marks: one opaque tone, separate from the plate inks. */
+  --paper-tone: #d8d1c3;
+
   /* Zones: wall, floor band and slab edge behind a scene. */
   --zone-wall: #f3f4f6;
   --zone-floor: #e4e7ec;

@@ -44,6 +44,8 @@ class Limits:
     max_motion_hz: float = 3.0
     max_stops: int = config.MAX_STOPS
     max_keyframes: int = config.MAX_KEYFRAMES
+    min_registration_px: float = 0.5
+    max_registration_px: float = 2.0
 
 
 @dataclass(frozen=True)
@@ -99,7 +101,7 @@ def parse(text: str) -> StylePack:
 
 
 def validate_slug(slug: str) -> str:
-    if not SLUG.fullmatch(slug):
+    if not SLUG.fullmatch(slug) and slug != '_test-print':
         raise Refused('slug: expected lowercase words joined by single hyphens, starting with a letter')
     return slug
 
@@ -179,13 +181,17 @@ def _weights(value) -> Tuple[float, ...]:
 
 def _limits(value) -> Limits:
     data = _object(value, 'limits', ('max_inks', 'min_text_px', 'max_text_px', 'max_motion_hz',
-                                      'max_stops', 'max_keyframes'))
+                                      'max_stops', 'max_keyframes', 'min_registration_px', 'max_registration_px'))
     bounds = {name: None if data.get(name) is None else _number(data[name], 'limits.' + name)
               for name in ('min_text_px', 'max_text_px')}
     limits = Limits(_count(data.get('max_inks'), 'limits.max_inks'), bounds['min_text_px'], bounds['max_text_px'],
                     _number(data.get('max_motion_hz', 3), 'limits.max_motion_hz'),
                     _positive_count(data.get('max_stops', config.MAX_STOPS), 'limits.max_stops'),
-                    _positive_count(data.get('max_keyframes', config.MAX_KEYFRAMES), 'limits.max_keyframes'))
+                    _positive_count(data.get('max_keyframes', config.MAX_KEYFRAMES), 'limits.max_keyframes'),
+                    _number(data.get('min_registration_px', 0.5), 'limits.min_registration_px'),
+                    _number(data.get('max_registration_px', 2), 'limits.max_registration_px'))
+    if limits.min_registration_px > limits.max_registration_px:
+        raise Refused('limits.min_registration_px: must not exceed limits.max_registration_px')
     if limits.min_text_px is not None and limits.max_text_px is not None:
         if limits.min_text_px > limits.max_text_px:
             raise Refused('limits.min_text_px: must not exceed limits.max_text_px')

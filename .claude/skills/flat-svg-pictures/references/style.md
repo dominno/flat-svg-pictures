@@ -6,8 +6,7 @@ of one world. `lint` checks the rules marked **(lint)**; the rest are for your e
 These are the default `flat` pack's rules. `lint --style <slug>` reads the named profile from
 `styles/<slug>/pack.json`; `lint --list-styles` lists installed packs and `lint --explain <rule>` shows the selected
 pack's pitfalls. The optional root `data-style` must match the selected profile. Packs can set permissions, rule
-switches, palette roles and numeric limits; [the pack format](../styles/README.md) defines them. Only `flat` ships
-today, and `doctor` validates every installed pack.
+switches, palette roles and numeric limits; [the pack format](../styles/README.md) defines them. Only `flat` is a public shipped pack; `_test-print` is a test fixture. `doctor` validates every installed pack.
 
 ## The rules
 
@@ -193,3 +192,70 @@ alpha declarations are conservatively rejected even in unused selectors or anima
 check, not a full browser cascade. Metadata records intent; order lint cannot infer the 3D geometry from edited 2D
 points. Inspect composites visually, especially touching or interpenetrating parts: average-depth sorting cannot
 solve every overlap. Leave clearance, or give the affected component a deliberate bias and regenerate.
+
+
+## Print family
+
+A pack with `family: "print"` uses the same lint pipeline, plus plate rules. Set `allow: ["mix-blend-mode"]`,
+`limits.max_inks`, `limits.min_registration_px` and `limits.max_registration_px` (defaults 0.5 and 2 px).
+The other flat rules still apply unless the pack disables them; for square print shapes a pack can switch off
+`radius`. The reserved `_test-print` pack is a test fixture, omitted from `--list-styles`, not a public art direction.
+
+Each ink is one direct child group of the SVG. `data-ink` names a token without `--`; `fill` is that token's value.
+Use an explicit `transform="translate(x y)"` and inline `style="mix-blend-mode:multiply"` on every plate:
+
+```svg
+<g class="plate" data-ink="rose" fill="#ff8080"
+   transform="translate(1 0)" style="mix-blend-mode:multiply">
+  <polygon points="20,20 140,20 140,140 20,140"/>
+</g>
+<g class="plate" data-ink="blue" fill="#8080ff"
+   transform="translate(-1 0)" style="mix-blend-mode:multiply">
+  <polygon points="100,20 220,20 220,140 100,140"/>
+</g>
+```
+
+Both values must exist in the project's tokens. Do not mix fills in a plate. Equal token values identify the same
+ink, so aliases cannot create a second group. `inks` counts distinct plate colours against `max_inks`; paper and
+captions do not consume inks. It also checks the group, ink, fill and multiply contract. Print packs must specify
+a finite `max_inks`. `registration` measures `hypot(x, y)` in canvas px: it must be nonzero and within the inclusive
+pack limits. The SVG root must not transform the plates.
+
+`plates-per-area` inspects convex polygons (3 to 64 points), rectangles, circles and ellipses, after the plate's
+translation. Split concave shapes into convex pieces in the same plate. Nested groups may organise shapes but
+cannot transform them; use geometry attributes for dimensions and attributes or inline style for paint. Paths,
+references, CSS selectors affecting paint/geometry, animation, clipping, opacity and hidden geometry are reported
+as uninspectable rather than skipped. At most 32 plates, 1024 total plate elements and 512 elements per plate are
+inspected. Multiple shapes in one plate count as one ink at a point.
+
+Overlap uses a 16 by 16 grid of cell centres over each polygon's bounds. A third covering plate produces an error;
+this is sampling, so a very thin triple overlap can escape it. Rounded rectangles use their full rectangular bounds;
+dots use circumscribed 32-sided proxies. These are conservative near curved edges and can report a possible overlap
+where the curves leave a small gap. Leave room around knockout gaps.
+
+`data-knockout="true"` declares that a plate must clear **every** earlier plate in document order, after registration.
+The `knockout` rule tests convex geometry intersections with separating axes; touching edges are permitted. The
+marker does not cut anything automatically: draw the gap in earlier plates yourself. It is not a mask or clip path.
+
+Generate paper with `paper --seed 42 --w 640 --h 480 --kind grain --out paper.svg`. The output is a standalone SVG
+containing one reusable `<g class="paper">`; copy that group before the plates. Its literal fill comes from the
+`paper-tone` token (starter value `#d8d1c3`). No filters, patterns, gradients or opacity are needed. `grain` scatters
+stepped flecks, `halftone-bands` arranges dots in rows with stepped radii, and `fibres` scatters longer stepped strips.
+There are at most 384 marks, so a larger canvas looks sparser. A specified 32-bit seeded generator makes the same
+inputs byte-identical, including across command runs.
+
+These are graphic approximations. SVG without filters does not model real ink spread, absorbency, physical grain
+or individual paper fibres. Multiply darkens colour intersections; registration shifts whole plates; paper marks
+suggest a surface rather than reproducing it. They remain plain SVG with inline CSS and no external dependencies.
+
+The repository's `tests/fixtures/print-img/index.html` embeds a two-plate SVG through `<img>`, and the optional
+`test_print_img_browser.py` captures it and checks the overlap pixels against `#804080` (from `#ff8080` and
+`#8080ff`). Browser launch was blocked in the implementation environment; no capture or rendering claim was made.
+Before relying on a target browser, run that probe and inspect the capture. If multiply fails there, the fallback
+is explicit intersection geometry filled with a darker overlap token: each opaque RGB channel is
+`round(channel_a * channel_b / 255)`. `core.colors.overprint_token` computes that token from two opaque token values.
+The probe's second image uses
+this fallback with an explicitly drawn intersection, checked against the core result in tests. It has no blend
+mode dependency. Its geometry is already flattened and is checked with the default flat profile; retain the
+original plate source for print-family lint. Automatic geometry flattening is not provided. No target browser
+failure was observed here, so multiply remains the authored plate contract. Do not substitute a third ink plate.

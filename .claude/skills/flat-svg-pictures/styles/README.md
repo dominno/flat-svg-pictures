@@ -1,10 +1,10 @@
 # Style packs
 
 A pack is a lint profile, stored as `styles/<slug>/pack.json` inside the installed skill. The helper loads it
-through the files port and parses it in pure core code. A family names a visual direction; it does not select
-another implementation for a slug. Family `iso` adds geometry checks; this release ships only `flat` as a selectable
-profile. The `_test-iso` folder is a private test fixture, excluded from discovery and doctor, with slug `test-iso`
-for direct parsing in tests. Folders beginning `_test-` are reserved for these fixtures.
+through the files port and parses it in pure core code. A family names a visual direction in the shared lint
+pipeline; `ink` adds line-language checks, `iso` geometry checks and `print` ink-plate checks. This release ships
+only `flat` as a selectable profile. Folders beginning `_test-` (`_test-ink`, `_test-iso`, `_test-print`) are private
+test fixtures, excluded from discovery and doctor and parsed directly by tests.
 
 Run `fsp lint --list-styles` to see installed packs, `fsp lint <target> --tokens <file> --style flat` to select one,
 and `fsp lint --style flat --explain stroke` to read its advice. All three support `--json`. `fsp doctor` validates
@@ -23,9 +23,9 @@ limits and pitfalls are immutable too. JSON lists become tuples or a frozenset, 
 
 | Field | Type and default | Meaning |
 |---|---|---|
-| `slug` | required string | Lowercase words separated by single hyphens, beginning with a letter; matches its folder. |
+| `slug` | required string | Lowercase words separated by single hyphens, beginning with a letter; matches its folder. `_test-print` is the sole reserved test-fixture exception. |
 | `title` | required nonempty string | Human-readable name. |
-| `family` | required string | One of `flat`, `ink`, `iso`, `print`; `ink` adds its line-language checks, `iso` its geometry checks. |
+| `family` | required string | One of `flat`, `ink`, `iso`, `print`; `ink` adds its line-language checks, `iso` its geometry checks, `print` its plate checks. |
 | `summary` | required nonempty string | One sentence on one line. |
 | `roles` | object, `{}` | Role name to a nonempty list of token names without `--`; names use letters, digits, underscores and hyphens, starting with a letter or underscore. |
 | `max_accents` | nonnegative integer or `null`, `null` | Maximum distinct used colours from the role named `accent`; `null` leaves it unlimited. |
@@ -54,7 +54,9 @@ permitted paints. A rule switch can disable a broader restriction, such as `flat
 
 | Key | Default | Accepted values |
 |---|---|---|
-| `max_inks` | `null` | Nonnegative integer, or `null` for unlimited distinct declared paint colours. |
+| `max_inks` | `null` | Nonnegative integer, or `null` for unlimited distinct declared paint colours; print counts plate colours and requires a finite limit. |
+| `min_registration_px` | `0.5` | Positive number; print plate translation magnitude lower bound in px. |
+| `max_registration_px` | `2` | Positive number at least `min_registration_px`; inclusive upper bound. |
 | `min_text_px` | `null` | Positive number, or `null` for no lower bound on declared font sizes. |
 | `max_text_px` | `null` | Positive number, or `null` for no upper bound; must be at least `min_text_px` when both exist. |
 | `max_motion_hz` | `3` | Positive number; every changing keyframe interval lasts at least its reciprocal in seconds. |
@@ -76,7 +78,8 @@ count declarations even in unused selectors or definitions. The original flat ch
 `draw-ids` apply only to family `ink`: allowed widths (including signs), linked ground fills before outlines, and
 normalized reveal targets; see [Ink family](../references/style.md#ink-family) and
 [Drawing on](../references/animation.md#drawing-on). The four `iso-` rules run only for `family: iso`; their
-contracts are in [Isometric family](../references/style.md#isometric-family).
+contracts are in [Isometric family](../references/style.md#isometric-family). The print rules `registration`, `plates-per-area` and `knockout` run only for
+`family: print`; see [Print family](../references/style.md#print-family).
 The fixed registry is `scripts/flat_svg_pictures/core/rule_registry.py`. Switches filter findings by id after the
 same lint pipeline runs. Disabling `xml` suppresses its finding but an unparseable file still cannot be inspected.
 
@@ -112,3 +115,16 @@ These are the advice records shipped in `flat/pack.json` and returned by `lint -
 | `accents` | The picture uses too many accent colours. | Distinct colours from the accent role exceed max_accents. | Reuse an accent or reduce the number of accent colours. |
 | `inks` | The picture uses too many paint colours. | Distinct declared paint colours exceed max_inks. | Reuse colours from the permitted palette. |
 | `text-size` | A declared text size is outside the pack range. | The font-size uses another unit or exceeds a bound. | Declare a font-size in px within the selected pack limits. |
+| `registration` | The ink plates have no visible offset. | A plate translation is missing or outside the pack range. | Give each plate a nonzero translate(x y) within the registration limits. |
+| `plates-per-area` | Three inks cover the same area. | Too many plate geometries intersect. | Cut back one plate so at most two inks cover each sampled point. |
+| `knockout` | A knockout still overprints earlier ink. | The knockout geometry intersects an earlier plate. | Cut a gap in earlier plates or move the knockout clear of them. |
+
+## Print-specific source contract
+
+`family: "print"` enables the ink-group, registration, coverage and knockout checks. Declare one direct root
+`<g class="plate" data-ink="token-name">` per opaque ink colour, an explicit matching fill, one nonzero
+`translate(x y)` in the pack's registration range and inline `mix-blend-mode:multiply`. Allow that blend feature
+in the pack. Other families keep their existing declaration-based ink budget and produce no print geometry findings.
+Paper and captions are outside the print ink budget. Geometry and sampling limits, paper approximation and browser
+probe status are in [Print family](../references/style.md#print-family). Print-only rule switches filter findings
+just like other rule switches.
