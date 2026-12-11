@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Dict, List, Mapping, Tuple
 
-from . import lint_ink, lint_iso, lint_motion, lint_objects, lint_profile, lint_print, lint_style, svg
+from . import lint_camera, lint_ink, lint_iso, lint_motion, lint_objects, lint_profile, lint_print, lint_style, svg
 from .errors import Refused
 from .findings import Finding
 from . import lint_readtime
@@ -28,6 +28,7 @@ def check_files(files: Mapping[str, str], tokens: Mapping[str, str], pack: Style
         found += lint_style.check(path, root, allowed, pack)
         found += lint_motion.check(path, root, pack)
         found += lint_readtime.check(path, root, pack)
+        found += lint_camera.check(path, root, pack)
         found += lint_profile.check(path, root, tokens, pack)
         if pack.family == 'ink':
             found += lint_ink.check(path, root, tokens, pack)

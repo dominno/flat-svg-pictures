@@ -24,7 +24,7 @@ def available():
         pytest.skip(problem)
 
 
-def test_end_capture_equals_reduced_still_and_differs_from_early_frames(tmp_path):
+def test_end_capture_equals_reduced_still_and_differs_from_early_frames(tmp_path, launchable):
     available()
     source = tmp_path / 'ink.svg'
     source.write_text(drawing())
@@ -36,7 +36,7 @@ def test_end_capture_equals_reduced_still_and_differs_from_early_frames(tmp_path
     assert len({frames['before'], frames['middle'], frames['end']}) == 3
 
 
-def test_svg_in_img_finishes_drawn_and_stays_drawn(tmp_path):
+def test_svg_in_img_finishes_drawn_and_stays_drawn(tmp_path, launchable):
     # Chromium's emulated prefers-reduced-motion does not reach SVG image documents, so the reduced still of an
     # <img> cannot be emulated here; the instant reduced drawing is covered by the direct-document test above.
     # This test checks that the drawing, used through <img>, starts blank and ends fully drawn.

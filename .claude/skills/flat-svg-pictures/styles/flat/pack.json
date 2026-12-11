@@ -47,7 +47,8 @@
     "registration": true,
     "plates-per-area": true,
     "knockout": true,
-    "readtime": true
+    "readtime": true,
+    "camera": true
   },
   "pitfalls": [
     {
@@ -205,6 +206,20 @@
       "symptom": "A knockout still overprints earlier ink.",
       "cause": "The knockout geometry intersects an earlier plate.",
       "fix": "Cut a gap in earlier plates or move the knockout clear of them."
+    },
+    {
+      "id": "camera",
+      "symptom": "Labels drift or a camera move breaks the pack grammar.",
+      "cause": "World and screen content are mixed, ink scales, or a move exceeds the camera contract.",
+      "fix": "Keep captions and UI in the screen group, fix ink widths, and use only listed camera moves within the stop budget."
     }
-  ]
+  ],
+  "camera": {
+    "hold": "Let the viewer read a settled moment.",
+    "push": "Bring one detail forward as attention narrows.",
+    "pull": "Reveal the context around a detail.",
+    "pan": "Shift attention between neighbouring parts of the scene.",
+    "return": "Reconnect a detail with a place already seen.",
+    "full-view": "Show the whole scene to restore its context."
+  }
 }

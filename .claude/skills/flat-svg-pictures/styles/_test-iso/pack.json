@@ -10,5 +10,13 @@
     {"id": "iso-tones", "symptom": "Lighting changes between faces.", "cause": "A face uses another material tone.", "fix": "Use light on top, base on the left and shade on the right."},
     {"id": "iso-order", "symptom": "A rear face covers a front face.", "cause": "Composite depths interleave.", "fix": "Leave clearance or set an explicit bias on the affected component."},
     {"id": "iso-alpha", "symptom": "A solid shows objects behind it.", "cause": "A paint or group lowers its opacity.", "fix": "Use opaque material tokens and opacity one."}
-  ]
+  ],
+  "camera": {
+    "hold": "Let the viewer read a settled moment.",
+    "push": "Bring one detail forward as attention narrows.",
+    "pull": "Reveal the context around a detail.",
+    "pan": "Shift attention between neighbouring parts of the scene.",
+    "return": "Reconnect a detail with a place already seen.",
+    "full-view": "Show the whole scene to restore its context."
+  }
 }

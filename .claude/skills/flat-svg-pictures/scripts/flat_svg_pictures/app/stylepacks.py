@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import posixpath
-from typing import List
+from typing import List, Mapping
 
 from ..core import health, stylepack
 from ..core.errors import HelperError, Refused
@@ -59,3 +59,7 @@ def explain(rule: str, slug: str = 'flat', folder: str = STYLES) -> List[stylepa
     if rule not in RULE_IDS:
         raise Refused('rules.{}: unknown rule'.format(rule))
     return [pitfall for pitfall in load(slug, folder).pitfalls if pitfall.id == rule]
+
+
+def camera_moves(slug: str = 'flat', folder: str = STYLES) -> Mapping[str, str]:
+    return load(slug, folder).camera

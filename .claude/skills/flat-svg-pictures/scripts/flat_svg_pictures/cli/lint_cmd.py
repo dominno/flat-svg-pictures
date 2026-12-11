@@ -50,12 +50,21 @@ def _information(args) -> int:
                 output.emit('{} ({}) — {}: {}'.format(pack.slug, pack.family, pack.title, pack.summary))
     else:
         pitfalls = stylepacks.explain(args.explain, args.style)
+        moves = stylepacks.camera_moves(args.style) if args.explain == 'camera' else None
         if args.json:
-            output.emit_json({'ok': True, 'style': args.style, 'rule': args.explain, 'pitfalls': pitfalls})
+            result = {'ok': True, 'style': args.style, 'rule': args.explain, 'pitfalls': pitfalls}
+            if moves is not None:
+                result['camera'] = dict(moves)
+            output.emit_json(result)
         else:
             output.emit('{} [{}]'.format(args.style, args.explain))
             for pitfall in pitfalls:
                 output.emit('Symptom: {}\nCause: {}\nFix: {}'.format(pitfall.symptom, pitfall.cause, pitfall.fix))
             if not pitfalls:
                 output.emit('No pitfall text for this rule in the selected pack.')
+            if moves is not None:
+                for move, expression in moves.items():
+                    output.emit('{}: {}'.format(move, expression))
+                if not moves:
+                    output.emit('No camera moves are allowed by this pack.')
     return 0

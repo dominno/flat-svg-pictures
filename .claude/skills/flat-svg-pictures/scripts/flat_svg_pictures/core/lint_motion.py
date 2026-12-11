@@ -59,9 +59,15 @@ def _shortest_stroke(stops: List[css.Stop], duration: float) -> float:
     """The shortest time between two stops whose values differ (a hold is not a stroke), or the duration."""
     shortest = duration
     for before, after in zip(stops, stops[1:]):
-        if before.declarations != after.declarations:
+        if _motion_values(before.declarations) != _motion_values(after.declarations):
             shortest = min(shortest, (after.at - before.at) / 100 * duration)
     return shortest
+
+
+def _motion_values(declarations: str) -> str:
+    # A keyframe's outgoing timing function changes interpolation, not the pose at that stop.
+    return ';'.join(part.strip() for part in declarations.split(';')
+                    if not part.strip().startswith('animation-timing-function:'))
 
 
 def _whole_turns(stops: List[css.Stop]) -> bool:

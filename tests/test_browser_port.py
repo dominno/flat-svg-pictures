@@ -45,7 +45,7 @@ def test_without_playwright_the_adapter_says_not_run(monkeypatch, tmp_path):
     assert not (tmp_path / 'a.png').exists()
 
 
-def test_a_real_capture_writes_a_png_at_the_asked_time(tmp_path):
+def test_a_real_capture_writes_a_png_at_the_asked_time(tmp_path, launchable):
     pytest.importorskip('playwright.sync_api')
     if BrowserAdapter().missing():
         pytest.skip('Chromium for Playwright is not installed')

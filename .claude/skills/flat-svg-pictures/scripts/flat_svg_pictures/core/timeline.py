@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass
 from typing import Dict, List, Sequence, Tuple
 
-from . import config, draw
+from . import camera, config, css, draw
 from .errors import Refused
 
 NAME = re.compile(r'^[a-z][a-z0-9]*(-[a-z0-9]+)*$')
@@ -55,7 +55,19 @@ class _Spec:
 
 def plan(spec: dict) -> TimelinePlan:
     """The CSS and the arrival times for a timeline spec (see references/animation.md)."""
-    if 'draw' in spec and 'stations' not in spec:
+    base = _base_plan(spec)
+    if 'camera' not in spec:
+        return base
+    keys = camera.parse(spec['camera'], base.duration)
+    ending = _marker(base.name, 'end')
+    text = base.css.replace(ending, camera.stylesheet(base.name, keys, base.duration) + '\n' + ending)
+    if len(css.keyframes(text)) > config.MAX_KEYFRAMES:
+        raise Refused('timeline exceeds the keyframe budget')
+    return TimelinePlan(base.name, base.duration, text, base.arrivals, base.stops)
+
+
+def _base_plan(spec: dict) -> TimelinePlan:
+    if ('draw' in spec or 'camera' in spec) and 'stations' not in spec:
         return _drawing_plan(spec)
     parsed = _parse(spec)
     arrivals = _arrivals(parsed)
@@ -85,7 +97,7 @@ def _drawing_plan(spec: dict) -> TimelinePlan:
     duration = _number(spec, 'duration', 0)
     if not 2 <= duration <= 60:
         raise Refused('duration: a drawing lasts 2 to 60 s')
-    rows = draw.parse(spec['draw'], duration)
+    rows = draw.parse(spec['draw'], duration) if 'draw' in spec else []
     text = '\n'.join([_marker(name, 'begin'), draw.stylesheet(name, rows), _marker(name, 'end')])
     return TimelinePlan(name, duration, text, [], 0)
 

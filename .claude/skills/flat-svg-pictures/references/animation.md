@@ -141,6 +141,87 @@ those. Keep caption reveals on the generated timeline clock. Packs can disable t
 - Check the seam with captures at `--at 0` and `--at <duration>`: they must be the same picture. One just before
   the end (`<duration minus 0.05>`) shows how close the last frame comes.
 
+## Camera
+
+Add `camera` to a timeline, either alone or alongside `stations` and/or `draw`. The camera moves the world;
+captions and UI stay on the screen. It uses the same timeline markers and `--into`/`--out` commands.
+
+```json
+{
+  "name": "detail",
+  "duration": 8,
+  "camera": [
+    {"t": 0, "x": 0, "y": 0, "zoom": 1},
+    {"t": 3, "x": -120, "y": -40, "zoom": 2},
+    {"t": 5, "x": -120, "y": -40, "zoom": 2},
+    {"t": 8, "x": 0, "y": 0, "zoom": 1}
+  ]
+}
+```
+
+```svg
+<g class="detail-camera">
+  <!-- world objects, placements, travelling wrappers and reactions -->
+  <path d="M20 40 H60" fill="none" stroke="var(--caption)" stroke-width="2"
+        vector-effect="non-scaling-stroke"/>
+</g>
+<g class="detail-screen">
+  <g class="captions"><text x="20" y="24">One detail</text></g>
+  <g class="ui"><!-- fixed screen controls, if present --></g>
+</g>
+```
+
+Use exactly one world `<g class="<name>-camera">` without a placement transform and a separate
+`<g class="<name>-screen">`; neither contains the other. Captions, UI and live text stay outside the world.
+In ink packs, set `vector-effect="non-scaling-stroke"` on **each stroked shape** in the world, including pressure
+and second passes. Vector effect does not inherit from a group. Inline or simple stylesheet declarations on the
+shape work too. The screen group receives no camera CSS.
+
+Each key requires `t`, `x`, `y`, `zoom`, with optional `move`. Times are finite seconds within the timeline's
+2–60 s duration, in strictly increasing order. `x` and `y` are finite screen translations within +/-1000000 px;
+zoom is between 0.000001 and 1000000. The transform is `translate(xpx, ypx) scale(zoom)`, with view-box origin 0,0:
+world point `(X, Y)` appears at `(zoom * X + x, zoom * Y + y)`. Full view is `(0, 0, 1)`.
+A changing interval takes at least 1/3 s. Identical poses hold. Missing times at 0 or duration add boundary holds.
+
+Camera motion plays **once**, holds its final pose, and shows its first input pose under reduced motion or with
+animation disabled. An explicit final return rejoins the opening view. A travelling token still loops; camera
+and drawing reveals remain one-shot. Camera-only plans report empty `arrivals` and zero travel `stops`.
+
+Within each interval, progress `u` eases as `e = u*u*(3 - 2*u)`. Zoom samples use
+`1 / ((1-e)/zoom0 + e/zoom1)`; a push from 1 to 2 has midpoint 4/3. Translations are sampled at the same progress.
+The generator spends available stops on up to four subdivisions per zoom interval, preserving at least 1/3 s
+between changing samples. Cubic timing curves match zoom tangents at each sample, approximating the reciprocal
+curve between them without restarting an ease at each sample. Output uses ordinary 2D transform keyframes,
+without script, registered CSS properties or 3D projection. Large zoom ratios with few available stops are
+coarser; add time or split the story when needed. Input keys, samples and boundary holds share `config.MAX_STOPS`
+(16); boundary holds that would exceed it are refused. Camera, travel, reactions and draws share 12 keyframe blocks.
+
+The pack's `camera` map lists allowed moves and a one-line expression for each. Read it with
+`fsp lint --style <slug> --explain camera` (also `--json`). Lint infers moves from successive input poses:
+
+| Move | Pose change |
+|---|---|
+| `hold` | Repeated pose, or a single static key. |
+| `push` / `pull` | Zoom increases / decreases. A simultaneous translation also needs `pan`. |
+| `pan` | Translation changes between neighbouring keys. |
+| `ride` | Explicit `"move": "ride"` on translation-only keys following the subject's path. |
+| `return` | Exact match of an earlier non-adjacent pose. |
+| `full-view` | Return to translation 0,0 and zoom 1; takes priority over `return`. |
+
+`move` can explicitly name an inferred move; it cannot conceal a combined push/pan, invent a return, or attach a
+ride to a zoom. The initial pose does not spend a move unless explicitly marked, or it is the only key. Flat
+allows all moves above except `ride`; ink's internal fixture also permits rides. Missing pack `camera` means no
+moves are allowed. The `camera` rule checks group separation, fixed ink widths, move permissions and a stop
+ceiling of the smaller of `config.MAX_STOPS` and the pack's `max_stops`.
+
+`--into` checks groups and caption placement before writing. Run lint with the intended pack after splicing for
+ink and permission checks. Generated CSS includes a comment containing the original poses; lint verifies its
+stops against that data so sampled returns and rides retain their meaning. Regenerate after editing the spec.
+Handwritten camera animations without that comment must use the same `translate(xpx, ypx) scale(zoom)` form;
+lint infers moves from their stops. Ink source checks support tag/id/class compounds and descendant selectors,
+not a full browser cascade. Capture the first key, a midpoint, the last key and reduced motion, including
+`<img>` use, before claiming the result looks right.
+
 ## Drawing on
 
 An ink drawing can reveal its strokes once, in order, with a `draw` list. It can stand alone without `stations`,

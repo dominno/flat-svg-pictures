@@ -50,6 +50,11 @@ Ink geometry stays pure in `core/stroke.py` (local seeded generator and path out
 and output. `core/draw.py` builds one-shot reveal CSS and validates its targets; `core/lint_ink.py` checks explicit
 ground-fill paint order. The existing timeline composes draw CSS with travel without changing station-only output.
 
+`core/camera.py` parses camera poses and produces bounded reciprocal-zoom transform samples; `timeline.py`
+composes its CSS with travel and reveals. `core/lint_camera.py` checks screen separation, pack move grammar and
+fixed ink widths. `core/css_selectors.py` shares the simple source selector reader with isometric checks. Camera
+advice remains data in style packs; `lint --explain camera` returns it through the existing style-pack use case.
+
 Isometric generation uses `core/iso.py` for scene validation and fragment serialization, `core/iso_geometry.py`
 for world-space surfaces and projection, and `app/iso.py` for scene/token reads and the fragment write through
 existing ports. `cli/iso_cmd.py` drives it. `core/lint_iso.py` adds checks only for packs of family `iso`, with

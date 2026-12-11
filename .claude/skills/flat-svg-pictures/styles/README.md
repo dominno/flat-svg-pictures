@@ -36,6 +36,13 @@ limits and pitfalls are immutable too. JSON lists become tuples or a frozenset, 
 | `limits` | object, `{}` | Numeric limits below; omitted members use their defaults. |
 | `rules` | object, `{}` | Known rule ids mapped to JSON `true` or `false`. Omitted rules are enabled. |
 | `pitfalls` | list, `[]` | Advice records with exactly `id`, `symptom`, `cause`, `fix`, all nonempty strings. `id` is a registered rule id. Advice never changes lint logic. |
+| `camera` | object, `{}` | Allowed move names mapped to nonempty one-line text describing what each expresses. Missing moves are forbidden; see [Camera](../references/animation.md#camera). |
+
+Camera names come from a fixed vocabulary: `hold`, `push`, `pull`, `pan`, `ride`, `return`, `full-view`.
+For example, `"camera": {"hold": "Let the viewer read a settled moment.", "push": "Bring one detail forward."}`.
+`lint --explain camera` shows this map alongside any camera pitfall advice; JSON adds a `camera` object.
+Camera maps are immutable. Unknown names, empty descriptions, line breaks and non-string descriptions are errors.
+This field governs camera motion; the existing `draw` reveal grammar keeps its own timing and target checks.
 
 Roles are optional. When supplied, every named token must exist and every declared paint colour must belong to
 at least one role. Roles classify the palette for the whole picture; they do not imply SVG class names. Accent and
@@ -82,7 +89,7 @@ count declarations even in unused selectors or definitions. The original flat ch
 
 `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`, `text`, `steps`, `reduced-motion`, `rate`, `linear`,
 `budget`, `keyframes`, `transform`, `states`, `style`, `features`, `roles`, `accents`, `inks`, `text-size`,
-`weights`, `ink-order`, `draw-ids`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`, `readtime`. `readtime` checks
+`weights`, `ink-order`, `draw-ids`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`, `readtime`, `camera`. `readtime` checks
 timeline caption holds against `max(1.8, words / read_rate + read_pad)` seconds, excluding fades; it skips static
 pictures. See [Caption reading time](../references/animation.md#caption-reading-time) for the source contract.
 `weights`, `ink-order` and
@@ -91,6 +98,9 @@ normalized reveal targets; see [Ink family](../references/style.md#ink-family) a
 [Drawing on](../references/animation.md#drawing-on). The four `iso-` rules run only for `family: iso`; their
 contracts are in [Isometric family](../references/style.md#isometric-family). The print rules `registration`, `plates-per-area` and `knockout` run only for
 `family: print`; see [Print family](../references/style.md#print-family).
+`camera` checks world/screen separation, the fixed camera stop ceiling, pack move permissions and non-scaling ink
+strokes inside the world. It runs only when camera groups or camera animations are present, preserving findings
+for pictures without a camera. The flat pack permits hold, push, pull, pan, return and full-view.
 The fixed registry is `scripts/flat_svg_pictures/core/rule_registry.py`. Switches filter findings by id after the
 same lint pipeline runs. Disabling `xml` suppresses its finding but an unparseable file still cannot be inspected.
 

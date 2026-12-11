@@ -3,15 +3,15 @@ from __future__ import annotations
 
 import math
 import re
-from typing import Dict, List, Mapping, Tuple
+from typing import Dict, List, Mapping
 
-from . import colors, css, iso_transform, svg
+from . import colors, iso_transform, svg
+from .css_selectors import Styles, _declarations, own as _own, styles as _styles
 from .findings import Finding
 from .iso import SUFFIX
 from .stylepack import StylePack
 
 DRAWING = ('polygon', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'use')
-Styles = List[Tuple[str, Dict[str, str]]]
 
 
 def check(path: str, root: svg.Element, tokens: Mapping[str, str], pack: StylePack) -> List[Finding]:
@@ -49,52 +49,6 @@ def check(path: str, root: svg.Element, tokens: Mapping[str, str], pack: StylePa
         if any(k in props for k in ('fill', 'stroke')) and not re.fullmatch(r'[\w*.#\s-]+', selector):
             found.append(Finding(path, root.line, 'iso-tones', 'use simple selectors for checked iso paint'))
     return found
-
-
-def _declarations(text: str) -> Dict[str, str]:
-    return {key.strip(): value.replace('!important', '').strip()
-            for key, value in (part.split(':', 1) for part in text.split(';') if ':' in part)}
-
-
-def _styles(text: str) -> Styles:
-    result: Styles = []
-    for selector, body in css.blocks(css.strip_comments(text)):
-        if '{' in body:
-            result += _styles(body)
-        else:
-            result.extend((part.strip(), _declarations(body)) for part in selector.split(','))
-    return result
-
-
-def _matches(element: svg.Element, selector: str) -> bool:
-    """Simple tag/id/class compounds and descendant selectors; no browser cascade claim."""
-    parts = selector.split()
-    if not parts or not _compound(element, parts[-1]):
-        return False
-    ancestors = iter(svg.ancestors(element))
-    return all(any(_compound(parent, part) for parent in ancestors) for part in reversed(parts[:-1]))
-
-
-def _compound(element: svg.Element, selector: str) -> bool:
-    if not re.fullmatch(r'(?:[\w*-]+)?(?:[.#][\w-]+)*', selector):
-        return False
-    tag = re.match(r'^[\w*-]+', selector)
-    if tag and tag.group() not in ('*', element.tag):
-        return False
-    return all((name in svg.classes(element) if prefix == '.' else element.attrs.get('id') == name)
-               for prefix, name in re.findall(r'([.#])([\w-]+)', selector))
-
-
-def _own(element: svg.Element, styles: Styles) -> Dict[str, str]:
-    result = dict(element.attrs)
-    applicable = [(selector, props) for selector, props in styles if _matches(element, selector)]
-    # Stable sort preserves source order for equal specificity.
-    applicable.sort(key=lambda pair: (pair[0].count('#'), pair[0].count('.'),
-                                     len(re.findall(r'(?:^|\s)[a-zA-Z]', pair[0]))))
-    for _, props in applicable:
-        result.update(props)
-    result.update(_declarations(element.attrs.get('style', '')))
-    return result
 
 
 def _inherited(element: svg.Element, styles: Styles) -> Dict[str, str]:

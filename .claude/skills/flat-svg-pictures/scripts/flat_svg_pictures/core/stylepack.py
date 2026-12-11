@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from typing import FrozenSet, Generic, Iterator, Optional, Tuple, TypeVar
 
 from . import config
+from .camera import MOVES
 from .errors import Refused
 from .json_data import unique_object
 from .rule_registry import ALLOW, RULE_IDS
@@ -75,12 +76,20 @@ class StylePack:
     pitfalls: Tuple[Pitfall, ...] = ()
     read_rate: float = config.READ_RATE
     read_pad: float = config.READ_PAD
+    camera: Mapping[str, str] = field(default_factory=FrozenMap)
 
     def enabled(self, rule: str) -> bool:
         return self.rules.get(rule, True)
 
 
-FLAT = StylePack('flat', 'Flat side view', 'flat', 'Rounded side-view objects in flat token colours.')
+FLAT = StylePack('flat', 'Flat side view', 'flat', 'Rounded side-view objects in flat token colours.', camera=FrozenMap((
+    ('hold', 'Let the viewer read a settled moment.'),
+    ('push', 'Bring one detail forward as attention narrows.'),
+    ('pull', 'Reveal the context around a detail.'),
+    ('pan', 'Shift attention between neighbouring parts of the scene.'),
+    ('return', 'Reconnect a detail with a place already seen.'),
+    ('full-view', 'Show the whole scene to restore its context.'),
+)))
 
 
 def parse(text: str) -> StylePack:
@@ -88,7 +97,7 @@ def parse(text: str) -> StylePack:
     try:
         data = _object(json.loads(text, object_pairs_hook=unique_object), 'pack', (
             'slug', 'title', 'family', 'summary', 'roles', 'max_accents', 'allow', 'weights', 'limits', 'rules',
-            'pitfalls', 'read_rate', 'read_pad'))
+            'pitfalls', 'read_rate', 'read_pad', 'camera'))
     except ValueError as problem:
         raise Refused('pack: invalid JSON: {}'.format(problem))
     slug = validate_slug(_text(data.get('slug'), 'slug'))
@@ -105,7 +114,17 @@ def parse(text: str) -> StylePack:
                      _weights(data.get('weights', [])), _limits(data.get('limits', {})),
                      _rules(data.get('rules', {})), _pitfalls(data.get('pitfalls', [])),
                      _number(data.get('read_rate', config.READ_RATE), 'read_rate'),
-                     _number(data.get('read_pad', config.READ_PAD), 'read_pad', allow_zero=True))
+                     _number(data.get('read_pad', config.READ_PAD), 'read_pad', allow_zero=True),
+                     _camera(data.get('camera', {})))
+
+
+def _camera(value) -> Mapping[str, str]:
+    data = _object(value, 'camera', MOVES)
+    for move, expression in data.items():
+        _text(expression, 'camera.' + move)
+        if '\n' in expression or '\r' in expression:
+            raise Refused('camera.{}: expected one line describing what the move expresses'.format(move))
+    return FrozenMap(tuple(data.items()))
 
 
 def validate_slug(slug: str) -> str:
