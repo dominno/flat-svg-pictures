@@ -1,0 +1,15 @@
+{
+  "slug": "test-ink",
+  "title": "Test ink fixture",
+  "family": "ink",
+  "summary": "An internal profile for seeded stroke and drawing tests.",
+  "roles": {"ink": ["caption"], "ground": ["zone-floor"]},
+  "allow": ["stroke", "stroke-dasharray", "pathLength"],
+  "weights": [1, 2, 3],
+  "rules": {"radius": false},
+  "pitfalls": [
+    {"id": "weights", "symptom": "A line has an unlisted width.", "cause": "Its class is outside the pack widths.", "fix": "Use one of the pack weights for every ink pass."},
+    {"id": "ink-order", "symptom": "An outline or a hidden line shows through a fill.", "cause": "The ground fill and outline are in the wrong paint order.", "fix": "Link a ground fill with data-ink-fill-for and paint it before the unfilled outline."},
+    {"id": "draw-ids", "symptom": "A drawing reveal has no matching path.", "cause": "The target id is missing, repeated or not normalized.", "fix": "Give each draw target one path with pathLength=1."}
+  ]
+}

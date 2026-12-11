@@ -39,6 +39,11 @@ Style packs use the existing `files` port: `app/stylepacks.py` loads and validat
 `core/stylepack.py` parses them into frozen data, `core/rule_registry.py` defines the vocabulary, and
 `core/lint_profile.py` checks pack-specific declarations and budgets. `lint` and `doctor` share that loader.
 
+Ink geometry stays pure in `core/stroke.py` (local seeded generator and path output) and `core/stroke_geometry.py`
+(polyline/Bezier sampling). `app/stroke.py` reads and writes through `files`; `cli/stroke_cmd.py` only handles flags
+and output. `core/draw.py` builds one-shot reveal CSS and validates its targets; `core/lint_ink.py` checks explicit
+ground-fill paint order. The existing timeline composes draw CSS with travel without changing station-only output.
+
 ## Rules
 
 - **Hexagonal.** `core/` and `app/` import only pure standard library modules from an allowlist, by their exact

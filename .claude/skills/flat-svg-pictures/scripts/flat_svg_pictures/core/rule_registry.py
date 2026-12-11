@@ -2,7 +2,8 @@
 
 RULE_IDS = frozenset(('xml', 'root', 'flat', 'stroke', 'colour', 'opacity', 'radius', 'text', 'steps',
                       'reduced-motion', 'rate', 'linear', 'budget', 'keyframes', 'transform', 'states',
-                      'style', 'features', 'roles', 'accents', 'inks', 'text-size'))
+                      'style', 'features', 'roles', 'accents', 'inks', 'text-size',
+                      'weights', 'ink-order', 'draw-ids'))
 
 # Element families that can be admitted without switching off the entire flat rule.
 ELEMENT_FAMILIES = {

@@ -44,7 +44,8 @@ def validate_all(folder: str = STYLES) -> List[health.Check]:
 
 
 def _paths(folder: str) -> List[str]:
-    return files.use().list_files(folder, ('pack.json',))
+    return [path for path in files.use().list_files(folder, ('pack.json',))
+            if path != '_test-ink/pack.json']
 
 
 def _read(path: str, folder: str) -> stylepack.StylePack:

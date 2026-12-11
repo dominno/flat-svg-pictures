@@ -109,3 +109,41 @@ It writes everything between `/* timeline:<name> begin */` and `/* timeline:<nam
   story), so the whole picture repeats exactly once per loop.
 - Check the seam with captures at `--at 0` and `--at <duration>`: they must be the same picture. One just before
   the end (`<duration minus 0.05>`) shows how close the last frame comes.
+
+## Drawing on
+
+An ink drawing can reveal its strokes once, in order, with a `draw` list. It can stand alone without `stations`,
+or accompany a travelling story. Use the same timeline markers and `--into`/`--out` commands as above.
+
+```json
+{
+  "name": "sketch",
+  "duration": 4,
+  "draw": [
+    {"id": "cup-rim", "t0": 0.4, "d": 1.2},
+    {"id": "cup-handle", "t0": 1.8, "d": 1.0}
+  ]
+}
+```
+
+Each entry names exactly one `<path id="..." pathLength="1">`. `t0` is its start in seconds and `d` is its
+drawing time, at least 1/3 s. Times must be finite, nonnegative and fit inside `duration` (2 to 60 s). The list is
+in time order with no overlapping entries or repeated IDs. Together, travel, reactions and draws may use at most
+12 keyframe blocks. A drawing-only plan reports no arrivals and zero travel stops.
+
+The generated CSS sets `stroke-dasharray: 1` and animates `stroke-dashoffset` from 1 to 0 with `ease-in-out`:
+slow start, faster middle, slow finish. A delay and `both` fill mode hold each path hidden before its turn and
+finished afterward. These are one-shot reveals; they do not restart with a travelling token's loop. Paths carrying
+`data-ink-owner="<id>"` (pressure starts and thinner second passes) reveal with their owner. Avoid starting another
+animation on these same paths because the animation shorthand would replace it.
+
+Reduced motion explicitly disables the reveal and shows offset 0. With no animation support the base rule also
+shows the finished drawing. For this one-shot ink mode, ordinary frame 0 may be blank; the reduced-motion still
+is the completed drawing. Capture at the end of the last draw and with `--reduced-motion`: the pixels must match
+for a drawing-only scene. When travel is also present, compare the drawing layer separately from the token's
+loop pose. The browser test suite checks the standalone SVG and `<img>` forms when Playwright is installed.
+
+`--into` refuses a missing, repeated or unnormalized draw target before changing the SVG. When writing CSS
+separately, run `lint --style <ink-pack>` after pasting it: **draw-ids** checks the ID selectors of dash-offset
+animations against the document, including the `pathLength="1"` contract. The usual eased-motion and rate checks
+still apply. No script, fonts or external references are generated.

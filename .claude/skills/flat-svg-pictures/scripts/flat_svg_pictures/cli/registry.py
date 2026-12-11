@@ -6,6 +6,7 @@ from . import new_object_cmd
 from . import lint_cmd
 from . import scale_check_cmd
 from . import timeline_cmd
+from . import stroke_cmd
 from . import sheet_cmd
 from . import digest_cmd
 from . import capture_cmd
@@ -17,6 +18,7 @@ COMMANDS = (
     lint_cmd,
     scale_check_cmd,
     timeline_cmd,
+    stroke_cmd,
     sheet_cmd,
     digest_cmd,
     capture_cmd,

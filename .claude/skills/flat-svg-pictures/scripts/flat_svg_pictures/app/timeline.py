@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import List, Optional
 
 from ..core import timeline as story
+from ..core import draw
 from ..core.errors import Refused
 from ..port import files
 
@@ -30,7 +31,10 @@ def run(spec_path: str, out: Optional[str], into: Optional[str]) -> TimelineResu
     plan = story.plan(spec)
     written = ''
     if into:
-        files.use().write_text(into, story.splice(files.use().read_text(into), plan.name, plan.css))
+        document = files.use().read_text(into)
+        if 'draw' in spec:
+            draw.validate(document, draw.parse(spec['draw'], plan.duration))
+        files.use().write_text(into, story.splice(document, plan.name, plan.css))
         written = into
     elif out:
         files.use().write_text(out, plan.css + '\n')

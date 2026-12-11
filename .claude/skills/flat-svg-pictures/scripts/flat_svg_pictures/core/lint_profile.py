@@ -23,7 +23,7 @@ def check(path: str, root: svg.Element, tokens: Mapping[str, str], pack: StylePa
             if feature in properties and feature not in pack.allow:
                 found.append(Finding(path, line, 'features', '{} requires allow {!r} in the style pack'.format(
                     feature, feature)))
-    if 'stroke' in pack.allow and pack.weights:
+    if pack.family == 'ink' or ('stroke' in pack.allow and pack.weights):
         found += _weights(path, root, pack)
     found += _text_sizes(path, root, pack)
     return found + _palette(path, root.line, used, tokens, pack)
@@ -98,9 +98,11 @@ def _weights(path: str, root: svg.Element, pack: StylePack) -> List[Finding]:
     found = []
     for element in svg.walk(root):
         own = _properties(element)
-        if not {'stroke', 'stroke-width'} & own.keys() or svg.inside_class(element, config.SIGN):
+        if (not {'stroke', 'stroke-width'} & own.keys()
+                or (pack.family != 'ink' and svg.inside_class(element, config.SIGN))):
             continue
-        if colors.normalize(_inherited(element, 'stroke', 'none')) is not None:
+        if ((pack.family == 'ink' and 'stroke-width' in own)
+                or colors.normalize(_inherited(element, 'stroke', 'none')) is not None):
             width = _inherited(element, 'stroke-width', '1')
             found += _weight(path, element.line, width, pack)
     for element in svg.walk(root):
@@ -114,7 +116,8 @@ def _weights(path: str, root: svg.Element, pack: StylePack) -> List[Finding]:
 def _weight(path: str, line: int, value: str, pack: StylePack) -> List[Finding]:
     if any(abs(_px(value) - width) < 1e-9 for width in pack.weights):
         return []
-    return [Finding(path, line, 'stroke', 'stroke-width="{}" must be one of {} px in style {}'.format(
+    rule = 'weights' if pack.family == 'ink' else 'stroke'
+    return [Finding(path, line, rule, 'stroke-width="{}" must be one of {} px in style {}'.format(
         value, ', '.join('{:g}'.format(width) for width in pack.weights), pack.slug))]
 
 

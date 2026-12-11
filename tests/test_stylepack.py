@@ -103,5 +103,6 @@ def test_flat_pack_explicitly_encodes_the_legacy_defaults():
     assert parsed.limits == stylepack.FLAT.limits
     assert not parsed.roles and not parsed.allow and not parsed.weights
     assert parsed.max_accents is None
-    assert set(parsed.rules) == RULE_IDS and all(parsed.rules.values())
-    assert {pitfall.id for pitfall in parsed.pitfalls} == RULE_IDS
+    legacy = RULE_IDS - {'weights', 'ink-order', 'draw-ids'}
+    assert set(parsed.rules) == legacy and all(parsed.rules.values())
+    assert {pitfall.id for pitfall in parsed.pitfalls} == legacy

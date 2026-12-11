@@ -6,7 +6,9 @@ another implementation. This release ships only `flat`, the default profile for 
 
 Run `fsp lint --list-styles` to see installed packs, `fsp lint <target> --tokens <file> --style flat` to select one,
 and `fsp lint --style flat --explain stroke` to read its advice. All three support `--json`. `fsp doctor` validates
-every `pack.json` recursively, reports each invalid pack, and fails if the default `flat` pack is missing.
+every installed `pack.json` recursively, reports each invalid pack, and fails if the default `flat` pack is missing.
+The exact path `_test-ink/pack.json` is reserved for the internal test fixture and excluded from discovery;
+its `test-ink` slug is loaded directly by tests, not offered as an installed style.
 The file must live directly inside the folder named by its slug. A picture may declare `data-style="flat"` on
 its root; when present, it must agree with the selected pack. The marker never selects the pack automatically.
 
@@ -21,7 +23,7 @@ limits and pitfalls are immutable too. JSON lists become tuples or a frozenset, 
 |---|---|---|
 | `slug` | required string | Lowercase words separated by single hyphens, beginning with a letter; matches its folder. |
 | `title` | required nonempty string | Human-readable name. |
-| `family` | required string | One of `flat`, `ink`, `iso`, `print`; descriptive metadata. |
+| `family` | required string | One of `flat`, `ink`, `iso`, `print`; `ink` also enables its line-language checks. |
 | `summary` | required nonempty string | One sentence on one line. |
 | `roles` | object, `{}` | Role name to a nonempty list of token names without `--`; names use letters, digits, underscores and hyphens, starting with a letter or underscore. |
 | `max_accents` | nonnegative integer or `null`, `null` | Maximum distinct used colours from the role named `accent`; `null` leaves it unlimited. |
@@ -67,11 +69,14 @@ count declarations even in unused selectors or definitions. The original flat ch
 ### Rule ids
 
 `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`, `text`, `steps`, `reduced-motion`, `rate`, `linear`,
-`budget`, `keyframes`, `transform`, `states`, `style`, `features`, `roles`, `accents`, `inks`, `text-size`.
+`budget`, `keyframes`, `transform`, `states`, `style`, `features`, `roles`, `accents`, `inks`, `text-size`,
+`weights`, `ink-order`, `draw-ids`. The last three apply only to family `ink`: allowed widths (including signs),
+linked ground fills before outlines, and normalized reveal targets. See [Ink family](../references/style.md#ink-family)
+and [Drawing on](../references/animation.md#drawing-on).
 The fixed registry is `scripts/flat_svg_pictures/core/rule_registry.py`. Switches filter findings by id after the
 same lint pipeline runs. Disabling `xml` suppresses its finding but an unparseable file still cannot be inspected.
 
-The `flat` data file explicitly enables the rules, permits no extra families, leaves roles empty and colour/text
+The `flat` data file explicitly enables the original rules, permits no extra families, leaves roles empty and colour/text
 budgets uncapped, and sets motion limits to 3 Hz, 16 stops and 12 keyframes. Its legacy findings retain the same
 messages, levels and ordering. The `features` check additionally makes the new allow-list vocabulary enforceable.
 

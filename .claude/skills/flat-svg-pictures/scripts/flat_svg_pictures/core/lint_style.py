@@ -2,9 +2,9 @@
 shadows and veils, radius by on-screen size, text only in captions. Pure."""
 from __future__ import annotations
 
-from typing import Dict, List, Set
+from typing import Dict, Iterator, List, Set
 
-from . import colors, config, svg
+from . import colors, config, css, svg
 from .findings import Finding
 from .rule_registry import ATTRIBUTE_FAMILIES, ELEMENT_FAMILIES
 from .stylepack import FLAT, StylePack
@@ -17,11 +17,22 @@ def check(path: str, root: svg.Element, allowed: Set[str], pack: StylePack = FLA
     found = _root(path, root)
     for element in svg.walk(root):
         found += _element(path, root, element, allowed, pack)
-    for literal in colors.literals_in_css(svg.text_of(root, 'style')):
+    style = svg.text_of(root, 'style')
+    literals = _ink_css_literals(style) if pack.family == 'ink' else colors.literals_in_css(style)
+    for literal in literals:
         if colors.normalize(literal) not in allowed:
             found.append(Finding(path, _style_line(root), 'colour',
                                  '<style> paints {}, which is not a token colour'.format(literal)))
     return found
+
+
+def _ink_css_literals(text: str) -> Iterator[str]:
+    # Ink reveals use ID selectors: #face is an ID there, not a colour declaration.
+    for _, body in css.blocks(css.strip_comments(text)):
+        if '{' in body:
+            yield from _ink_css_literals(body)
+        else:
+            yield from colors.literals_in_css(body)
 
 
 def _root(path: str, root: svg.Element) -> List[Finding]:

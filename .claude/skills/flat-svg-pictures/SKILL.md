@@ -15,13 +15,14 @@ Below, `<skill>` is the absolute path of the folder that holds this SKILL.md: Cl
 in `references/`; every command and option is in [commands](references/commands.md).
 
 The output is plain SVG with inline CSS: no script, no fonts, no external references, so a picture works in an `<img>`,
-in Markdown and inline in HTML. The helper never draws for you: you write the SVG, the helper scaffolds, checks,
-times and records it.
+in Markdown and inline in HTML. You write the geometry; the helper scaffolds, checks, times and records it.
+For `ink` packs, `stroke` renders seeded polylines and curves; see [Ink family](references/style.md#ink-family).
 
 Style packs are data profiles for `lint`: `--style <slug>` selects `<skill>/styles/<slug>/pack.json`; the default
 `flat` pack keeps the current side-view rules. `lint --list-styles` lists installed profiles and
 `lint --explain <rule>` shows the selected pack's advice. An optional root `data-style` must match `--style`.
-Only `flat` ships today; pack fields and limits are in [style packs](styles/README.md). `doctor` validates all packs.
+Only `flat` ships publicly today; the ink fixture is test-only. Pack fields and limits are in
+[style packs](styles/README.md). `doctor` validates installed packs.
 
 ## 0. Check the environment
 

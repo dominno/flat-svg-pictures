@@ -8,8 +8,8 @@ from . import output
 
 
 def add_parser(subparsers) -> None:
-    parser = subparsers.add_parser('timeline', help='turn a story timeline spec (JSON) into CSS: a token travelling '
-                                                    'between stations and their reactions')
+    parser = subparsers.add_parser('timeline', help='turn a timeline spec (JSON) into travel, reactions and '
+                                                    'ordered drawing reveals')
     parser.add_argument('spec', help='the timeline spec, a JSON file')
     where = parser.add_mutually_exclusive_group()
     where.add_argument('--into', help='an SVG whose <style> holds the /* timeline:<name> begin */ and end markers')
@@ -29,6 +29,7 @@ def run(args) -> int:
     for arrival in result.arrivals:
         output.emit('{}: arrives {:.2f} s ({:g}%), leaves {:.2f} s'.format(arrival.id, arrival.arrive,
                                                                           arrival.arrive_pct, arrival.leave))
-    output.emit('timeline {}: {:g} s loop, {} travel stops{}'.format(
-        result.name, result.duration, result.stops, ', wrote ' + result.written if result.written else ''))
+    output.emit('timeline {}: {:g} s {}, {} travel stops{}'.format(
+        result.name, result.duration, 'loop' if result.arrivals else 'drawing', result.stops,
+        ', wrote ' + result.written if result.written else ''))
     return 0

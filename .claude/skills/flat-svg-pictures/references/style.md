@@ -114,3 +114,46 @@ and inlines anywhere. A 40 x 12 band with 4 px stripes every 8 px:
 Use a picture where it lets the reader grasp a state or a flow faster than words: a status, a pipeline, how a part
 works. Do not put pictures in decision areas, dense tables, charts or alarm banners, and never draw one only to
 decorate.
+
+## Ink family
+
+An `ink` pack admits lines with `allow: ["stroke", "stroke-dasharray", "pathLength"]` and a nonempty
+`weights` list. Widths are classes in scene px, not arbitrary pressure values. Every pass, including sign
+strokes, must use a listed width (**lint: weights**). The `flat` pack continues to reject body outlines.
+An ink pack can disable the flat radius rule when its shapes need a different corner language.
+
+`stroke` samples a polyline or a sequence of absolute line, quadratic and cubic Bezier segments. A local seeded
+32-bit generator chooses phases for two broad waves and a finer tremor; displacement follows the path normal,
+so a straight stroke advances steadily while its edge wanders. Closed strokes pass the start once and continue a
+short distance along the opening edge, without a straight `Z` seam. The output is rounded, unfilled paths with
+`pathLength="1"`. The enclosing group supplies a literal stroke colour from the project's tokens.
+
+The numeric `weight` chooses one of the pack's widths. A short pressure start uses the next wider listed class;
+`second_pass: true` adds an independently wobbled pass in the next thinner class. With no wider class, set
+`pressure: false`; a second pass requires a thinner class. Generated pressure and second paths have `-start` and
+`-echo` IDs and `data-ink-owner` naming the main path, so a drawing reveal includes them. IDs must remain unique
+across the whole fragment. The same spec, seed and pack produce the same bytes; no clock or global random state
+participates. The input format and bounds are in [commands](commands.md#stroke).
+
+### Ground fills and paint order
+
+An outline has `fill="none"`. To hide earlier lines behind an object, paint a separate opaque shape in a token
+from the pack's `ground` role, then paint its outline. Link the fill with `data-ink-fill-for="<outline-id>"`:
+
+```svg
+<!-- Earlier strokes may continue behind this shape. Use your token values for these paints. -->
+<path data-ink-fill-for="cup-rim" d="M20 20 H90 V70 H20 Z" fill="#e4e7ec" stroke="none"/>
+<g stroke="#1d2430">
+  <path id="cup-rim" pathLength="1" d="M20 20 H90 V70 H20 V20" fill="none" stroke-width="2"/>
+</g>
+```
+
+This ground-colour fill before the outline is an allowed occlusion technique (**lint: ink-order**). The check
+requires one later stroked, unfilled path with that ID, a ground-role fill and no stroke on the fill. A path that
+both fills and strokes is rejected. This is a declared paint-order contract: lint does not infer overlapping
+geometry, compare silhouettes, resolve stylesheet selectors or prove that a fill hides a particular earlier line.
+Use presentation attributes or inline style for these contracts; inherited group paints are supported.
+
+Only the default `flat` style is public in this release. `styles/_test-ink/pack.json` is an internal fixture,
+read directly by tests and omitted from installed-style discovery. Named ink styles will supply their own palette
+roles and width classes; no public ink style is implied by the fixture.
