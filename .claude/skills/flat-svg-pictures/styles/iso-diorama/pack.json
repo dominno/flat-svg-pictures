@@ -1,0 +1,109 @@
+{
+  "slug": "iso-diorama",
+  "title": "Iso Diorama",
+  "family": "iso",
+  "summary": "An opaque miniature on a floating cut-away board follows one subject with a ring and leaders; approved reveals are a settled cut-away, a leader trace and a ring handoff.",
+  "roles": {
+    "ground": [
+      "paper"
+    ],
+    "grid": [
+      "lattice"
+    ],
+    "type": [
+      "caption"
+    ],
+    "accent": [
+      "accent"
+    ],
+    "stratum-soil": [
+      "soil",
+      "soil-shade",
+      "soil-light"
+    ],
+    "stratum-drain": [
+      "stone",
+      "stone-shade",
+      "stone-light"
+    ],
+    "roof-surface": [
+      "roof",
+      "roof-shade",
+      "roof-light"
+    ],
+    "followed-subject": [
+      "reservoir",
+      "reservoir-shade",
+      "reservoir-light"
+    ],
+    "context": [
+      "context",
+      "context-shade",
+      "context-light"
+    ],
+    "lift": [
+      "shadow"
+    ]
+  },
+  "max_accents": 1,
+  "allow": [
+    "stroke"
+  ],
+  "weights": [
+    2
+  ],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 20,
+    "min_text_px": 18,
+    "max_text_px": 36,
+    "max_motion_hz": 2,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 8,
+    "min_subject_share": 0.12,
+    "max_subject_share": 0.8,
+    "min_edge_margin": 0.04
+  },
+  "camera": {
+    "hold": "Let the section and its surface be compared.",
+    "pan": "Connect the followed subject to its receiving layer.",
+    "ride": "Keep a followed subject legible as it crosses the board.",
+    "return": "Reconnect a detail with its earlier location.",
+    "full-view": "Restore the relationship between the detail and the whole board."
+  },
+  "rules": {},
+  "pitfalls": [
+    {
+      "id": "colour",
+      "symptom": "The first look found drainage and context fills too close to distinguish.",
+      "cause": "Stone-light and the quiet context triple had similar lightness and chroma.",
+      "fix": "Separate those token values and rerun look; colour lint checks palette membership, not contrast."
+    },
+    {
+      "id": "readtime",
+      "symptom": "Candidate: a caption leaves before the comparison is read.",
+      "cause": "A reveal spends its hold on fading.",
+      "fix": "Keep the fully visible hold at the reading-time minimum."
+    },
+    {
+      "id": "iso-tones",
+      "symptom": "Candidate: the top and side look interchangeable.",
+      "cause": "Faces reuse one fill.",
+      "fix": "Regenerate the solid with its material triple."
+    },
+    {
+      "id": "iso-alpha",
+      "symptom": "Candidate: dimmed context becomes transparent.",
+      "cause": "Opacity was used to reduce attention.",
+      "fix": "Use the opaque context triple."
+    },
+    {
+      "id": "stroke",
+      "symptom": "Candidate: a tank looks outlined.",
+      "cause": "A leader stroke leaked into the body.",
+      "fix": "Keep every leader and ring inside a label group."
+    }
+  ]
+}

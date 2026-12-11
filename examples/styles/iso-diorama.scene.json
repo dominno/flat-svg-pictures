@@ -1,0 +1,105 @@
+{
+  "objects": [
+    {
+      "type": "stack",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        360,
+        260
+      ],
+      "material": "soil",
+      "layers": [
+        {
+          "height": 16,
+          "material": "soil"
+        },
+        {
+          "height": 18,
+          "material": "stone"
+        },
+        {
+          "height": 16,
+          "material": "roof"
+        }
+      ],
+      "cut": {
+        "face": "left",
+        "depth": 52,
+        "steps": 3
+      },
+      "bias": -1000
+    },
+    {
+      "type": "box",
+      "at": [
+        25,
+        32,
+        50
+      ],
+      "size": [
+        62,
+        72,
+        30
+      ],
+      "material": "context"
+    },
+    {
+      "type": "box",
+      "at": [
+        34,
+        138,
+        50
+      ],
+      "size": [
+        58,
+        46,
+        16
+      ],
+      "material": "context"
+    },
+    {
+      "type": "box",
+      "at": [
+        265,
+        28,
+        50
+      ],
+      "size": [
+        50,
+        76,
+        15
+      ],
+      "material": "context"
+    },
+    {
+      "type": "box",
+      "at": [
+        136,
+        42,
+        50
+      ],
+      "size": [
+        28,
+        34,
+        72
+      ],
+      "material": "reservoir"
+    },
+    {
+      "type": "cyl",
+      "at": [
+        220,
+        138,
+        50
+      ],
+      "radius": 43,
+      "height": 94,
+      "facets": 32,
+      "material": "reservoir"
+    }
+  ]
+}

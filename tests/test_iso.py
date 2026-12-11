@@ -229,7 +229,7 @@ def test_iso_rules_only_run_for_family_iso_and_obey_rule_switches():
 
 
 def test_private_fixture_does_not_change_style_discovery_or_doctor():
-    assert [p.slug for p in stylepacks.list_styles()] == ['flat']
+    assert [p.slug for p in stylepacks.list_styles()] == ['flat', 'iso-diorama', 'paper-cut', 'pictogram']
     assert not any('_test-' in c.name for c in stylepacks.validate_all())
     assert PACK.family == 'iso'
 

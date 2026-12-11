@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" data-style="pictogram">
+  <title>Ready for transplant</title>
+  <desc>An illustrative nursery tally, not measured data: six identical sprout icons represent twelve basil seedlings and four represent eight chard seedlings.</desc>
+  <rect class="zone ground" width="960" height="640" fill="#f5f0e2"/>
+  <g class="zone" fill="#dfdacb">
+    <rect x="250" y="329" width="542" height="3"/>
+    <rect x="250" y="459" width="542" height="3"/>
+  </g>
+<g data-class="unit-chart" data-s="1" transform="scale(1)">
+  <g id="nursery" data-count-unit="2" data-count-total="20">
+    <g id="basil" data-count-value="12">
+      <g data-count-icon="sprout" transform="translate(290 300)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+      <g data-count-icon="sprout" transform="translate(376 300)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+      <g data-count-icon="sprout" transform="translate(462 300)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+      <g data-count-icon="sprout" transform="translate(548 300)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+      <g data-count-icon="sprout" transform="translate(634 300)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+      <g data-count-icon="sprout" transform="translate(720 300)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+    </g>
+    <g id="chard" data-count-value="8">
+      <g data-count-icon="sprout" transform="translate(290 430)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+      <g data-count-icon="sprout" transform="translate(376 430)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+      <g data-count-icon="sprout" transform="translate(462 430)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+      <g data-count-icon="sprout" transform="translate(548 430)">
+        <path d="M-4 0 Q-24-24-23-44 Q-4-43 0-22 Q4-43 23-44 Q24-24 4 0 Z" fill="#3e795c"/>
+        <path d="M-4 0 H4 V18 Q0 24-4 18 Z" fill="#254d3d"/>
+        <path d="M-17-37 Q-8-34-5-26 Q-15-28-17-37 Z" fill="#9bc7a3"/>
+      </g>
+    </g>
+  </g>
+</g>
+  <g class="captions" fill="#233b35" font-family="sans-serif" font-size="20">
+    <text x="64" y="72" font-size="36">Ready for transplant</text>
+    <text x="64" y="158" data-count-legend="nursery">1 icon = 2 seedlings</text>
+    <text x="64" y="294" data-count-label="basil">12 basil</text>
+    <text x="64" y="424" data-count-label="chard">8 chard</text>
+    <text x="64" y="568" data-count-summary="nursery" font-size="28">20 seedlings total</text>
+  </g>
+</svg>

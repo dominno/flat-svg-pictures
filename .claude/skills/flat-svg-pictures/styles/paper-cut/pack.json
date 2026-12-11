@@ -1,0 +1,82 @@
+{
+  "slug": "paper-cut",
+  "title": "Paper Cut",
+  "family": "flat",
+  "summary": "Rounded opaque sheets stack over offset silhouettes on a light ground; approved reveals are a settled stack, a sheet settling and a sheet withdrawal.",
+  "roles": {
+    "ground": [
+      "paper"
+    ],
+    "type": [
+      "caption"
+    ],
+    "separation": [
+      "shadow"
+    ],
+    "backing-sheet": [
+      "horizon"
+    ],
+    "first-overlap": [
+      "ridge"
+    ],
+    "second-overlap": [
+      "grove"
+    ],
+    "front-sheet": [
+      "water"
+    ],
+    "light-inset": [
+      "moon"
+    ]
+  },
+  "max_accents": 0,
+  "allow": [],
+  "weights": [],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 8,
+    "min_text_px": 18,
+    "max_text_px": 36,
+    "max_motion_hz": 2,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 8,
+    "min_subject_share": 0.12,
+    "max_subject_share": 0.8,
+    "min_edge_margin": 0.04
+  },
+  "camera": {
+    "hold": "Let overlap explain which sheet lies in front.",
+    "pan": "Connect regions along one continuous layered scene.",
+    "return": "Reconnect a foreground detail with an earlier region.",
+    "full-view": "Show how all sheets form one scene."
+  },
+  "rules": {},
+  "pitfalls": [
+    {
+      "id": "colour",
+      "symptom": "A leader uses an unassigned colour.",
+      "cause": "A decorative paint was added outside the roles.",
+      "fix": "Use the type or accent token for the leader."
+    },
+    {
+      "id": "readtime",
+      "symptom": "Candidate: a caption leaves before the comparison is read.",
+      "cause": "A reveal spends its hold on fading.",
+      "fix": "Keep the fully visible hold at the reading-time minimum."
+    },
+    {
+      "id": "flat",
+      "symptom": "Candidate: a sheet looks airbrushed.",
+      "cause": "A blur or gradient was used as depth.",
+      "fix": "Use a solid offset shadow beneath the sheet."
+    },
+    {
+      "id": "stroke",
+      "symptom": "Candidate: the rim looks inked.",
+      "cause": "A stroke was used to separate adjacent sheets.",
+      "fix": "Separate sheets by overlap and the shadow token."
+    }
+  ]
+}

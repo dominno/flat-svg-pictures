@@ -1,0 +1,22 @@
+:root {
+  --paper: #f3f5ef;
+  --lattice: #d7dfd1;
+  --caption: #243d39;
+  --accent: #d26b3e;
+  --soil: #b89a78;
+  --soil-shade: #866950;
+  --soil-light: #dec7a0;
+  --stone: #82928d;
+  --stone-shade: #586c67;
+  --stone-light: #9eafa7;
+  --roof: #829b68;
+  --roof-shade: #566e45;
+  --roof-light: #b7c98e;
+  --reservoir: #367f83;
+  --reservoir-shade: #22575d;
+  --reservoir-light: #81c3bf;
+  --context: #d7dbc5;
+  --context-shade: #bfc4a5;
+  --context-light: #f2f0db;
+  --shadow: #dce2d5;
+}

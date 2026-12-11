@@ -1,0 +1,74 @@
+{
+  "slug": "pictogram",
+  "title": "Pictogram",
+  "family": "flat",
+  "summary": "Equal silhouettes encode stated units with checked category totals; approved reveals are settled unit bars, a count-preserving grid-to-bar regroup and an outline regroup.",
+  "roles": {
+    "ground": [
+      "paper"
+    ],
+    "type": [
+      "caption"
+    ],
+    "counted-unit": [
+      "seed",
+      "seed-shade",
+      "seed-light"
+    ],
+    "alignment": [
+      "rail"
+    ]
+  },
+  "max_accents": 0,
+  "allow": [],
+  "weights": [],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 6,
+    "min_text_px": 18,
+    "max_text_px": 36,
+    "max_motion_hz": 2,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 8,
+    "min_subject_share": 0.12,
+    "max_subject_share": 0.8,
+    "min_edge_margin": 0.04
+  },
+  "camera": {
+    "hold": "Keep the same unit visible while categories are compared.",
+    "pan": "Compare adjacent categories without changing icon scale.",
+    "return": "Revisit the earlier grouping with the same denominator.",
+    "full-view": "Restore the complete population for checking totals."
+  },
+  "rules": {
+    "pictogram-count": true
+  },
+  "pitfalls": [
+    {
+      "id": "colour",
+      "symptom": "A leader uses an unassigned colour.",
+      "cause": "A decorative paint was added outside the roles.",
+      "fix": "Use the type or accent token for the leader."
+    },
+    {
+      "id": "readtime",
+      "symptom": "Candidate: a caption leaves before the comparison is read.",
+      "cause": "A reveal spends its hold on fading.",
+      "fix": "Keep the fully visible hold at the reading-time minimum."
+    },
+    {
+      "id": "pictogram-count",
+      "symptom": "Candidate: a bar says twelve but shows five two-unit icons.",
+      "cause": "The category value and icon count drifted apart.",
+      "fix": "Make value equal count times unit and update the external caption."
+    },
+    {
+      "id": "radius",
+      "symptom": "Candidate: one icon is reshaped to fill a gap.",
+      "cause": "The unit was stretched rather than placed.",
+      "fix": "Copy the same geometry and change only its translation."
+    }
+  ]
+}

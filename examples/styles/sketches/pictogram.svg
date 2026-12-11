@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" data-style="pictogram">
+  <title>Dry boots available</title>
+  <desc></desc>
+  <rect class="zone ground" width="960" height="640" fill="#f5f0e2"/>
+<g data-class="unit-chart" data-s="1" transform="scale(1)">
+<g id="stores" data-count-unit="1" data-count-total="6"><g id="boots" data-count-value="6"><g data-count-icon="boot" transform="translate(300 260)"><path d="M-18-30 Q-18-36-12-36 H6 Q12-36 12-30 V-6 L30 2 Q36 5 36 14 V18 Q36 24 30 24 H-12 Q-18 24-18 18 Z" fill="#3e795c"/><rect x="-18" y="16" width="54" height="8" rx="4" fill="#254d3d"/></g><g data-count-icon="boot" transform="translate(450 260)"><path d="M-18-30 Q-18-36-12-36 H6 Q12-36 12-30 V-6 L30 2 Q36 5 36 14 V18 Q36 24 30 24 H-12 Q-18 24-18 18 Z" fill="#3e795c"/><rect x="-18" y="16" width="54" height="8" rx="4" fill="#254d3d"/></g><g data-count-icon="boot" transform="translate(600 260)"><path d="M-18-30 Q-18-36-12-36 H6 Q12-36 12-30 V-6 L30 2 Q36 5 36 14 V18 Q36 24 30 24 H-12 Q-18 24-18 18 Z" fill="#3e795c"/><rect x="-18" y="16" width="54" height="8" rx="4" fill="#254d3d"/></g><g data-count-icon="boot" transform="translate(300 440)"><path d="M-18-30 Q-18-36-12-36 H6 Q12-36 12-30 V-6 L30 2 Q36 5 36 14 V18 Q36 24 30 24 H-12 Q-18 24-18 18 Z" fill="#3e795c"/><rect x="-18" y="16" width="54" height="8" rx="4" fill="#254d3d"/></g><g data-count-icon="boot" transform="translate(450 440)"><path d="M-18-30 Q-18-36-12-36 H6 Q12-36 12-30 V-6 L30 2 Q36 5 36 14 V18 Q36 24 30 24 H-12 Q-18 24-18 18 Z" fill="#3e795c"/><rect x="-18" y="16" width="54" height="8" rx="4" fill="#254d3d"/></g><g data-count-icon="boot" transform="translate(600 440)"><path d="M-18-30 Q-18-36-12-36 H6 Q12-36 12-30 V-6 L30 2 Q36 5 36 14 V18 Q36 24 30 24 H-12 Q-18 24-18 18 Z" fill="#3e795c"/><rect x="-18" y="16" width="54" height="8" rx="4" fill="#254d3d"/></g></g></g>
+</g>
+  <g class="captions" fill="#233b35" font-family="sans-serif" font-size="20">
+    <text x="64" y="72" font-size="36">Dry boots available</text>
+<text x="64" y="150" data-count-legend="stores">1 icon = 1 pair</text><text x="64" y="255" data-count-label="boots">6 dry pairs</text><text x="64" y="568" data-count-summary="stores">6 pairs total</text>
+  </g>
+</svg>

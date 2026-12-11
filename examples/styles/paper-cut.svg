@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" data-style="paper-cut">
+  <title>A basin at dusk</title>
+  <desc>Opaque paper sheets form distant ridges, nearer banks and a water basin. Solid five-pixel shadows below each rounded sheet reveal the stack.</desc>
+  <rect class="zone ground" width="960" height="640" fill="#fbf1db"/>
+  <g data-class="paper-stack" data-s="1" transform="scale(1)">
+  <g data-paper-layer="horizon">
+    <g class="shadow" transform="translate(0 5)"><path d="M176 194 Q176 176 194 176 H766 Q784 176 784 194 V470 Q784 488 766 488 H194 Q176 488 176 470 Z" fill="#b8a99a"/></g>
+    <path d="M176 194 Q176 176 194 176 H766 Q784 176 784 194 V470 Q784 488 766 488 H194 Q176 488 176 470 Z" fill="#e7c791"/>
+  </g>
+  <g data-paper-layer="moon">
+    <g class="shadow" transform="translate(0 5)"><path d="M649 208 C611 218 611 270 650 280 C598 302 566 244 603 215 Q622 200 649 208 Z" fill="#b8a99a"/></g>
+    <path d="M649 208 C611 218 611 270 650 280 C598 302 566 244 603 215 Q622 200 649 208 Z" fill="#fff9e9"/>
+  </g>
+  <g data-paper-layer="ridge">
+    <g class="shadow" transform="translate(0 -5)"><path d="M176 332 Q219 274 265 297 Q300 312 349 261 Q389 219 440 277 Q469 307 521 288 Q570 269 625 316 Q670 355 715 307 Q752 269 784 304 V470 Q784 488 766 488 H194 Q176 488 176 470 Z" fill="#b8a99a"/></g>
+    <path d="M176 332 Q219 274 265 297 Q300 312 349 261 Q389 219 440 277 Q469 307 521 288 Q570 269 625 316 Q670 355 715 307 Q752 269 784 304 V470 Q784 488 766 488 H194 Q176 488 176 470 Z" fill="#ce8268"/>
+  </g>
+  <g data-paper-layer="grove">
+    <g class="shadow" transform="translate(0 -5)"><path d="M176 388 Q222 349 269 367 Q311 384 360 345 Q406 309 455 359 Q497 405 554 359 Q613 312 661 369 Q711 416 784 359 V470 Q784 488 766 488 H194 Q176 488 176 470 Z" fill="#b8a99a"/></g>
+    <path d="M176 388 Q222 349 269 367 Q311 384 360 345 Q406 309 455 359 Q497 405 554 359 Q613 312 661 369 Q711 416 784 359 V470 Q784 488 766 488 H194 Q176 488 176 470 Z" fill="#728e79"/>
+  </g>
+  <g data-paper-layer="water">
+    <g class="shadow" transform="translate(0 -5)"><path d="M176 440 Q238 410 304 437 Q358 460 422 419 Q483 380 546 424 Q613 470 676 429 Q728 398 784 420 V470 Q784 488 766 488 H194 Q176 488 176 470 Z" fill="#b8a99a"/></g>
+    <path d="M176 440 Q238 410 304 437 Q358 460 422 419 Q483 380 546 424 Q613 470 676 429 Q728 398 784 420 V470 Q784 488 766 488 H194 Q176 488 176 470 Z" fill="#5f859b"/>
+  </g>
+  </g>
+  <g class="captions" fill="#433934" font-family="sans-serif" font-size="20">
+    <text x="64" y="72" font-size="36">A basin at dusk</text>
+    <text x="64" y="565">Water gathers between banks</text>
+    <text x="64" y="600" font-size="18">Depth follows the cut edges</text>
+  </g>
+</svg>

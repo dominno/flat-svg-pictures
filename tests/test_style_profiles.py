@@ -30,9 +30,10 @@ def test_legacy_findings_are_byte_for_byte_identical():
         assert json.dumps(actual, indent=2) == json.dumps(fixture['findings'], indent=2)
 
 
-def test_every_example_has_the_same_findings_with_default_and_loaded_flat():
+def test_every_legacy_example_has_the_same_findings_with_default_and_loaded_flat():
     files = {path.relative_to(ROOT / 'examples').as_posix(): path.read_text()
-             for path in (ROOT / 'examples').rglob('*.svg')}
+             for path in (ROOT / 'examples').rglob('*.svg')
+             if 'styles' not in path.relative_to(ROOT / 'examples').parts}
     tokens = colors.parse_tokens((SKILL / 'assets/tokens.css').read_text(), 'css')
     assert files
     assert lint.check_files(files, tokens) == lint.check_files(files, tokens, stylepacks.load()) == []

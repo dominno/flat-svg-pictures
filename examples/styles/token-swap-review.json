@@ -1,0 +1,108 @@
+[
+  {
+    "source": "examples/styles/iso-diorama.svg",
+    "palette_from": "flat",
+    "output": "examples/styles/swaps/iso-diorama-with-flat.svg",
+    "role_token_map": {
+      "paper": "zone-wall",
+      "lattice": "zone-edge",
+      "caption": "caption",
+      "accent": "plum",
+      "soil": "wood",
+      "soil-shade": "wood-shade",
+      "soil-light": "wood-light",
+      "stone": "steel",
+      "stone-shade": "steel-shade",
+      "stone-light": "steel-light",
+      "roof": "teal",
+      "roof-shade": "teal-shade",
+      "roof-light": "teal-light",
+      "reservoir": "plum",
+      "reservoir-shade": "plum-shade",
+      "reservoir-light": "plum-light",
+      "context": "paper",
+      "context-shade": "paper-shade",
+      "context-light": "paper-light",
+      "shadow": "zone-floor"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "66ee49b236742059d9c335381501898e1e8e59af82e423c980b5bda2f779908b",
+    "structural_markers": {
+      "solid_faces": 164,
+      "cut_faces": 123,
+      "unit_icons": 0,
+      "paper_layers": 0,
+      "label_groups": 1
+    },
+    "review": "Source geometry inspected; browser visual comparison not run (browser launch failed)."
+  },
+  {
+    "source": "examples/catalogue/crate.svg",
+    "palette_from": "iso-diorama",
+    "output": "examples/styles/swaps/flat-with-iso-diorama.svg",
+    "role_token_map": {
+      "wood": "reservoir",
+      "wood-shade": "reservoir-shade",
+      "wood-light": "reservoir-light",
+      "shadow": "shadow"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "4008f02a6e83b6797a0fda5ac231ae3126934eabe49f82f92cc8611a113c75f4",
+    "structural_markers": {
+      "solid_faces": 0,
+      "cut_faces": 0,
+      "unit_icons": 0,
+      "paper_layers": 0,
+      "label_groups": 0
+    },
+    "review": "Source geometry inspected; browser visual comparison not run (browser launch failed)."
+  },
+  {
+    "source": "examples/styles/pictogram.svg",
+    "palette_from": "paper-cut",
+    "output": "examples/styles/swaps/pictogram-with-paper-cut.svg",
+    "role_token_map": {
+      "paper": "paper",
+      "caption": "caption",
+      "seed": "grove",
+      "seed-shade": "water",
+      "seed-light": "horizon",
+      "rail": "shadow"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "6d9d6a1d550e128e14fa45fed1bd56672100410f676a8dcacf036f35b4319613",
+    "structural_markers": {
+      "solid_faces": 0,
+      "cut_faces": 0,
+      "unit_icons": 10,
+      "paper_layers": 0,
+      "label_groups": 0
+    },
+    "review": "Source geometry inspected; browser visual comparison not run (browser launch failed)."
+  },
+  {
+    "source": "examples/styles/paper-cut.svg",
+    "palette_from": "pictogram",
+    "output": "examples/styles/swaps/paper-cut-with-pictogram.svg",
+    "role_token_map": {
+      "paper": "paper",
+      "caption": "caption",
+      "shadow": "rail",
+      "horizon": "seed-light",
+      "ridge": "seed",
+      "grove": "seed-shade",
+      "water": "seed",
+      "moon": "paper"
+    },
+    "geometry_unchanged": true,
+    "geometry_sha256": "c536261401eddb7ad63bc54fa1017763b4adcd27f5a91f6f16bc58070554b477",
+    "structural_markers": {
+      "solid_faces": 0,
+      "cut_faces": 0,
+      "unit_icons": 0,
+      "paper_layers": 5,
+      "label_groups": 0
+    },
+    "review": "Source geometry inspected; browser visual comparison not run (browser launch failed)."
+  }
+]

@@ -85,7 +85,7 @@ def test_lint_uses_the_selected_file_profile_instead_of_builtin_defaults():
 def test_list_styles_and_explain_need_neither_target_nor_tokens(capsys):
     assert main(['lint', '--list-styles', '--json']) == 0
     result = json.loads(capsys.readouterr().out)
-    assert result['ok'] and [p['slug'] for p in result['styles']] == ['flat']
+    assert result['ok'] and [p['slug'] for p in result['styles']] == ['flat', 'iso-diorama', 'paper-cut', 'pictogram']
     assert main(['lint', '--explain', 'stroke', '--json']) == 0
     result = json.loads(capsys.readouterr().out)
     assert result['style'] == 'flat' and result['rule'] == 'stroke'

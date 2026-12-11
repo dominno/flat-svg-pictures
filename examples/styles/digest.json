@@ -1,0 +1,75 @@
+{
+  "files": {
+    "index.html": {
+      "bytes": 3944,
+      "sha256": "a5b8962392e3b5e3f48720e4d6ba30d1dbc1c988a1041749b7e57ebd7a322dee"
+    },
+    "iso-diorama.png": {
+      "bytes": 89269,
+      "sha256": "06b4ea9f0cfa9dbfd9ead160ebb75bbf08734704141ab468def1ced2f9f84aa8"
+    },
+    "iso-diorama.svg": {
+      "bytes": 71010,
+      "sha256": "975800e8f62b9d19bcd50b97857243c446e154118e1f30aab21c0ef4cdbc37ff"
+    },
+    "paper-cut.png": {
+      "bytes": 40268,
+      "sha256": "f97a5946180d9eec75bacf4d788708861160346daea0159c01c30a69ce782ce6"
+    },
+    "paper-cut.svg": {
+      "bytes": 2775,
+      "sha256": "e18180771f52035385466a03962df5116e0c63789fad4d0987f2b9450d013f94"
+    },
+    "pictogram.png": {
+      "bytes": 25979,
+      "sha256": "e33589e4f20215ba8d6c1cf9cc18b3b5387d7905e36f9150011c2c184f7f1081"
+    },
+    "pictogram.svg": {
+      "bytes": 4248,
+      "sha256": "e0aec9f48c69f204432ec7fea3879b3254462c371a1676f82f644c22f2afee1a"
+    },
+    "sketches/iso-diorama.svg": {
+      "bytes": 29417,
+      "sha256": "852d2e823670708827d614813090b5c3d9995b15ff42c575322523369453ae6e"
+    },
+    "sketches/paper-cut.svg": {
+      "bytes": 2746,
+      "sha256": "050540a75b2f1552ac7ba4c91efbc25cc34d34d23f8aced98d177b21ceb40d2b"
+    },
+    "sketches/pictogram.svg": {
+      "bytes": 2278,
+      "sha256": "4ee0a9707bbb34d5f5e112d731b0b754aaa311ac5a7bee6a13cad55ebc27264c"
+    },
+    "swaps/flat-with-iso-diorama.svg": {
+      "bytes": 1105,
+      "sha256": "7deb639663071909908d561c32044bced9130f980e14ab3122dd8aee946785b6"
+    },
+    "swaps/iso-diorama-with-flat.svg": {
+      "bytes": 71010,
+      "sha256": "01030bbb64f432cf67bc8b5ca9a39250a4ae2d5e2434d4b31bc06f057740d4a8"
+    },
+    "swaps/paper-cut-with-pictogram.svg": {
+      "bytes": 2772,
+      "sha256": "f108809dbc5462235e3de4cd4af3507877918d81183b78613db71b4b993c4a70"
+    },
+    "swaps/pictogram-with-paper-cut.svg": {
+      "bytes": 4248,
+      "sha256": "0e69a2090a2a0ddf39235e5f353a136dae7a680761836e47c7f5e247a20dd871"
+    }
+  },
+  "generated": "2026-12-11T08:29:57Z",
+  "inputs": {
+    "../../.claude/skills/flat-svg-pictures/styles/README.md": "fdcaf394e7425b57681025dca9907e77c459036545f32450de00ad54c52b1cb1",
+    "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/STYLE.md": "a3373d0e4ce9deefd78717fae88a7eb5b00e1f69d07eebb4b8e637e9ec9480e1",
+    "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/pack.json": "62a1e979e2f7422dbf618b5ed3ca1bc6e98c019be981be30a01bb4a9b0ef4bf5",
+    "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/tokens.css": "cb678fa094b7127dff6c5b98066b714acb3ca407635f869dff9242288652d759",
+    "../../.claude/skills/flat-svg-pictures/styles/paper-cut/STYLE.md": "dd1e2f7668c03ef0f6572cd30dd038b3da75f8443df0c38b2800182230a5bb78",
+    "../../.claude/skills/flat-svg-pictures/styles/paper-cut/pack.json": "7105e30cb7e1cf246e76f1030ca6defc35e4b683ceecf5745910f719eb6dbff5",
+    "../../.claude/skills/flat-svg-pictures/styles/paper-cut/tokens.css": "eca5c49d9a148de56f7ce48a596460d6813ba634cd12b40779d13707dca4b71c",
+    "../../.claude/skills/flat-svg-pictures/styles/pictogram/STYLE.md": "46d08791f61a54decd0df602e4b32c74e9f1bce6bb8c881e11ccd258b8999755",
+    "../../.claude/skills/flat-svg-pictures/styles/pictogram/pack.json": "f697f2376d40db0218e4149739f02695d2374cd152a03bbe1801ebf7b7393c03",
+    "../../.claude/skills/flat-svg-pictures/styles/pictogram/tokens.css": "ea48fa96b378b74719336a3399d50a9b6ae8c7da0f0e0f1f5d7fbab9115995e7",
+    "iso-diorama.scene.json": "6df43382f47db827b8740ce0a45221078071b1386b3e8110d26ac2be3b08b714",
+    "token-swap-review.json": "cb04a4b816d5fa8067452e67ec4a4681a48f55a8c3fe990b5ee8e2aaf9a72b0a"
+  }
+}

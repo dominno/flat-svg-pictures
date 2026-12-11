@@ -2,9 +2,16 @@
 
 A pack is a lint profile, stored as `styles/<slug>/pack.json` inside the installed skill. The helper loads it
 through the files port and parses it in pure core code. A family names a visual direction in the shared lint
-pipeline; `ink` adds line-language checks, `iso` geometry checks and `print` ink-plate checks. This release ships
-only `flat` as a selectable profile. Folders beginning `_test-` (`_test-ink`, `_test-iso`, `_test-print`) are private
+pipeline; `ink` adds line-language checks, `iso` geometry checks and `print` ink-plate checks. Public profiles are
+listed below. Folders beginning `_test-` (`_test-ink`, `_test-iso`, `_test-print`) are private
 test fixtures, excluded from discovery and doctor and parsed directly by tests.
+
+| Slug | Family | One line | When to use it |
+|---|---|---|---|
+| `flat` | flat | Rounded side-view bodies with three-tone parts. | Actors, tools and production flows on one floor. |
+| [iso-diorama](iso-diorama/STYLE.md) | iso | A floating sectional board, quiet context and a followed subject. | Surface activity explained by hidden layers or local routes. |
+| [pictogram](pictogram/STYLE.md) | flat | Identical unit glyphs form checked bars, grids and outlines. | Countable inventory, allocation and shared-denominator comparisons. |
+| [paper-cut](paper-cut/STYLE.md) | flat | Opaque rounded sheets separate through overlap and offset shadows. | Containment, nesting and ordered construction. |
 
 Run `fsp lint --list-styles` to see installed packs, `fsp lint <target> --tokens <file> --style flat` to select one,
 and `fsp lint --style flat --explain stroke` to read its advice. All three support `--json`. `fsp doctor` validates
@@ -89,7 +96,7 @@ count declarations even in unused selectors or definitions. The original flat ch
 
 `xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`, `text`, `steps`, `reduced-motion`, `rate`, `linear`,
 `budget`, `keyframes`, `transform`, `states`, `style`, `features`, `roles`, `accents`, `inks`, `text-size`,
-`weights`, `ink-order`, `draw-ids`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`, `readtime`, `camera`. `readtime` checks
+`weights`, `ink-order`, `draw-ids`, `iso-axes`, `iso-tones`, `iso-order`, `iso-alpha`, `readtime`, `camera`, `pictogram-count`. `readtime` checks
 timeline caption holds against `max(1.8, words / read_rate + read_pad)` seconds, excluding fades; it skips static
 pictures. See [Caption reading time](../references/animation.md#caption-reading-time) for the source contract.
 `weights`, `ink-order` and
@@ -107,6 +114,33 @@ same lint pipeline runs. Disabling `xml` suppresses its finding but an unparseab
 The `flat` data file explicitly enables the original rules, permits no extra families, leaves roles empty and colour/text
 budgets uncapped, and sets motion limits to 3 Hz, 16 stops and 12 keyframes. Its legacy findings retain the same
 messages, levels and ordering. The `features` check additionally makes the new allow-list vocabulary enforceable.
+
+## Counted pictogram source contract
+
+`pictogram-count` is explicitly opt-in: only `rules: {"pictogram-count": true}` runs it. Other packs, including
+the unchanged default `flat`, keep their existing findings. It uses filled flat geometry, not a new family.
+
+- A chart is a visible `<g id="population" data-count-unit="2" data-count-total="20">`, outside definitions
+  and other counted charts. Unit is a positive integer; total and category values are nonnegative integers.
+  The source contract accepts at most twelve decimal digits, without signs, fractions or leading zeroes.
+- Direct category groups declare unique ids and `data-count-value`; their values sum to the chart total.
+  Categories admit only those two attributes and an optional translation, with no visibility or paint overrides.
+- Each category directly contains one `<g data-count-icon="sprout" transform="translate(x y)">` per complete
+  unit. Its only attributes are the marker and an optional translation. Its direct children are explicit filled
+  paths, rectangles, circles, ellipses or polygons. No references, nested groups, class/style/id overrides,
+  transforms, opacity or hidden declarations occur inside the glyph. Every glyph has identical child tags and
+  attribute values (attribute order is ignored); outer translations may differ. No half glyph or scaled copy.
+- Category value equals icon count times unit. One external `text` in `g.captions` with
+  `data-count-legend="population"` states `1 icon = 2 seedlings`. Each category has one external caption with
+  `data-count-label="category-id"` beginning with its value, such as `12 basil`. One external caption with
+  `data-count-summary="population"` begins with the total, such as `20 seedlings total`.
+
+This checks declared copies and arithmetic, not browser visibility, CSS cascade, occlusion, overlap, animations
+or the truth of a dataset. Keep chart/category contents confined to the declared groups and glyphs; do not use
+external CSS to alter counted geometry, visibility or paint. Inspect the shipped size and any animated midpoint.
+The named styles' approved reveal vocabulary is recorded in each pack's `summary` and expanded in its STYLE.md
+table. Camera permissions, timing limits and admitted SVG features use the existing machine fields. There is no
+new reveal generator or blanket waiver of family rules.
 
 ## Flat pitfalls
 
