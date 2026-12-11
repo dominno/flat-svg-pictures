@@ -9,6 +9,7 @@ from ..core import lint as rules
 from ..core.errors import Failed
 from ..core.findings import WARNING, Finding
 from ..port import files, tokens
+from . import stylepacks
 
 
 @dataclass(frozen=True)
@@ -25,10 +26,12 @@ class LintReport:
         return sum(1 for finding in self.findings if finding.level == WARNING)
 
 
-def run(target: str, tokens_path: str) -> LintReport:
+def run(target: str, tokens_path: str, style: str = 'flat',
+        styles_folder: str = stylepacks.STYLES) -> LintReport:
+    pack = stylepacks.load(style, styles_folder)
     palette = tokens.use().load(tokens_path)
     texts = read_svgs(target)
-    return LintReport(len(texts), rules.check_files(texts, palette))
+    return LintReport(len(texts), rules.check_files(texts, palette, pack))
 
 
 def read_svgs(target: str) -> Dict[str, str]:

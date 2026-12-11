@@ -1,0 +1,176 @@
+{
+  "slug": "flat",
+  "title": "Flat side view",
+  "family": "flat",
+  "summary": "Rounded side-view objects in flat token colours.",
+  "roles": {},
+  "max_accents": null,
+  "allow": [],
+  "weights": [],
+  "limits": {
+    "max_inks": null,
+    "min_text_px": null,
+    "max_text_px": null,
+    "max_motion_hz": 3,
+    "max_stops": 16,
+    "max_keyframes": 12
+  },
+  "rules": {
+    "xml": true,
+    "root": true,
+    "flat": true,
+    "stroke": true,
+    "colour": true,
+    "opacity": true,
+    "radius": true,
+    "text": true,
+    "steps": true,
+    "reduced-motion": true,
+    "rate": true,
+    "linear": true,
+    "budget": true,
+    "keyframes": true,
+    "transform": true,
+    "states": true,
+    "style": true,
+    "features": true,
+    "roles": true,
+    "accents": true,
+    "inks": true,
+    "text-size": true
+  },
+  "pitfalls": [
+    {
+      "id": "xml",
+      "symptom": "The SVG cannot be parsed.",
+      "cause": "Tags or attributes are malformed.",
+      "fix": "Close each tag and quote each attribute once."
+    },
+    {
+      "id": "root",
+      "symptom": "The canvas or accessible name is missing.",
+      "cause": "The SVG root lacks its required metadata.",
+      "fix": "Set width, height, matching viewBox, role=\"img\" and a title."
+    },
+    {
+      "id": "flat",
+      "symptom": "A shape paints depth or texture.",
+      "cause": "A restricted element, filter or mask is present.",
+      "fix": "Build the object from flat filled shapes."
+    },
+    {
+      "id": "stroke",
+      "symptom": "A body has an outline.",
+      "cause": "A stroke sits outside a sign group.",
+      "fix": "Use filled geometry for body details and keep glyph strokes inside signs."
+    },
+    {
+      "id": "colour",
+      "symptom": "A paint is outside the token palette.",
+      "cause": "A literal colour has no matching token value.",
+      "fix": "Choose a colour from the project token file."
+    },
+    {
+      "id": "opacity",
+      "symptom": "A body declares opacity.",
+      "cause": "Translucency sits outside a shadow or veil group.",
+      "fix": "Put the translucent token in a shadow or veil group."
+    },
+    {
+      "id": "radius",
+      "symptom": "A body corner looks too square or too round.",
+      "cause": "Its radius does not match its shorter side at catalogue scale.",
+      "fix": "Use the radius table and mark square background regions as zones."
+    },
+    {
+      "id": "text",
+      "symptom": "A word appears inside the drawing.",
+      "cause": "Text is in an object or outside the view captions.",
+      "fix": "Place live text beside the picture in a captions group."
+    },
+    {
+      "id": "steps",
+      "symptom": "Motion jumps between poses.",
+      "cause": "A stepped timing function is present.",
+      "fix": "Ease each stroke with ease-in-out."
+    },
+    {
+      "id": "reduced-motion",
+      "symptom": "The picture keeps moving under reduced motion.",
+      "cause": "The stylesheet has no reduced-motion override.",
+      "fix": "Add a prefers-reduced-motion rule that disables animation."
+    },
+    {
+      "id": "rate",
+      "symptom": "A motion stroke is too quick.",
+      "cause": "Changing keyframe stops are less than one third second apart.",
+      "fix": "Lengthen the animation or widen the interval between changing stops."
+    },
+    {
+      "id": "linear",
+      "symptom": "A sliding or bobbing part moves at constant speed.",
+      "cause": "Linear timing is used for something other than whole turns.",
+      "fix": "Ease the motion or make the rotation complete whole turns."
+    },
+    {
+      "id": "budget",
+      "symptom": "The motion has too many keyframes or stops.",
+      "cause": "The stylesheet exceeds twelve animations or sixteen stops per animation.",
+      "fix": "Combine repeated motion and remove redundant stops."
+    },
+    {
+      "id": "keyframes",
+      "symptom": "An animation has no poses.",
+      "cause": "Its name has no matching keyframes block.",
+      "fix": "Define the named keyframes or correct the animation name."
+    },
+    {
+      "id": "transform",
+      "symptom": "A moving object loses its placement.",
+      "cause": "CSS motion replaces the element transform attribute.",
+      "fix": "Move an outer wrapper and keep placement on an inner group."
+    },
+    {
+      "id": "states",
+      "symptom": "Catalogue states disagree.",
+      "cause": "A filename, state table, canvas, motion or sign differs from the object contract.",
+      "fix": "Check the base object together with its state files."
+    },
+    {
+      "id": "style",
+      "symptom": "The root names a different style.",
+      "cause": "The data-style value differs from the selected pack.",
+      "fix": "Select the intended --style or correct the root data-style value."
+    },
+    {
+      "id": "features",
+      "symptom": "A declaration uses an unapproved feature.",
+      "cause": "The pack does not allow that attribute family.",
+      "fix": "Remove the declaration or use a pack that allows it."
+    },
+    {
+      "id": "roles",
+      "symptom": "A paint falls outside the declared roles.",
+      "cause": "A role token is missing or a colour has no role.",
+      "fix": "Supply every named token and use colours from the declared roles."
+    },
+    {
+      "id": "accents",
+      "symptom": "The picture uses too many accent colours.",
+      "cause": "Distinct colours from the accent role exceed max_accents.",
+      "fix": "Reuse an accent or reduce the number of accent colours."
+    },
+    {
+      "id": "inks",
+      "symptom": "The picture uses too many paint colours.",
+      "cause": "Distinct declared paint colours exceed max_inks.",
+      "fix": "Reuse colours from the permitted palette."
+    },
+    {
+      "id": "text-size",
+      "symptom": "A declared text size is outside the pack range.",
+      "cause": "The font-size uses another unit or exceeds a bound.",
+      "fix": "Declare a font-size in px within the selected pack limits."
+    }
+  ]
+}

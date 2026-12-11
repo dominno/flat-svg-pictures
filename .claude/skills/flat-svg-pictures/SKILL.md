@@ -18,6 +18,11 @@ The output is plain SVG with inline CSS: no script, no fonts, no external refere
 in Markdown and inline in HTML. The helper never draws for you: you write the SVG, the helper scaffolds, checks,
 times and records it.
 
+Style packs are data profiles for `lint`: `--style <slug>` selects `<skill>/styles/<slug>/pack.json`; the default
+`flat` pack keeps the current side-view rules. `lint --list-styles` lists installed profiles and
+`lint --explain <rule>` shows the selected pack's advice. An optional root `data-style` must match `--style`.
+Only `flat` ships today; pack fields and limits are in [style packs](styles/README.md). `doctor` validates all packs.
+
 ## 0. Check the environment
 
 Run `fsp doctor` and report each line. `warn browser` only means `capture` cannot run: say so, and never report a

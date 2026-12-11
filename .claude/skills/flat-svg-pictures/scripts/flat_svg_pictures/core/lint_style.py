@@ -6,15 +6,17 @@ from typing import Dict, List, Set
 
 from . import colors, config, svg
 from .findings import Finding
+from .rule_registry import ATTRIBUTE_FAMILIES, ELEMENT_FAMILIES
+from .stylepack import FLAT, StylePack
 
 PAINT_ATTRIBUTES = ('fill', 'stroke', 'stop-color', 'color', 'flood-color', 'lighting-color')
 OPACITY = ('opacity', 'fill-opacity', 'stroke-opacity')
 
 
-def check(path: str, root: svg.Element, allowed: Set[str]) -> List[Finding]:
+def check(path: str, root: svg.Element, allowed: Set[str], pack: StylePack = FLAT) -> List[Finding]:
     found = _root(path, root)
     for element in svg.walk(root):
-        found += _element(path, root, element, allowed)
+        found += _element(path, root, element, allowed, pack)
     for literal in colors.literals_in_css(svg.text_of(root, 'style')):
         if colors.normalize(literal) not in allowed:
             found.append(Finding(path, _style_line(root), 'colour',
@@ -44,21 +46,23 @@ def _plain(text: str) -> str:
     return str(int(value)) if value == int(value) else str(value)
 
 
-def _element(path: str, root: svg.Element, element: svg.Element, allowed: Set[str]) -> List[Finding]:
+def _element(path: str, root: svg.Element, element: svg.Element, allowed: Set[str], pack: StylePack) -> List[Finding]:
     found: List[Finding] = []
-    if element.tag in config.NOT_FLAT or 'filter' in element.attrs or 'mask' in element.attrs:
+    if _not_flat(element, pack):
         found.append(Finding(path, element.line, 'flat', '<{}> or a filter or mask paints depth or texture; draw '
                                                          'flat shapes'.format(element.tag)))
     paints = _paints(element)
     in_sign = svg.inside_class(element, config.SIGN)
     stroke = paints.get('stroke')
-    if stroke is not None and colors.normalize(stroke) is not None and not in_sign:
+    if (stroke is not None and colors.normalize(stroke) is not None and not in_sign
+            and not ('stroke' in pack.allow and pack.weights)):
         found.append(Finding(path, element.line, 'stroke', 'a stroke outlines a body; strokes belong only inside '
                                                            'a sign group'))
     for name, value in sorted(paints.items()):
         if name in PAINT_ATTRIBUTES and colors.is_literal(value) and colors.normalize(value) not in allowed:
             found.append(Finding(path, element.line, 'colour', '{}="{}" is not a token colour'.format(name, value)))
-    if any(name in paints for name in OPACITY) and not (svg.inside_class(element, config.SHADOW)
+    if 'translucency' not in pack.allow and any(name in paints for name in OPACITY) and not (
+                                                        svg.inside_class(element, config.SHADOW)
                                                         or svg.inside_class(element, config.VEIL)):
         found.append(Finding(path, element.line, 'opacity', 'translucency only in a shadow or veil group; use a '
                                                             'translucent token there'))
@@ -67,6 +71,12 @@ def _element(path: str, root: svg.Element, element: svg.Element, allowed: Set[st
     if element.tag == 'text':
         found += _text(path, root, element)
     return found
+
+
+def _not_flat(element: svg.Element, pack: StylePack) -> bool:
+    if element.tag in config.NOT_FLAT and ELEMENT_FAMILIES.get(element.tag) not in pack.allow:
+        return True
+    return any(name in element.attrs and family not in pack.allow for name, family in ATTRIBUTE_FAMILIES.items())
 
 
 def _paints(element: svg.Element) -> Dict[str, str]:

@@ -5,13 +5,14 @@ from __future__ import annotations
 import re
 from typing import Dict, List
 
-from . import config, css, svg
+from . import css, svg
 from .findings import WARNING, Finding
+from .stylepack import FLAT, StylePack
 
 TURN = re.compile(r'rotate\(\s*(-?[\d.]+)(deg|turn)\s*\)')
 
 
-def check(path: str, root: svg.Element) -> List[Finding]:
+def check(path: str, root: svg.Element, pack: StylePack = FLAT) -> List[Finding]:
     style = svg.text_of(root, 'style')
     started = css.animations(style)
     frames = css.keyframes(style)
@@ -22,29 +23,32 @@ def check(path: str, root: svg.Element) -> List[Finding]:
     if started and not css.has_reduced_motion(style):
         found.append(Finding(path, line, 'reduced-motion', 'add @media (prefers-reduced-motion: reduce) '
                                                            '{ * { animation: none !important } }'))
-    if len(frames) > config.MAX_KEYFRAMES:
+    if len(frames) > pack.limits.max_keyframes:
         found.append(Finding(path, line, 'budget', '{} @keyframes; at most {} per file'.format(
-            len(frames), config.MAX_KEYFRAMES)))
+            len(frames), pack.limits.max_keyframes)))
     for name, stops in sorted(frames.items()):
-        if len(stops) > config.MAX_STOPS:
+        if len(stops) > pack.limits.max_stops:
             found.append(Finding(path, line, 'budget', '@keyframes {} has {} stops; at most {}'.format(
-                name, len(stops), config.MAX_STOPS)))
+                name, len(stops), pack.limits.max_stops)))
     for animation in started:
-        found += _animation(path, line, animation, frames)
+        found += _animation(path, line, animation, frames, pack)
     return found + _transform_clash(path, root, started, frames)
 
 
-def _animation(path: str, line: int, animation: css.Animation, frames: Dict[str, List[css.Stop]]) -> List[Finding]:
+def _animation(path: str, line: int, animation: css.Animation, frames: Dict[str, List[css.Stop]],
+               pack: StylePack) -> List[Finding]:
     stops = frames.get(animation.name)
     if stops is None:
         return [Finding(path, line, 'keyframes', '{} starts @keyframes {}, which is not defined'.format(
             animation.selector, animation.name))]
     found = []
     shortest = _shortest_stroke(stops, animation.duration)
-    if shortest < config.MIN_STROKE - 1e-9:
-        found.append(Finding(path, line, 'rate', '{} ({}): a stroke of {:.2f} s is faster than 3 Hz; make each '
+    minimum = 1 / pack.limits.max_motion_hz
+    if shortest < minimum - 1e-9:
+        found.append(Finding(path, line, 'rate', '{} ({}): a stroke of {:.2f} s is faster than {:g} Hz; make each '
                                                  'stroke at least {:.2f} s'.format(animation.selector, animation.name,
-                                                                                   shortest, config.MIN_STROKE)))
+                                                                                 shortest, pack.limits.max_motion_hz,
+                                                                                 minimum)))
     if animation.timing == 'linear' and not _whole_turns(stops):
         found.append(Finding(path, line, 'linear', '{} ({}) is linear; only whole turns may be, ease the rest'.format(
             animation.selector, animation.name), WARNING))

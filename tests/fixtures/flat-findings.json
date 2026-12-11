@@ -1,0 +1,154 @@
+{
+  "tokens": {
+    "crate": "#c8a165",
+    "crate-shade": "#a7814a",
+    "crate-light": "#e0c08f",
+    "shadow": "#00000029",
+    "sign-prohibit": "#d64545",
+    "sign-unknown": "#8a8f98",
+    "sign-ink": "#ffffff"
+  },
+  "files": {
+    "broken.svg": "<svg><g></svg>",
+    "root.svg": "<svg><title/></svg>",
+    "style.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"48\" viewBox=\"0 0 64 48\" role=\"img\"><title>t</title><style>.a { fill: #654321 }</style><linearGradient/><rect width=\"40\" height=\"20\" fill=\"red\" stroke=\"#a7814a\" opacity=\"0.5\"/><text>wrong</text></svg>",
+    "motion.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"48\" viewBox=\"0 0 64 48\" role=\"img\"><title>t</title><style>.bob { animation: bob 0.2s linear infinite } @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-3px) } } .x { animation: gone 2s steps(2) infinite }</style><g class=\"bob\" transform=\"translate(1 1)\"/></svg>",
+    "budget.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"48\" viewBox=\"0 0 64 48\" role=\"img\"><title>t</title><style>@keyframes k {0% { opacity: 0 } 5% { opacity: 1 } 10% { opacity: 0 } 15% { opacity: 1 } 20% { opacity: 0 } 25% { opacity: 1 } 30% { opacity: 0 } 35% { opacity: 1 } 40% { opacity: 0 } 45% { opacity: 1 } 50% { opacity: 0 } 55% { opacity: 1 } 60% { opacity: 0 } 65% { opacity: 1 } 70% { opacity: 0 } 75% { opacity: 1 } 80% { opacity: 0 } 85% { opacity: 1 } 90% { opacity: 0 } 95% { opacity: 1 } 100% { opacity: 0 }}</style></svg>",
+    "crate--blocked.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"96\" height=\"96\" viewBox=\"0 0 96 96\" role=\"img\" data-object=\"crate\" data-state=\"blocked\" data-floor=\"88\" data-origin=\"48\">\n  <title>Crate</title>\n  <desc>A crate that holds goods.</desc>\n  <!-- Tokens: crate, crate-shade, crate-light, shadow. Canvas 96x96, floor line y=88, origin x=48. Draw upward from the floor line; every state file (crate--<state>.svg) keeps this canvas. -->\n  <g class=\"shadow\"><ellipse cx=\"48\" cy=\"88\" rx=\"32\" ry=\"3\" fill=\"#00000029\"/></g>\n  <g>\n    <g class=\"body\">\n      <rect x=\"19\" y=\"43\" width=\"58\" height=\"45\" rx=\"6\" fill=\"#a7814a\"/>\n      <rect x=\"19\" y=\"43\" width=\"58\" height=\"42\" rx=\"6\" fill=\"#c8a165\"/>\n      <rect x=\"23\" y=\"46\" width=\"50\" height=\"3\" rx=\"1.5\" fill=\"#e0c08f\"/>\n    </g>\n  </g>\n  <g class=\"sign\" data-sign=\"prohibit\" transform=\"translate(76 4)\">\n    <circle cx=\"8\" cy=\"8\" r=\"8\" fill=\"#d64545\"/><circle cx=\"8\" cy=\"8\" r=\"5.2\" fill=\"#ffffff\"/><path d=\"M4.4 4.4 L11.6 11.6\" stroke=\"#d64545\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  </g>\n</svg>\n"
+  },
+  "findings": [
+    {
+      "path": "broken.svg",
+      "line": 1,
+      "rule": "xml",
+      "message": "not well-formed: line 1 closes <svg> that is not open",
+      "level": "error"
+    },
+    {
+      "path": "budget.svg",
+      "line": 1,
+      "rule": "budget",
+      "message": "@keyframes k has 21 stops; at most 16",
+      "level": "error"
+    },
+    {
+      "path": "crate--blocked.svg",
+      "line": 1,
+      "rule": "states",
+      "message": "lint crate.svg (the states table) together with its state files",
+      "level": "warning"
+    },
+    {
+      "path": "motion.svg",
+      "line": 1,
+      "rule": "keyframes",
+      "message": ".x starts @keyframes gone, which is not defined",
+      "level": "error"
+    },
+    {
+      "path": "motion.svg",
+      "line": 1,
+      "rule": "linear",
+      "message": ".bob (bob) is linear; only whole turns may be, ease the rest",
+      "level": "warning"
+    },
+    {
+      "path": "motion.svg",
+      "line": 1,
+      "rule": "rate",
+      "message": ".bob (bob): a stroke of 0.10 s is faster than 3 Hz; make each stroke at least 0.33 s",
+      "level": "error"
+    },
+    {
+      "path": "motion.svg",
+      "line": 1,
+      "rule": "reduced-motion",
+      "message": "add @media (prefers-reduced-motion: reduce) { * { animation: none !important } }",
+      "level": "error"
+    },
+    {
+      "path": "motion.svg",
+      "line": 1,
+      "rule": "steps",
+      "message": "steps() jumps; ease every stroke (ease-in-out)",
+      "level": "error"
+    },
+    {
+      "path": "motion.svg",
+      "line": 1,
+      "rule": "transform",
+      "message": "class bob is moved by CSS, which replaces this element's transform attribute; wrap it in its own <g>",
+      "level": "error"
+    },
+    {
+      "path": "root.svg",
+      "line": 1,
+      "rule": "root",
+      "message": "give the root a width and a height in px",
+      "level": "error"
+    },
+    {
+      "path": "root.svg",
+      "line": 1,
+      "rule": "root",
+      "message": "add role=\"img\"",
+      "level": "error"
+    },
+    {
+      "path": "root.svg",
+      "line": 1,
+      "rule": "root",
+      "message": "add a <title> (the accessible name)",
+      "level": "error"
+    },
+    {
+      "path": "style.svg",
+      "line": 1,
+      "rule": "colour",
+      "message": "fill=\"red\" is not a token colour",
+      "level": "error"
+    },
+    {
+      "path": "style.svg",
+      "line": 1,
+      "rule": "colour",
+      "message": "<style> paints #654321, which is not a token colour",
+      "level": "error"
+    },
+    {
+      "path": "style.svg",
+      "line": 1,
+      "rule": "flat",
+      "message": "<linearGradient> or a filter or mask paints depth or texture; draw flat shapes",
+      "level": "error"
+    },
+    {
+      "path": "style.svg",
+      "line": 1,
+      "rule": "opacity",
+      "message": "translucency only in a shadow or veil group; use a translucent token there",
+      "level": "error"
+    },
+    {
+      "path": "style.svg",
+      "line": 1,
+      "rule": "radius",
+      "message": "a body 20 px on its shorter side on screen takes a 4 px radius, not 0 (zones take class=\"zone\")",
+      "level": "error"
+    },
+    {
+      "path": "style.svg",
+      "line": 1,
+      "rule": "stroke",
+      "message": "a stroke outlines a body; strokes belong only inside a sign group",
+      "level": "error"
+    },
+    {
+      "path": "style.svg",
+      "line": 1,
+      "rule": "text",
+      "message": "text belongs in a <g class=\"captions\"> outside the drawing",
+      "level": "error"
+    }
+  ]
+}

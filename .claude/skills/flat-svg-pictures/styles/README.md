@@ -1,0 +1,105 @@
+# Style packs
+
+A pack is a lint profile, stored as `styles/<slug>/pack.json` inside the installed skill. The helper loads it
+through the files port and parses it in pure core code. A family names a visual direction; it does not select
+another implementation. This release ships only `flat`, the default profile for the existing pictures.
+
+Run `fsp lint --list-styles` to see installed packs, `fsp lint <target> --tokens <file> --style flat` to select one,
+and `fsp lint --style flat --explain stroke` to read its advice. All three support `--json`. `fsp doctor` validates
+every `pack.json` recursively, reports each invalid pack, and fails if the default `flat` pack is missing.
+The file must live directly inside the folder named by its slug. A picture may declare `data-style="flat"` on
+its root; when present, it must agree with the selected pack. The marker never selects the pack automatically.
+
+## Format
+
+The root is a JSON object. Unknown keys, duplicate keys, unsupported rule ids, wrong types and invalid ranges
+are errors that name the offending key. Booleans do not count as numbers. Numbers must be finite. There are no
+includes, executable expressions or discovery hooks. The parser returns a frozen `StylePack`; its maps, lists,
+limits and pitfalls are immutable too. JSON lists become tuples or a frozenset, and maps become read-only maps.
+
+| Field | Type and default | Meaning |
+|---|---|---|
+| `slug` | required string | Lowercase words separated by single hyphens, beginning with a letter; matches its folder. |
+| `title` | required nonempty string | Human-readable name. |
+| `family` | required string | One of `flat`, `ink`, `iso`, `print`; descriptive metadata. |
+| `summary` | required nonempty string | One sentence on one line. |
+| `roles` | object, `{}` | Role name to a nonempty list of token names without `--`; names use letters, digits, underscores and hyphens, starting with a letter or underscore. |
+| `max_accents` | nonnegative integer or `null`, `null` | Maximum distinct used colours from the role named `accent`; `null` leaves it unlimited. |
+| `allow` | list of feature names, `[]` | Families admitted beyond the flat restrictions; see below. Duplicate names are errors. |
+| `weights` | list of positive numbers, `[]` | Allowed stroke widths in px. Body strokes require both `allow: ["stroke"]` and a nonempty width list. Sign strokes remain exempt from the body restriction. |
+| `limits` | object, `{}` | Numeric limits below; omitted members use their defaults. |
+| `rules` | object, `{}` | Known rule ids mapped to JSON `true` or `false`. Omitted rules are enabled. |
+| `pitfalls` | list, `[]` | Advice records with exactly `id`, `symptom`, `cause`, `fix`, all nonempty strings. `id` is a registered rule id. Advice never changes lint logic. |
+
+Roles are optional. When supplied, every named token must exist and every declared paint colour must belong to
+at least one role. Roles classify the palette for the whole picture; they do not imply SVG class names. Accent and
+ink budgets count distinct normalised colour values per file, so two tokens with the same value count once.
+`max_accents: 0` forbids accent colours, while `null` sets no cap. Empty roles and uncapped budgets preserve the
+existing token-colour check without requiring any new token names.
+
+### Allowed families
+
+`stroke`, `stroke-dasharray`, `mix-blend-mode`, `pathLength` and `translucency` control their named declarations.
+`stroke` needs `weights` too; `translucency` admits opacity declarations outside shadow and veil groups.
+`gradients` admits linear and radial gradients; `filters` admits filter elements, blur/drop-shadow elements and
+the filter attribute; `masks` admits masks and the mask attribute; `patterns` admits patterns; `clip-paths` admits
+clipPath elements. Images, scripts and foreignObject have no allow entry. Token-colour checks still apply to
+permitted paints. A rule switch can disable a broader restriction, such as `flat` or `radius`.
+
+### Limits
+
+| Key | Default | Accepted values |
+|---|---|---|
+| `max_inks` | `null` | Nonnegative integer, or `null` for unlimited distinct declared paint colours. |
+| `min_text_px` | `null` | Positive number, or `null` for no lower bound on declared font sizes. |
+| `max_text_px` | `null` | Positive number, or `null` for no upper bound; must be at least `min_text_px` when both exist. |
+| `max_motion_hz` | `3` | Positive number; every changing keyframe interval lasts at least its reciprocal in seconds. |
+| `max_stops` | `16` | Positive integer; maximum stops per keyframes block. |
+| `max_keyframes` | `12` | Positive integer; maximum keyframes blocks per file. |
+
+Pack-specific feature and palette checks inspect presentation attributes, inline style and stylesheet declarations,
+including nested blocks. Widths accept unitless numbers or `px`; the SVG stroke default is 1 px, and attribute/inline
+widths inherit through groups. Declared stylesheet widths are checked independently. Font-size bounds check declared
+sizes in unitless px or `px`; when bounds are set, a picture containing text must declare a font size. These are source
+checks: they do not resolve stylesheet selectors, CSS variables, browser defaults or the cascade, and paint budgets
+count declarations even in unused selectors or definitions. The original flat checks keep their existing scope.
+
+### Rule ids
+
+`xml`, `root`, `flat`, `stroke`, `colour`, `opacity`, `radius`, `text`, `steps`, `reduced-motion`, `rate`, `linear`,
+`budget`, `keyframes`, `transform`, `states`, `style`, `features`, `roles`, `accents`, `inks`, `text-size`.
+The fixed registry is `scripts/flat_svg_pictures/core/rule_registry.py`. Switches filter findings by id after the
+same lint pipeline runs. Disabling `xml` suppresses its finding but an unparseable file still cannot be inspected.
+
+The `flat` data file explicitly enables the rules, permits no extra families, leaves roles empty and colour/text
+budgets uncapped, and sets motion limits to 3 Hz, 16 stops and 12 keyframes. Its legacy findings retain the same
+messages, levels and ordering. The `features` check additionally makes the new allow-list vocabulary enforceable.
+
+## Flat pitfalls
+
+These are the advice records shipped in `flat/pack.json` and returned by `lint --explain <id>`.
+
+| Rule | Symptom | Cause | Fix |
+|---|---|---|---|
+| `xml` | The SVG cannot be parsed. | Tags or attributes are malformed. | Close each tag and quote each attribute once. |
+| `root` | The canvas or accessible name is missing. | The SVG root lacks its required metadata. | Set width, height, matching viewBox, role="img" and a title. |
+| `flat` | A shape paints depth or texture. | A restricted element, filter or mask is present. | Build the object from flat filled shapes. |
+| `stroke` | A body has an outline. | A stroke sits outside a sign group. | Use filled geometry for body details and keep glyph strokes inside signs. |
+| `colour` | A paint is outside the token palette. | A literal colour has no matching token value. | Choose a colour from the project token file. |
+| `opacity` | A body declares opacity. | Translucency sits outside a shadow or veil group. | Put the translucent token in a shadow or veil group. |
+| `radius` | A body corner looks too square or too round. | Its radius does not match its shorter side at catalogue scale. | Use the radius table and mark square background regions as zones. |
+| `text` | A word appears inside the drawing. | Text is in an object or outside the view captions. | Place live text beside the picture in a captions group. |
+| `steps` | Motion jumps between poses. | A stepped timing function is present. | Ease each stroke with ease-in-out. |
+| `reduced-motion` | The picture keeps moving under reduced motion. | The stylesheet has no reduced-motion override. | Add a prefers-reduced-motion rule that disables animation. |
+| `rate` | A motion stroke is too quick. | Changing keyframe stops are less than one third second apart. | Lengthen the animation or widen the interval between changing stops. |
+| `linear` | A sliding or bobbing part moves at constant speed. | Linear timing is used for something other than whole turns. | Ease the motion or make the rotation complete whole turns. |
+| `budget` | The motion has too many keyframes or stops. | The stylesheet exceeds twelve animations or sixteen stops per animation. | Combine repeated motion and remove redundant stops. |
+| `keyframes` | An animation has no poses. | Its name has no matching keyframes block. | Define the named keyframes or correct the animation name. |
+| `transform` | A moving object loses its placement. | CSS motion replaces the element transform attribute. | Move an outer wrapper and keep placement on an inner group. |
+| `states` | Catalogue states disagree. | A filename, state table, canvas, motion or sign differs from the object contract. | Check the base object together with its state files. |
+| `style` | The root names a different style. | The data-style value differs from the selected pack. | Select the intended --style or correct the root data-style value. |
+| `features` | A declaration uses an unapproved feature. | The pack does not allow that attribute family. | Remove the declaration or use a pack that allows it. |
+| `roles` | A paint falls outside the declared roles. | A role token is missing or a colour has no role. | Supply every named token and use colours from the declared roles. |
+| `accents` | The picture uses too many accent colours. | Distinct colours from the accent role exceed max_accents. | Reuse an accent or reduce the number of accent colours. |
+| `inks` | The picture uses too many paint colours. | Distinct declared paint colours exceed max_inks. | Reuse colours from the permitted palette. |
+| `text-size` | A declared text size is outside the pack range. | The font-size uses another unit or exceeds a bound. | Declare a font-size in px within the selected pack limits. |

@@ -3,22 +3,30 @@ from __future__ import annotations
 
 import os
 
-from ..app import lint
+from ..app import lint, stylepacks
 from . import output
 
 
 def add_parser(subparsers) -> None:
     parser = subparsers.add_parser('lint', help='check SVG pictures against the style, motion and object rules '
                                                 '(read-only)')
-    parser.add_argument('target', help='a folder (every .svg under it) or one .svg file')
-    parser.add_argument('--tokens', required=True, help='the token file the colours must come from (CSS or JSON)')
+    parser.add_argument('target', nargs='?', help='a folder (every .svg under it) or one .svg file')
+    parser.add_argument('--tokens', help='the token file the colours must come from (CSS or JSON)')
+    parser.add_argument('--style', default='flat', help='style-pack slug (default: flat)')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--list-styles', action='store_true', help='list the installed style packs')
+    modes.add_argument('--explain', metavar='RULE', help='show the selected pack\'s pitfalls for a rule')
     parser.add_argument('--strict', action='store_true', help='warnings fail too')
     parser.add_argument('--json', action='store_true', help='print the findings as JSON')
-    parser.set_defaults(handler=run)
+    parser.set_defaults(handler=run, lint_parser=parser)
 
 
 def run(args) -> int:
-    report = lint.run(os.path.abspath(args.target), os.path.abspath(args.tokens))
+    if args.list_styles or args.explain is not None:
+        return _information(args)
+    if not args.target or not args.tokens:
+        args.lint_parser.error('lint requires target and --tokens unless using --list-styles or --explain')
+    report = lint.run(os.path.abspath(args.target), os.path.abspath(args.tokens), args.style)
     ok = report.errors == 0 and not (args.strict and report.warnings)
     if args.json:
         output.emit_json({'ok': ok, 'files': report.files, 'errors': report.errors, 'warnings': report.warnings,
@@ -29,3 +37,25 @@ def run(args) -> int:
         output.emit('lint: {} file(s), {} error(s), {} warning(s)'.format(report.files, report.errors,
                                                                           report.warnings))
     return 0 if ok else 1
+
+
+def _information(args) -> int:
+    if args.list_styles:
+        packs = stylepacks.list_styles()
+        rows = [dict(slug=pack.slug, title=pack.title, family=pack.family, summary=pack.summary) for pack in packs]
+        if args.json:
+            output.emit_json({'ok': True, 'styles': rows})
+        else:
+            for pack in packs:
+                output.emit('{} ({}) — {}: {}'.format(pack.slug, pack.family, pack.title, pack.summary))
+    else:
+        pitfalls = stylepacks.explain(args.explain, args.style)
+        if args.json:
+            output.emit_json({'ok': True, 'style': args.style, 'rule': args.explain, 'pitfalls': pitfalls})
+        else:
+            output.emit('{} [{}]'.format(args.style, args.explain))
+            for pitfall in pitfalls:
+                output.emit('Symptom: {}\nCause: {}\nFix: {}'.format(pitfall.symptom, pitfall.cause, pitfall.fix))
+            if not pitfalls:
+                output.emit('No pitfall text for this rule in the selected pack.')
+    return 0

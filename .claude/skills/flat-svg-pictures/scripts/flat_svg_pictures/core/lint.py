@@ -3,12 +3,13 @@ from __future__ import annotations
 
 from typing import Dict, List, Mapping, Tuple
 
-from . import lint_motion, lint_objects, lint_style, svg
+from . import lint_motion, lint_objects, lint_profile, lint_style, svg
 from .errors import Refused
 from .findings import Finding
+from .stylepack import FLAT, StylePack
 
 
-def check_files(files: Mapping[str, str], tokens: Mapping[str, str]) -> List[Finding]:
+def check_files(files: Mapping[str, str], tokens: Mapping[str, str], pack: StylePack = FLAT) -> List[Finding]:
     """Every finding for the files (path -> SVG text), sorted by path and line; tokens map names to colours."""
     allowed = set(tokens.values())
     parsed: Dict[str, svg.Element] = {}
@@ -19,10 +20,15 @@ def check_files(files: Mapping[str, str], tokens: Mapping[str, str]) -> List[Fin
         except Refused as problem:
             found.append(Finding(path, 1, 'xml', str(problem)))
             continue
-        found += lint_style.check(path, parsed[path], allowed)
-        found += lint_motion.check(path, parsed[path])
+        root = parsed[path]
+        if 'data-style' in root.attrs and root.attrs['data-style'] != pack.slug:
+            found.append(Finding(path, root.line, 'style', 'data-style="{}" does not match --style {}'.format(
+                root.attrs['data-style'], pack.slug)))
+        found += lint_style.check(path, root, allowed, pack)
+        found += lint_motion.check(path, root, pack)
+        found += lint_profile.check(path, root, tokens, pack)
     found += lint_objects.check(parsed)
-    return sorted(found, key=_order)
+    return sorted((finding for finding in found if pack.enabled(finding.rule)), key=_order)
 
 
 def _order(finding: Finding) -> Tuple[str, int, str]:

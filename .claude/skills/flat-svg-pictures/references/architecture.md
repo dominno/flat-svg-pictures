@@ -35,6 +35,10 @@ The package root holds only the version (`__init__.py`) and `__main__.py` **(tes
 The clock reaches only the `generated` field of a digest manifest, so the same sources always give the same picture
 bytes. The browser is optional: without it `capture` fails with a "not run" message and `doctor` warns.
 
+Style packs use the existing `files` port: `app/stylepacks.py` loads and validates the installed JSON files;
+`core/stylepack.py` parses them into frozen data, `core/rule_registry.py` defines the vocabulary, and
+`core/lint_profile.py` checks pack-specific declarations and budgets. `lint` and `doctor` share that loader.
+
 ## Rules
 
 - **Hexagonal.** `core/` and `app/` import only pure standard library modules from an allowlist, by their exact

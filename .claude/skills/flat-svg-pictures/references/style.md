@@ -3,6 +3,12 @@
 One style for every picture of a project, so that an icon, an illustration and an animated explainer look like parts
 of one world. `lint` checks the rules marked **(lint)**; the rest are for your eye on the contact sheet.
 
+These are the default `flat` pack's rules. `lint --style <slug>` reads the named profile from
+`styles/<slug>/pack.json`; `lint --list-styles` lists installed packs and `lint --explain <rule>` shows the selected
+pack's pitfalls. The optional root `data-style` must match the selected profile. Packs can set permissions, rule
+switches, palette roles and numeric limits; [the pack format](../styles/README.md) defines them. Only `flat` ships
+today, and `doctor` validates every installed pack.
+
 ## The rules
 
 | Rule | What it means |
