@@ -1,0 +1,15 @@
+{
+  "name": "garden",
+  "duration": 12,
+  "start": 0.5,
+  "end": 11.4,
+  "fade": 0.35,
+  "still_at": "badge",
+  "stations": [
+    {"id": "s1", "x": 470, "y": 172, "dwell": 0.9, "react": "appear"},
+    {"id": "s2", "x": 470, "y": 282, "dwell": 0.9, "react": "appear"},
+    {"id": "s3", "x": 470, "y": 392, "dwell": 0.9, "react": "appear"},
+    {"id": "s4", "x": 470, "y": 502, "dwell": 0.9, "react": "appear"},
+    {"id": "badge", "x": 642, "y": 214, "dwell": 3.4, "react": "appear"}
+  ]
+}

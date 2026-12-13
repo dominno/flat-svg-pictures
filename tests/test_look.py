@@ -74,7 +74,7 @@ def test_transformed_groups_nonzero_viewbox_css_and_inherited_tokens():
     ('<g transform="translate(100 0)">'+BOX+'</g>', 'blank_frames'),
     ('<rect width="100" height="100" fill="#000000"/>', 'subject_share'),
     ('<rect x="0" y="20" width="40" height="40" fill="#000000"/>', 'edge_margin'),
-    ('<path d="M20 20 A10 10 0 0 1 50 50" fill="#000000"/>', 'geometry'),
+    ('<path d="M20 20 L50 20 L50 50 Z M60 60 L70 60 L70 70 Z" fill="#000000"/>', 'geometry'),
     ('<use href="#body"/>', 'geometry'),
     ('<rect x="20" y="20" width="40" height="40" fill="#abcabc"/>', 'geometry'),
 ])
@@ -131,3 +131,27 @@ def test_plan_override_and_inline_motion_cannot_receive_a_pass():
     assert not result.ok and 'overridden' in result.motion['source']
     inline = BOX.replace('fill=', 'style="animation: other 8s ease-in-out infinite" fill=')
     assert not values(measured(inline))['motion_evidence'].ok
+
+
+def test_a_circle_drawn_as_two_arcs_is_sampled_on_the_circle():
+    for d in ('M30 50 A20 20 0 1 1 70 50 A20 20 0 1 1 30 50 Z', 'M30 50 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0 z',
+              'M30,50a20,20,0,1,1,40,0a20,20,0,1,1-40,0z', 'M30 50a20 20 0 1140 0a20 20 0 11-40 0z'):
+        points = path(d)
+        assert bounds(points) == pytest.approx((30, 30, 70, 70), abs=1e-6)
+        assert all(abs(((x-50)**2+(y-50)**2)**.5 - 20) < 0.01 for x, y in points), d
+    assert measured('<path d="M30 50 A20 20 0 1 1 70 50 A20 20 0 1 1 30 50 Z" fill="#000000"/>').ok
+
+
+def test_a_rounded_corner_arc_and_the_arc_edge_cases():
+    points = path('M20 20 H52 A8 8 0 0 1 60 28 V60 H20 Z')
+    assert bounds(points) == pytest.approx((20, 20, 60, 60))
+    corner = [(x, y) for x, y in points if 52 < x < 60 and 20 < y < 28]
+    assert corner and all(abs(((x-52)**2+(y-28)**2)**.5 - 8) < 0.01 for x, y in corner)
+    # Radii too small are scaled up (a half circle), a rotated ellipse stays inside its box, zero radii draw a line.
+    assert bounds(path('M0 0 A1 1 0 0 1 10 0 L5 -2 Z')) == pytest.approx((0, -5, 10, 0), abs=1e-6)
+    assert bounds(path('M0 0 A10 5 90 0 1 0 20 L-1 10 Z')) == pytest.approx((-1, 0, 5, 20), abs=1e-6)
+    line = path('M0 0 A0 5 0 0 1 10 0 L5 5 Z')
+    assert all(y == 0 for x, y in line[:line.index((10, 0))+1])
+    from flat_svg_pictures.core.errors import Refused
+    with pytest.raises(Refused):
+        path('M0 0 A5 5 0 2 1 10 0 Z')

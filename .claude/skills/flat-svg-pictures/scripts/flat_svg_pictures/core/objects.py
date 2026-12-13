@@ -6,7 +6,7 @@ import re
 from dataclasses import dataclass
 from typing import Dict, List, Mapping, Optional
 
-from . import config, signs
+from . import config, signs, svg
 from .errors import Refused
 from .lint_style import expected_radius
 from .markup import escape
@@ -14,6 +14,10 @@ from .markup import escape
 NAME = re.compile(r'^[a-z][a-z0-9]*(-[a-z0-9]+)*$')
 MIN_SIDE, MAX_SIDE = 16, 1024
 LIP, HIGHLIGHT = 3, 3  # px: the shade showing under the base tone, and the highlight strip's height
+MOTION = ('  <style>.motion { animation: sway 1.6s ease-in-out infinite } @keyframes sway { 0%, 100% { transform: '
+          'translateY(0) } 50% { transform: translateY(-2px) } } @media (prefers-reduced-motion: reduce) { * { '
+          'animation: none !important } }</style>')
+TOKENS_NOTE = re.compile(r'<!-- Tokens: ([\w-]+),')  # the material line render() writes into a base file
 
 
 @dataclass(frozen=True)
@@ -72,9 +76,7 @@ def render(spec: ObjectSpec, tokens: Mapping[str, str], states: Optional[Dict[st
     if spec.state == 'idle':
         lines.append('  <metadata>{}</metadata>'.format(escape(json.dumps({'states': table}), quote=False)))
     if row.get('moves'):
-        lines.append('  <style>.motion { animation: sway 1.6s ease-in-out infinite } @keyframes sway { 0%, 100% { '
-                     'transform: translateY(0) } 50% { transform: translateY(-2px) } } @media (prefers-reduced-'
-                     'motion: reduce) { * { animation: none !important } }</style>')
+        lines.append(MOTION)
     lines.append('  <!-- Tokens: {0}, {0}-shade, {0}-light, shadow. Canvas {1.width}x{1.height}, floor line y={1.floor},'
                  ' origin x={1.origin}. Draw upward from the floor line; every state file ({1.name}--<state>.svg) '
                  'keeps this canvas. -->'.format(material.name, spec))
@@ -120,3 +122,61 @@ def _body(spec: ObjectSpec, material: Material, shadow: str, moves: bool) -> Lis
         '    </g>',
         '  </g>',
     ]
+
+
+@dataclass(frozen=True)
+class StateFile:
+    text: str
+    material: str  # the base file's material token, or '' when its Tokens note is gone
+
+
+def render_state(base: str, state: str, row: Mapping[str, object], tokens: Mapping[str, str],
+                 what: Optional[str] = None, material: Optional[str] = None) -> StateFile:
+    """The state file drawn from its base file's text: the same root, title, desc and drawing (shadow, body and the
+    rest), plus the state's sign and, for a moving state, the eased motion around the drawing but not its shadow.
+    A `what` or `material` that differs from the base file is refused: a state file never restates them."""
+    root = svg.parse(base)
+    desc = svg.text_of(root, 'desc').strip()
+    note = TOKENS_NOTE.search(base)
+    known = note.group(1) if note else ''
+    if what is not None and what.strip() != desc:
+        raise Refused('--what differs from the <desc> of the base file ({!r}); a state file keeps it: drop --what, '
+                      'or change the base file'.format(desc))
+    if material is not None and material != known:
+        raise Refused('--material {!r} differs from the material of the base file ({}); a state file keeps its '
+                      'drawing: drop --material'.format(material, known or 'not recorded'))
+    attributes = dict(root.attrs, **{'data-state': state})
+    lines = ['<svg{}>'.format(_attributes(attributes))]
+    lines += [line for child in root.children if child.tag in ('title', 'desc') for line in _write(child, 1)]
+    drawing = [child for child in root.children if child.tag not in ('title', 'desc', 'metadata')
+               and config.SIGN not in svg.classes(child)]
+    still = [child for child in drawing if child.tag in ('style', 'defs') or config.SHADOW in svg.classes(child)]
+    if row.get('moves'):
+        lines.append(MOTION)
+    lines.append('  <!-- Drawn from {}.svg: change only what the {} state changes. -->'.format(
+        escape(root.attrs.get('data-object', ''), quote=False), escape(state, quote=False)))
+    lines += [line for child in still for line in _write(child, 1)]
+    moving = [child for child in drawing if child not in still]
+    if row.get('moves'):
+        lines += ['  <g class="motion">'] + [line for child in moving for line in _write(child, 2)] + ['  </g>']
+    else:
+        lines += [line for child in moving for line in _write(child, 1)]
+    if row.get('sign'):
+        lines += signs.draw(str(row['sign']), int(svg.number(root.attrs.get('width'))) - 20, 4, tokens)
+    return StateFile('\n'.join(lines + ['</svg>']) + '\n', known)
+
+
+def _attributes(attributes: Mapping[str, str]) -> str:
+    return ''.join(' {}="{}"'.format(name, escape(value)) for name, value in attributes.items())
+
+
+def _write(element: svg.Element, depth: int) -> List[str]:
+    """element as indented SVG lines; a leaf keeps its trimmed text (comments and blank text are not kept)."""
+    pad, opening = '  ' * depth, '<{}{}'.format(element.tag, _attributes(element.attrs))
+    if element.children:
+        inner = [line for child in element.children for line in _write(child, depth + 1)]
+        return [pad + opening + '>'] + inner + [pad + '</{}>'.format(element.tag)]
+    text = element.text.strip()
+    if text:
+        return [pad + opening + '>' + escape(text, quote=False) + '</{}>'.format(element.tag)]
+    return [pad + opening + '/>']

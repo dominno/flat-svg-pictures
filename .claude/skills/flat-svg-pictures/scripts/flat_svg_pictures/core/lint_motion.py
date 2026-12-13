@@ -42,7 +42,8 @@ def _animation(path: str, line: int, animation: css.Animation, frames: Dict[str,
         return [Finding(path, line, 'keyframes', '{} starts @keyframes {}, which is not defined'.format(
             animation.selector, animation.name))]
     found = []
-    shortest = _shortest_stroke(stops, animation.duration)
+    # A rule that declares no duration (it comes from another rule, or nowhere) is not checkable here: skip the rate.
+    shortest = _shortest_stroke(stops, animation.duration) if animation.timed else float('inf')
     minimum = 1 / pack.limits.max_motion_hz
     if shortest < minimum - 1e-9:
         found.append(Finding(path, line, 'rate', '{} ({}): a stroke of {:.2f} s is faster than {:g} Hz; make each '

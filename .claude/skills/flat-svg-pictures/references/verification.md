@@ -43,11 +43,11 @@ colour are counted but left out of the minimum. It is conservative about occlusi
 Alpha is not composited; contrast uses the token's opaque RGB components. These are geometry/palette measures,
 not text accessibility ratios or a substitute for reading the picture.
 
-Rectangles (including rounded corners), circles, ellipses, polygons, polylines and single-subpath M/L/H/V/Q/C/S/T/Z
-paths are supported. Curves use 32 samples per Bezier segment, ellipses use 64 and each rounded corner uses 16;
+Rectangles (including rounded corners), circles, ellipses, polygons, polylines and single-subpath M/L/H/V/Q/C/S/T/A/Z
+paths are supported; each elliptical arc becomes cubic Beziers of at most 90 degrees. Curves use 32 samples per Bezier segment, ellipses use 64 and each rounded corner uses 16;
 contacts and curved bounds are source-sampled approximations. Translate, scale, rotate, skew and matrix transforms
 compose through groups. Presentation attributes, inline styles and type/id/class/descendant stylesheet selectors
-supply fills, visibility and opacity; `var(--token)` resolves through the supplied palette. Arc/compound paths,
+supply fills, visibility and opacity; `var(--token)` resolves through the supplied palette. Compound paths,
 clipping, masking, filtering, use references, unsupported selectors and conditional CSS outside reduced motion
 fail rather than receiving invented measurements. Look does not measure stroke-only subjects.
 

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="96" viewBox="0 0 128 96" role="img" data-object="conveyor" data-state="blocked" data-floor="88" data-origin="64">
+  <title>Conveyor</title>
+  <desc>A short conveyor belt on two legs with rollers, where items wait in a queue.</desc>
+  <g class="shadow"><ellipse cx="64" cy="88" rx="44" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="22" y="82" width="12" height="6" rx="3" fill="#343c4b"/>
+    <rect x="94" y="82" width="12" height="6" rx="3" fill="#343c4b"/>
+    <rect x="25" y="54" width="6" height="30" rx="3" fill="#8c9bb0"/>
+    <rect x="28" y="54" width="3" height="30" rx="1.5" fill="#6d7c91"/>
+    <rect x="97" y="54" width="6" height="30" rx="3" fill="#8c9bb0"/>
+    <rect x="100" y="54" width="3" height="30" rx="1.5" fill="#6d7c91"/>
+    <rect x="25" y="68" width="78" height="4" rx="2" fill="#6d7c91"/>
+    <path d="M20 36H108C114.628 36 120 41.3724 120 48C120 54.6276 114.628 60 108 60H20C13.3724 60 8 54.6276 8 48C8 41.3724 13.3724 36 20 36Z" fill="#1f232b"/>
+    <path d="M20 36H108C114.075 36 119 40.9247 119 47C119 53.0753 114.075 58 108 58H20C13.9247 58 9 53.0753 9 47C9 40.9247 13.9247 36 20 36Z" fill="#2f3440"/>
+    <rect x="22" y="37.5" width="84" height="2" rx="1" fill="#4a505e"/>
+    <rect x="14" y="41" width="100" height="12" rx="6" fill="#8c9bb0"/>
+    <circle cx="26" cy="47" r="5.5" fill="#6d7c91"/><circle cx="26" cy="47" r="2" fill="#b7c3d3"/><circle cx="26" cy="43.5" r="1.2" fill="#b7c3d3"/>
+    <circle cx="45" cy="47" r="5.5" fill="#6d7c91"/><circle cx="45" cy="47" r="2" fill="#b7c3d3"/><circle cx="45" cy="43.5" r="1.2" fill="#b7c3d3"/>
+    <circle cx="64" cy="47" r="5.5" fill="#6d7c91"/><circle cx="64" cy="47" r="2" fill="#b7c3d3"/><circle cx="64" cy="43.5" r="1.2" fill="#b7c3d3"/>
+    <circle cx="83" cy="47" r="5.5" fill="#6d7c91"/><circle cx="83" cy="47" r="2" fill="#b7c3d3"/><circle cx="83" cy="43.5" r="1.2" fill="#b7c3d3"/>
+    <circle cx="102" cy="47" r="5.5" fill="#6d7c91"/><circle cx="102" cy="47" r="2" fill="#b7c3d3"/><circle cx="102" cy="43.5" r="1.2" fill="#b7c3d3"/>
+  </g>
+  <g class="sign" data-sign="prohibit" transform="translate(108 4)">
+    <circle cx="8" cy="8" r="8" fill="#d64545"/><circle cx="8" cy="8" r="5.2" fill="#ffffff"/><path d="M4.4 4.4 L11.6 11.6" stroke="#d64545" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+:root {
+  --surface: #fbfbf9;
+  --ink: #1f2a33;
+  --caption: #1f2a33;
+  --caption-muted: #5b6670;
+  --rule: #e3e5e8;
+  --sign-safe: #1d7f48;
+  --sign-warning: #a8660b;
+  --sign-prohibit: #c0362c;
+  --sign-info: #2a64a8;
+}

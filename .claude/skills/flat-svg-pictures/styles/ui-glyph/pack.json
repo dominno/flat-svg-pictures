@@ -1,0 +1,88 @@
+{
+  "slug": "ui-glyph",
+  "title": "UI Glyph",
+  "family": "flat",
+  "summary": "One-ink filled glyphs on a 24 px grid stand beside their words, with a sign hue only for a state; approved reveals are a settled set and one eased state change that plays once.",
+  "roles": {
+    "ground": [
+      "surface"
+    ],
+    "glyph": [
+      "ink"
+    ],
+    "type": [
+      "caption",
+      "caption-muted"
+    ],
+    "divider": [
+      "rule"
+    ],
+    "accent": [
+      "sign-safe",
+      "sign-warning",
+      "sign-prohibit",
+      "sign-info"
+    ]
+  },
+  "max_accents": 1,
+  "allow": [],
+  "weights": [],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 5,
+    "min_text_px": 12,
+    "max_text_px": 24,
+    "max_motion_hz": 2,
+    "max_stops": 4,
+    "max_keyframes": 2,
+    "min_delta_e": 8,
+    "min_subject_share": 0.05,
+    "max_subject_share": 0.85,
+    "min_edge_margin": 0.04
+  },
+  "camera": {
+    "hold": "Keep every glyph at its true size so its grid can be checked."
+  },
+  "rules": {
+    "radius": false
+  },
+  "pitfalls": [
+    {
+      "id": "radius",
+      "symptom": "Candidate: a 24 px glyph has a blobby or pill-shaped body.",
+      "cause": "The scene radius table (4 px from 13 px up) was applied to a glyph grid; the pack switches that rule off.",
+      "fix": "Use the glyph radius family: 2 px on outer corners, 1 px on inner corners and small parts, half the side on 2 px bars."
+    },
+    {
+      "id": "accents",
+      "symptom": "Candidate: a set of glyphs looks like a sweet tray of colours.",
+      "cause": "Sign hues were used to tell glyphs apart instead of to mark a state.",
+      "fix": "Draw every glyph in ink; give a sign hue only to the one glyph that shows a state, and say the state in its word."
+    },
+    {
+      "id": "colour",
+      "symptom": "Candidate: a counter shows a slightly different white than the surface.",
+      "cause": "A cut-out was painted with a near-surface literal instead of left as a hole.",
+      "fix": "Cut counters as fill-rule evenodd holes so the real surface shows through."
+    },
+    {
+      "id": "stroke",
+      "symptom": "Candidate: a glyph looks thinner at 16 px than its neighbours.",
+      "cause": "An outline stroke was used for a ring or a bar.",
+      "fix": "Build rings and bars as filled shapes at least 2 px wide on the 24 px grid."
+    },
+    {
+      "id": "budget",
+      "symptom": "Candidate: a settings list fidgets.",
+      "cause": "Several glyphs or a looping animation were given motion.",
+      "fix": "Animate one glyph, one state change, once; leave the rest still."
+    },
+    {
+      "id": "text",
+      "symptom": "Candidate: a letter or number is drawn inside a glyph.",
+      "cause": "The glyph tried to replace its word.",
+      "fix": "Keep the glyph wordless and put the word beside it in the captions group."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="hourglass" data-state="idle" data-floor="88" data-origin="48">
+  <title>Hourglass</title>
+  <desc>An hourglass that turns over on a stand, marking a wait.</desc>
+  <metadata>{"states": {"idle": {"moves": false, "sign": "", "look": "still, all the sand run down into the lower bulb"}, "working": {"moves": true, "sign": "", "look": "sand runs down (2.8 s, eased), the glass turns over on its pins (1.2 s, eased), twice per 8 s loop: one whole turn; still pose half run down"}, "unknown": {"moves": false, "sign": "unknown", "look": "grey stand on hatching, no sand shown, unknown sign"}}}</metadata>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="44" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="6" y="80" width="84" height="8" rx="4" fill="#a67a45"/>
+    <rect x="6" y="80" width="84" height="6" rx="3" fill="#c99a62"/>
+    <rect x="10" y="81" width="76" height="2" rx="1" fill="#e3bf8f"/>
+    <rect x="8" y="34" width="6" height="48" rx="3" fill="#c99a62"/>
+    <rect x="11" y="34" width="3" height="48" rx="1.5" fill="#a67a45"/>
+    <rect x="82" y="34" width="6" height="48" rx="3" fill="#c99a62"/>
+    <rect x="85" y="34" width="3" height="48" rx="1.5" fill="#a67a45"/>
+    <rect x="13" y="42" width="19" height="4" rx="2" fill="#6d7c91"/>
+    <rect x="64" y="42" width="19" height="4" rx="2" fill="#6d7c91"/>
+    <rect x="30" y="15" width="36" height="8" rx="4" fill="#a67a45"/>
+    <rect x="30" y="15" width="36" height="6" rx="3" fill="#c99a62"/>
+    <rect x="34" y="16" width="28" height="2" rx="1" fill="#e3bf8f"/>
+    <rect x="30" y="65" width="36" height="8" rx="4" fill="#a67a45"/>
+    <rect x="30" y="65" width="36" height="6" rx="3" fill="#c99a62"/>
+    <rect x="34" y="66" width="28" height="2" rx="1" fill="#e3bf8f"/>
+    <rect x="31" y="23" width="4" height="42" rx="2" fill="#c99a62"/>
+    <rect x="61" y="23" width="4" height="42" rx="2" fill="#a67a45"/>
+    <path d="M38 23H58Q60 23 59 25.5L49.5 42.5V45.5L59 62.5Q60 65 58 65H38Q36 65 37 62.5L46.5 45.5V42.5L37 25.5Q36 23 38 23Z" fill="#79cbc7"/>
+    <path d="M56.5 62.5H39.5L47 45.5H49Z" fill="#e3bf8f"/>
+    <rect x="41" y="24" width="14" height="2" rx="1" fill="#ffffff"/>
+  </g>
+</svg>

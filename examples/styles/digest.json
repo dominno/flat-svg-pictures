@@ -17,8 +17,8 @@
       "sha256": "96f840f4298849523e7ff05b5712dfbaeb860e7cdfe12ef9e7900cf895c5c8a6"
     },
     "index.html": {
-      "bytes": 3944,
-      "sha256": "a5b8962392e3b5e3f48720e4d6ba30d1dbc1c988a1041749b7e57ebd7a322dee"
+      "bytes": 14661,
+      "sha256": "8abd9e7fca6c1e5312a59639fc87f95967b2dd3b161ee0534eead023102a0cc6"
     },
     "iso-diorama.png": {
       "bytes": 89269,
@@ -108,9 +108,21 @@
       "bytes": 91488,
       "sha256": "177e1bd7f8752b6a4e337a411dd7134fa3045a07ba5f2099260190ee69508922"
     },
+    "sketches/sticker.svg": {
+      "bytes": 11765,
+      "sha256": "149691e32bf3120efdcd3b6139501accde005b391d253c82c076147761b8141c"
+    },
+    "sketches/toy-tycoon.svg": {
+      "bytes": 16793,
+      "sha256": "5b8a2571b24b36a41964610f87406b8c82f556bf4aa36d0f7b05d3b7476161cc"
+    },
     "sketches/transit-map.svg": {
       "bytes": 3208,
       "sha256": "44959b3eb08b650bc5f64e7a268579161dda9b9b8cf7a1f9d05420b63ac3d2b6"
+    },
+    "sketches/ui-glyph.svg": {
+      "bytes": 8005,
+      "sha256": "51e8d896aed0b6278e326fb2bc7837801992138dc12515bc75efae14e3d94c89"
     },
     "sketches/whiteboard.svg": {
       "bytes": 9414,
@@ -123,6 +135,14 @@
     "sketchnote.svg": {
       "bytes": 138062,
       "sha256": "433354b10e0e6ecc77d92703506af3e994c3aedcc885e38513bf20a08c7ed682"
+    },
+    "sticker.png": {
+      "bytes": 90496,
+      "sha256": "12c544c04deb1a616666c19f0305248d1f12082ddc1bbf5168b61be18cb5f664"
+    },
+    "sticker.svg": {
+      "bytes": 36105,
+      "sha256": "edd473c8dba48b7489edc16525a92d6ce1825595cc3743f868d84bc31b550d37"
     },
     "swaps/assembly-line-with-flat.svg": {
       "bytes": 7202,
@@ -172,13 +192,33 @@
       "bytes": 138062,
       "sha256": "34c86fb53fc8bcbe66a9c584545b7d94c475b5ba744513918e00d2f775dcaab0"
     },
+    "swaps/sticker-with-paper-cut.svg": {
+      "bytes": 36105,
+      "sha256": "0cde7269928a1ac000edb7e1cff5c7d811b9af89788fe0ed2ede40f9ef610cbc"
+    },
+    "swaps/toy-tycoon-with-flat.svg": {
+      "bytes": 16906,
+      "sha256": "12ee00760b8bd69d854e7090da78019ce38dca0b12bd7451fc0fc1d2e080d2b0"
+    },
     "swaps/transit-map-with-line-cutaway.svg": {
       "bytes": 4984,
       "sha256": "dce61e1ecc9cf5774367d3b07470c5b8a79ebf85b23b9cf44fe9cda23db81201"
     },
+    "swaps/ui-glyph-with-pictogram.svg": {
+      "bytes": 8248,
+      "sha256": "5683b9bb117eb45584f123b2b748b5a24699a921e54af0ca1cbb81c609d4d11a"
+    },
     "swaps/whiteboard-in-sketchnote-colours.svg": {
       "bytes": 29801,
       "sha256": "7ca395f6650b21c84b06847eaeb587c5791b0799180cb8147348f2fdfa65765b"
+    },
+    "toy-tycoon.png": {
+      "bytes": 37321,
+      "sha256": "b747ce040f1a9b8d6a27c0e09ad84badf78d56d13ab90c1cf370c81794a0dcb9"
+    },
+    "toy-tycoon.svg": {
+      "bytes": 16906,
+      "sha256": "48c82fbefe8ec8b3716ab2d9a398bc4a4db17472bcd7a03a2acd4374d31e76db"
     },
     "transit-map.png": {
       "bytes": 50123,
@@ -187,6 +227,14 @@
     "transit-map.svg": {
       "bytes": 4984,
       "sha256": "889b24ed1c5a6b9ba7b808336cc3f256f258b7b20f11e105a92a753bac860b65"
+    },
+    "ui-glyph.png": {
+      "bytes": 67436,
+      "sha256": "5ffded17899d51e2b7592b0d57815e18d3704c55ff22a334dc02f599c9af03b4"
+    },
+    "ui-glyph.svg": {
+      "bytes": 8248,
+      "sha256": "988bf654951f8d605a4456ea6607fd6d0a9051a19fffd4b5838dfee0ab8bc967"
     },
     "whiteboard.png": {
       "bytes": 39290,
@@ -197,15 +245,16 @@
       "sha256": "77903499b8af6190e5c7021381e7ccb8b1ae8a056d19bde61291ac41b2a1b860"
     }
   },
-  "generated": "2026-12-11T08:56:24Z",
+  "generated": "2026-12-13T19:23:21Z",
   "inputs": {
-    "../../.claude/skills/flat-svg-pictures/styles/README.md": "527bbe2832cb3b2ab68bc1120cb3e7e41ff051c91c5f6703a74207e7eb050404",
+    "../../.claude/skills/flat-svg-pictures/styles/README.md": "29f34cdc504fa326c148ddce5a469e099b61d42f3067db7c97aca5ad50d11ce6",
     "../../.claude/skills/flat-svg-pictures/styles/assembly-line/STYLE.md": "e26f96b8c185e77ad25ca0e75efec837dbd184a3ea878242071ef6c4dbfa7384",
     "../../.claude/skills/flat-svg-pictures/styles/assembly-line/pack.json": "6146bd429f6be88c63b56f5754a8bcb2bf8d101ec50f0a6f1124086b1b5e4925",
     "../../.claude/skills/flat-svg-pictures/styles/assembly-line/tokens.css": "961167ba7bd43350a6bc56c88df412e5ae7fee234bcf5464ea1c447b799daa80",
     "../../.claude/skills/flat-svg-pictures/styles/drafting/STYLE.md": "244d29300e44b6cd1ed1f9f1fd31757e936c30b49ee1cd09f9967ad6c4a3e2ed",
     "../../.claude/skills/flat-svg-pictures/styles/drafting/pack.json": "f7ec25e67db51f889d4e8505094e7f47297e7c59a0ab5683afa58ce8a153d02a",
     "../../.claude/skills/flat-svg-pictures/styles/drafting/tokens.css": "5f0d90c557af75eb2fec7920d80100923adee29feb2b3f81d88ebf63a2b8d22a",
+    "../../.claude/skills/flat-svg-pictures/styles/flat/pack.json": "782faacf424c553db6bdbefb4f2c7a881c587ea81229a481f166b490e2765dff",
     "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/STYLE.md": "a3373d0e4ce9deefd78717fae88a7eb5b00e1f69d07eebb4b8e637e9ec9480e1",
     "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/pack.json": "62a1e979e2f7422dbf618b5ed3ca1bc6e98c019be981be30a01bb4a9b0ef4bf5",
     "../../.claude/skills/flat-svg-pictures/styles/iso-diorama/tokens.css": "cb678fa094b7127dff6c5b98066b714acb3ca407635f869dff9242288652d759",
@@ -227,15 +276,20 @@
     "../../.claude/skills/flat-svg-pictures/styles/sketchnote/STYLE.md": "ed1c772e94f766dd28d48f77f5c118ec17ac7326f0b64885387944c359288bf2",
     "../../.claude/skills/flat-svg-pictures/styles/sketchnote/pack.json": "553779cebd262d215506bcb8836e234cb3974c0f697ae9de0db7026b052daf9b",
     "../../.claude/skills/flat-svg-pictures/styles/sketchnote/tokens.css": "d32acdd3da21ea3a80c74e92b7f083c8820ee602d03f49384584bce6e6a28a6a",
+    "../../.claude/skills/flat-svg-pictures/styles/sticker/STYLE.md": "56e4d42818eecea58e3eac6c121f396146777a86c290b14ba33109087c9d8ee9",
+    "../../.claude/skills/flat-svg-pictures/styles/sticker/pack.json": "635bcbf90fb8a90b160c85fe7ee05a0f40c415a55ad2db7d7fb6d39f6463ea57",
+    "../../.claude/skills/flat-svg-pictures/styles/sticker/tokens.css": "ae22ff6677756a4eb0a9dfd13ccfb5e5dc74e8d415f7594e9288a80932c75241",
+    "../../.claude/skills/flat-svg-pictures/styles/toy-tycoon/STYLE.md": "2d6ad9fcd81b84eadf763f3d5296900c834133d55a0aa28f9b24e0e69a9d79c6",
+    "../../.claude/skills/flat-svg-pictures/styles/toy-tycoon/pack.json": "b6e510e81f91e1be46a5ede5bac7062edbe1ccda30a9ad679fb7a18faa16707b",
+    "../../.claude/skills/flat-svg-pictures/styles/toy-tycoon/tokens.css": "0e5355d2a523d13f28aeb06b371c305723e7b48f3d67659470163cb06d824df1",
     "../../.claude/skills/flat-svg-pictures/styles/transit-map/STYLE.md": "dff7a09f859157ed3e7e90f0fa9ead92b5c6db7a6e9fd69240b24bfa2092a8ad",
     "../../.claude/skills/flat-svg-pictures/styles/transit-map/pack.json": "6b0d344b723c387b40f55524cf5134dc105c3aab06fd2f33ac35c4c04308857a",
     "../../.claude/skills/flat-svg-pictures/styles/transit-map/tokens.css": "b19964cffa0d233c105e26aa4d6bb5b68232086fbb9f66fe836987d4bbdea633",
+    "../../.claude/skills/flat-svg-pictures/styles/ui-glyph/STYLE.md": "b5c38bfc7ba07658c46db2289d335921c47397d9896d79c82a6503aa8d058371",
+    "../../.claude/skills/flat-svg-pictures/styles/ui-glyph/pack.json": "48257fbc9fa990149c95c03fcc1543bebcf109c011d0c725627573950b70d585",
+    "../../.claude/skills/flat-svg-pictures/styles/ui-glyph/tokens.css": "f4baabaf8f133e2066a333443aafce7e549a24a58e5dfba4ea27aa9cdf0a2fae",
     "../../.claude/skills/flat-svg-pictures/styles/whiteboard/STYLE.md": "5fdbe5a043aaebe6c99e79d9a4d27d93796029b16deb4a342668efad0d617b94",
     "../../.claude/skills/flat-svg-pictures/styles/whiteboard/pack.json": "edefc9b35ba83a7c3545deaf6e813ab04624d48f99a098e9855efce7cf24c756",
-    "../../.claude/skills/flat-svg-pictures/styles/whiteboard/tokens.css": "03f4ac9ae38c2ec8e4237f02efe01fa0392deec066f563fbe1db041fa8623d01",
-    "iso-diorama.scene.json": "6df43382f47db827b8740ce0a45221078071b1386b3e8110d26ac2be3b08b714",
-    "mixed-style-look-review.json": "3cc56f755b93716e26825d1002c196fdd6deaaaae071d6a8e59f1a2ec3c9fc92",
-    "mixed-style-token-swap-review.json": "1870299448c943a9e78fb9f418bce02ad52e70a74a9c7d21c39eac22e79f6daf",
-    "token-swap-review.json": "cb04a4b816d5fa8067452e67ec4a4681a48f55a8c3fe990b5ee8e2aaf9a72b0a"
+    "../../.claude/skills/flat-svg-pictures/styles/whiteboard/tokens.css": "03f4ac9ae38c2ec8e4237f02efe01fa0392deec066f563fbe1db041fa8623d01"
   }
 }

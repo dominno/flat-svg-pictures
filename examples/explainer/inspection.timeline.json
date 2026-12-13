@@ -1,0 +1,10 @@
+{
+  "name": "inspect",
+  "duration": 8,
+  "still_at": "check",
+  "stations": [
+    {"id": "queue", "x": 314, "y": 150, "dwell": 1.0, "react": "bob"},
+    {"id": "check", "x": 536, "y": 201, "dwell": 1.8, "react": "appear"},
+    {"id": "post", "x": 794, "y": 176, "dwell": 1.0, "react": "none"}
+  ]
+}

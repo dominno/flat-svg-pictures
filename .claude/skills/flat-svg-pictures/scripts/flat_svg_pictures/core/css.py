@@ -28,6 +28,7 @@ class Animation:
     duration: float  # seconds
     timing: str
     alternate: bool
+    timed: bool = True  # False when the rule declares no duration: duration 0.0 then means "not declared"
 
 
 def strip_comments(text: str) -> str:
@@ -116,22 +117,23 @@ def _rule_animations(selector: str, declarations: Dict[str, str]) -> List[Animat
     names = [name.strip() for name in declarations.get('animation-name', '').split(',') if name.strip()]
     for name in names:
         if name != 'none':
-            duration = _seconds(declarations.get('animation-duration', '0s').split(',')[0].strip()) or 0.0
+            declared = _seconds(declarations.get('animation-duration', '').split(',')[0].strip())
             timing = declarations.get('animation-timing-function', 'ease').split(',')[0].strip()
             alternate = 'alternate' in declarations.get('animation-direction', '')
-            found.append(_animation(selector, name, duration, timing, alternate))
+            found.append(_animation(selector, name, declared, timing, alternate))
     return found
 
 
-def _animation(selector: str, name: str, duration: float, timing: str, alternate: bool) -> Animation:
+def _animation(selector: str, name: str, duration: Optional[float], timing: str, alternate: bool) -> Animation:
     last = selector.split(',')
     classes = tuple(sorted({cls for compound in last for cls in CLASS.findall(compound.split()[-1] if
                                                                               compound.split() else '')}))
-    return Animation(selector.strip(), classes, name, duration, timing, alternate)
+    return Animation(selector.strip(), classes, name, duration or 0.0, timing, alternate, duration is not None)
 
 
-def _shorthand(text: str) -> Optional[Tuple[str, float, str, bool]]:
-    """(name, duration, timing, alternate) of one animation shorthand, or None for `none`."""
+def _shorthand(text: str) -> Optional[Tuple[str, Optional[float], str, bool]]:
+    """(name, duration, timing, alternate) of one animation shorthand, or None for `none`; duration None when the
+    shorthand names no time."""
     name, timing, alternate, times = '', 'ease', False, []
     for word in split_top(text, ' '):
         lowered = word.lower()
@@ -144,7 +146,7 @@ def _shorthand(text: str) -> Optional[Tuple[str, float, str, bool]]:
             alternate = True
         elif lowered not in OTHER_WORDS and not lowered.replace('.', '').isdigit():
             name = word
-    return (name, times[0] if times else 0.0, timing, alternate) if name else None
+    return (name, times[0] if times else None, timing, alternate) if name else None
 
 
 def _seconds(word: str) -> Optional[float]:

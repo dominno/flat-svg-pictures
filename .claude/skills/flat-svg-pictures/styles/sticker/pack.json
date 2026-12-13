@@ -1,0 +1,111 @@
+{
+  "slug": "sticker",
+  "title": "Sticker",
+  "family": "flat",
+  "summary": "Two-tone objects ride on a thick white die-cut margin with a hard offset drop and a fixed tilt, stuck on a plain surface; approved reveals are a peel-on press, a peel-back state change and a settled collection.",
+  "roles": {
+    "surface": [
+      "page",
+      "board"
+    ],
+    "surface-mark": [
+      "rule"
+    ],
+    "margin": [
+      "die"
+    ],
+    "drop": [
+      "drop"
+    ],
+    "type": [
+      "caption"
+    ],
+    "body": [
+      "berry",
+      "berry-light",
+      "leaf",
+      "leaf-light",
+      "sky",
+      "sky-light",
+      "plum",
+      "plum-light"
+    ],
+    "pending": [
+      "locked",
+      "locked-light"
+    ],
+    "accent": [
+      "star",
+      "star-light"
+    ]
+  },
+  "max_accents": 2,
+  "allow": [],
+  "weights": [],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 18,
+    "min_text_px": 18,
+    "max_text_px": 36,
+    "max_motion_hz": 3,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 10,
+    "min_subject_share": 0.15,
+    "max_subject_share": 0.8,
+    "min_edge_margin": 0.04
+  },
+  "camera": {
+    "hold": "Let the collection be read as a finished set.",
+    "push": "Bring one sticker forward while its state changes.",
+    "pan": "Follow a row of stickers across one surface.",
+    "return": "Go back to the sticker that changed after a detail.",
+    "full-view": "Show the whole surface and every sticker on it."
+  },
+  "rules": {},
+  "pitfalls": [
+    {
+      "id": "stroke",
+      "symptom": "Candidate: the white margin looks like a drawn outline of uneven width.",
+      "cause": "The margin was drawn as a stroke around the body instead of a filled offset shape.",
+      "fix": "Draw the margin as one filled die shape grown evenly from the body silhouette and paint it first."
+    },
+    {
+      "id": "flat",
+      "symptom": "Candidate: the sticker floats on a soft grey haze.",
+      "cause": "A blur or drop-shadow filter replaced the hard offset drop.",
+      "fix": "Copy the die shape, fill it with the drop token and translate it down and right."
+    },
+    {
+      "id": "opacity",
+      "symptom": "The drop darkens like a body instead of the surface beneath.",
+      "cause": "The translucent drop token sits outside a shadow group.",
+      "fix": "Put every drop copy in a group with class shadow."
+    },
+    {
+      "id": "accents",
+      "symptom": "Candidate: gold appears on ordinary stickers and the done mark stops meaning done.",
+      "cause": "The accent tokens were used as a body material.",
+      "fix": "Keep star and star-light for the reward or done mark only."
+    },
+    {
+      "id": "transform",
+      "symptom": "Candidate: a sticker loses its tilt or jumps to the corner as it is pressed on.",
+      "cause": "The reaction class sits on the group that carries the placement and tilt.",
+      "fix": "Put the reaction class on a wrapper with no transform of its own around the placed sticker."
+    },
+    {
+      "id": "readtime",
+      "symptom": "Candidate: the unlocked caption leaves before it is read.",
+      "cause": "The peel-back arrives too late in the loop.",
+      "fix": "Arrive at the peel-back station early enough that the hold reaches the reading-time minimum."
+    },
+    {
+      "id": "colour",
+      "symptom": "A margin is cream or grey instead of paper white.",
+      "cause": "The margin was painted with the surface or a literal colour.",
+      "fix": "Paint every margin with the die token."
+    }
+  ]
+}

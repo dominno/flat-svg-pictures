@@ -103,10 +103,9 @@ def outline(element: svg.Element) -> List[Point]:
 
 
 def path(text: str) -> List[Point]:
-    """Line, quadratic and cubic paths; unsupported arcs/subpaths are reported, never guessed."""
-    parts = re.findall(r'[A-Za-z]|' + NUMBER, text)
-    if re.sub(r'[MmLlHhVvQqCcZzSsTt]|' + NUMBER, '', text).strip(' ,\n\t'):
-        raise Refused('look supports path M/L/H/V/Q/C/S/T/Z; split subpaths before measuring')
+    """Line, quadratic, cubic and arc paths (each arc as cubics of at most 90 degrees); subpaths are reported, never
+    guessed."""
+    parts = _parts(text)
     if not parts or parts[0] not in ('M', 'm'):
         raise Refused('path must begin with a move')
     points: List[Point] = []
@@ -120,11 +119,15 @@ def path(text: str) -> List[Point]:
                 raise Refused('path close before move')
             current, command = points[0], ''
             continue
-        count = {'M':2, 'L':2, 'H':1, 'V':1, 'Q':4, 'C':6, 'S':4, 'T':2}.get(kind, 0)
+        count = COUNTS.get(kind, 0)
         if not count or index+count > len(parts):
             raise Refused('malformed look path')
         values = _coordinates(parts[index:index+count])
         index += count
+        if kind == 'A':
+            current = control = _arc_to(points, current, values, command.islower())
+            previous = kind
+            continue
         pairs = [(values[i]+(current[0] if command.islower() else 0),
                   values[i+1]+(current[1] if command.islower() else 0)) for i in range(0, count-1, 2)]
         if kind == 'M':
@@ -146,6 +149,85 @@ def path(text: str) -> List[Point]:
     if len(points) < 3:
         raise Refused('filled path needs an area')
     return points
+
+
+def _arc_to(points: List[Point], current: Point, values: List[float], relative: bool) -> Point:
+    """Append the sampled arc from current (rx ry angle large sweep x y) to points; its end point."""
+    end = (values[5]+(current[0] if relative else 0), values[6]+(current[1] if relative else 0))
+    for cubic in arc(current, values[0], values[1], values[2], values[3] != 0, values[4] != 0, end):
+        points.extend(_curve(cubic))
+    if not points or points[-1] != end:
+        points.append(end)
+    return end
+
+
+COUNTS = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'Q': 4, 'C': 6, 'S': 4, 'T': 2, 'A': 7}
+SUPPORTED = 'look supports path M/L/H/V/Q/C/S/T/A/Z; split subpaths before measuring'
+
+
+def _parts(text: str) -> List[str]:
+    """The commands and numbers of a path; an arc's two flags are single digits, so 'a5 5 0 011 1' reads."""
+    parts: List[str] = []
+    at, command, count = 0, '', 0
+    letter, flag, number = re.compile(r'[A-Za-z]'), re.compile(r'[01]'), re.compile(NUMBER)
+    while True:
+        while at < len(text) and text[at] in ' ,\t\r\n':
+            at += 1
+        if at >= len(text):
+            return parts
+        found = letter.match(text, at)
+        if found:
+            if found.group().upper() not in COUNTS and found.group().upper() != 'Z':
+                raise Refused(SUPPORTED)
+            command, count = found.group().upper(), 0
+        else:
+            found = (flag if command == 'A' and count % 7 in (3, 4) else number).match(text, at)
+            if not found:
+                raise Refused(SUPPORTED)
+            count += 1
+        parts.append(found.group())
+        at = found.end()
+
+
+def arc(start: Point, rx: float, ry: float, angle: float, large: bool, sweep: bool, end: Point) -> List[List[Point]]:
+    """The cubic Beziers (start, two controls, end) of one SVG elliptical arc, each at most 90 degrees: the
+    endpoint-to-centre conversion of SVG 1.1 F.6.5 with the radius correction of F.6.6. No cubic when the ends meet;
+    one straight cubic when a radius is zero."""
+    if start == end:
+        return []
+    rx, ry = abs(rx), abs(ry)
+    if rx == 0 or ry == 0:
+        return [[start, start, end, end]]
+    cos, sin = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    dx, dy = (start[0]-end[0])/2, (start[1]-end[1])/2
+    x1, y1 = cos*dx+sin*dy, -sin*dx+cos*dy
+    grow = x1*x1/(rx*rx) + y1*y1/(ry*ry)
+    if grow > 1:
+        rx, ry = rx*math.sqrt(grow), ry*math.sqrt(grow)
+    square = max(0.0, (rx*rx*ry*ry - rx*rx*y1*y1 - ry*ry*x1*x1) / (rx*rx*y1*y1 + ry*ry*x1*x1))
+    root = math.sqrt(square) * (-1 if large == sweep else 1)
+    cx1, cy1 = root*rx*y1/ry, -root*ry*x1/rx
+    centre = (cos*cx1-sin*cy1+(start[0]+end[0])/2, sin*cx1+cos*cy1+(start[1]+end[1])/2)
+    theta = math.atan2((y1-cy1)/ry, (x1-cx1)/rx)
+    delta = math.atan2((-y1-cy1)/ry, (-x1-cx1)/rx) - theta
+    if sweep and delta < 0:
+        delta += 2*math.pi
+    elif not sweep and delta > 0:
+        delta -= 2*math.pi
+    pieces = max(1, math.ceil(abs(delta)/(math.pi/2) - 1e-9))
+    step = delta/pieces
+    handle = 4/3*math.tan(step/4)
+
+    def at(t: float, scale: float = 0.0) -> Point:
+        # A point of the ellipse at parameter t, moved along its tangent by `scale` of the handle length.
+        ex, ey = rx*(math.cos(t) - scale*math.sin(t)), ry*(math.sin(t) + scale*math.cos(t))
+        return centre[0]+cos*ex-sin*ey, centre[1]+sin*ex+cos*ey
+    cubics = []
+    for piece in range(pieces):
+        a, b = theta+piece*step, theta+(piece+1)*step
+        cubics.append([at(a), at(a, handle), at(b, -handle), at(b)])
+    cubics[0][0], cubics[-1][3] = start, end
+    return cubics
 
 
 def _curve(points: List[Point]) -> List[Point]:

@@ -88,7 +88,8 @@ def test_list_styles_and_explain_need_neither_target_nor_tokens(capsys):
     assert result['ok'] and [p['slug'] for p in result['styles']] == public_styles()
     assert public_styles() == [
         'assembly-line', 'drafting', 'flat', 'iso-diorama', 'line-cutaway', 'night-board', 'paper-cut', 'pictogram',
-        'silkscreen', 'sketchnote', 'transit-map', 'whiteboard']  # the flat style and the eleven named styles
+        'silkscreen', 'sketchnote', 'sticker', 'toy-tycoon', 'transit-map', 'ui-glyph',
+        'whiteboard']  # the flat style and the fourteen named styles
     assert main(['lint', '--explain', 'stroke', '--json']) == 0
     result = json.loads(capsys.readouterr().out)
     assert result['style'] == 'flat' and result['rule'] == 'stroke'

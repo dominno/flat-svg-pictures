@@ -1,0 +1,8 @@
+{"name": "toy", "duration": 10, "fade": 0.36, "still_at": "land",
+ "stations": [
+  {"id": "pick", "x": 220, "y": 400, "dwell": 1.0, "react": "bob"},
+  {"id": "press", "x": 390, "y": 400, "dwell": 1.2, "react": "pulse"},
+  {"id": "check", "x": 565, "y": 400, "dwell": 1.3, "react": "appear"},
+  {"id": "drop", "x": 720, "y": 300, "dwell": 0.4, "react": "none"},
+  {"id": "land", "x": 720, "y": 388, "dwell": 1.6, "react": "bob"}
+ ]}

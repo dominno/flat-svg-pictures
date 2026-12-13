@@ -183,3 +183,20 @@ def test_the_scaffold_refuses_a_sign_without_its_colour():
     spec = objects.ObjectSpec('crate', 'A crate.', 96, 96, 88, 48, 'crate', 'blocked')
     with pytest.raises(Refused):
         objects.render(spec, {key: value for key, value in TOKENS.items() if key != 'sign-prohibit'})
+
+
+@pytest.mark.parametrize('second', [
+    '.b { animation-name: bob }',  # the duration is declared for another selector, not for this one
+    '.b { animation-name: bob } .b { animation-duration: 1.2s }',  # longhands split across rules
+    '.b { animation: bob ease-in-out infinite }',  # a shorthand without a duration
+])
+def test_a_missing_duration_is_not_read_as_a_zero_second_stroke(second):
+    body = ('<g class="bob"><rect width="40" height="20" rx="4" fill="#c8a165"/></g>'
+            '<g class="b"><rect y="24" width="40" height="20" rx="4" fill="#c8a165"/></g>')
+    assert 'rate' not in rules(moving(BOB + ' ' + second + REDUCED, body))
+
+
+def test_a_declared_fast_duration_is_still_a_rate_finding():
+    body = '<g class="b"><rect width="40" height="20" rx="4" fill="#c8a165"/></g>'
+    fast = BOB + ' .b { animation-name: bob; animation-duration: 0.2s }' + REDUCED
+    assert 'rate' in rules(moving(fast, body))

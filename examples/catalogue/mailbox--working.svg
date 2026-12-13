@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="mailbox" data-state="working" data-floor="88" data-origin="48">
+  <title>Mailbox</title>
+  <desc>A post box on a post, with a flag that rises when something has been posted.</desc>
+  <style>.raise { transform-box: fill-box; transform-origin: 100% 88.889%; animation: raise 3.6s ease-in-out infinite } @keyframes raise { 0%, 15% { transform: rotate(0deg) } 40%, 75% { transform: rotate(90deg) } 100% { transform: rotate(0deg) } } @media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="22" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="32" y="82" width="32" height="6" rx="3" fill="#343c4b"/>
+    <rect x="32" y="82" width="32" height="5" rx="2.5" fill="#4a5568"/>
+    <rect x="43" y="56" width="10" height="28" rx="5" fill="#c99a62"/>
+    <rect x="48" y="56" width="5" height="28" rx="2.5" fill="#a67a45"/>
+    <path d="M16 52V40Q16 26 30 26H58Q72 26 72 40V52Q72 58 66 58H22Q16 58 16 52Z" fill="#6e4f9d"/>
+    <path d="M16 49V40Q16 26 30 26H58Q72 26 72 40V49Q72 55 66 55H22Q16 55 16 49Z" fill="#8e6bbf"/>
+    <rect x="26" y="29" width="36" height="3" rx="1.5" fill="#b69ce0"/>
+    <rect x="22" y="30" width="3" height="22" rx="1.5" fill="#6e4f9d"/>
+    <rect x="17" y="38" width="4" height="8" rx="2" fill="#b69ce0"/>
+    <g class="flag raise">
+      <rect x="36" y="44" width="28" height="4" rx="2" fill="#2b8581"/>
+      <rect x="32" y="30" width="14" height="18" rx="4" fill="#2b8581"/>
+      <rect x="32" y="30" width="14" height="16" rx="4" fill="#3fa7a3"/>
+      <rect x="35" y="32" width="8" height="2" rx="1" fill="#79cbc7"/>
+    </g>
+    <circle cx="64" cy="46" r="3" fill="#4a5568"/>
+  </g>
+</svg>

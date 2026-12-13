@@ -6,6 +6,19 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ## Unreleased
 
 ### Added
+- Three named styles in the flat family, each with `STYLE.md`, `pack.json`, tokens, a proof picture, a second
+  subject and a token swap: `toy-tycoon` (chunky bevelled toy bodies, output counted as blocks, coins and meter cells),
+  `sticker` (two-tone die-cut stickers with a white margin, a hard drop and a fixed tilt) and `ui-glyph` (one-ink
+  filled interface glyphs on a 24 px grid that stand beside their words).
+- `references/infographics.md`, "Pictures of a system": a metaphor dictionary for software, processes and rules, one
+  vocabulary across a set of views, captions sized for longer and translated words, story motion with one token and
+  station reactions, budgets, keeping a set up to date with digests, and reviewing like a stranger.
+- Example catalogue grown from 4 to 24 objects with their states (server, database, cloud, laptop, phone, envelope,
+  padlock, key, vault, barrier, stamp, document, magnifier, mailbox, hourglass, conveyor, signpost, gauge, shelf, bell)
+  and four new animated explainers (`request`, `approval`, `inspection`, `routing`) with renders.
+- Ten pitfall rows from drawing a large set of system pictures (dead or over-busy motion, reactions missing from the
+  still pose, one concept drawn as two objects, caption overflow after a rename, missing translations, budgets,
+  out-of-date pictures, routes through objects).
 - Style packs: `lint --style <slug>` checks a picture against `styles/<slug>/pack.json` (colour roles, line weights,
   limits, rules on or off, pitfalls shown by `lint --explain`); `lint --list-styles`; `doctor` validates every pack.
   Today's rules are the default `flat` pack, with unchanged findings.
@@ -15,7 +28,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Verification: `capture --range`, `strip` contact strips, `look` measures (contrast between touching fills,
   coverage, margins, loop closure, blank frames), a caption reading-time rule, and timeline camera keyframes with
   per-pack camera grammar.
-- Eleven named styles, each with `STYLE.md`, tokens and a proof picture in `examples/styles`: drafting, sketchnote,
+- Eleven named styles (the first set), each with `STYLE.md`, tokens and a proof picture in `examples/styles`: drafting, sketchnote,
   whiteboard, night-board, line-cutaway, transit-map, iso-diorama, pictogram, paper-cut, assembly-line, silkscreen.
 - `references/making-a-style.md`: the method for adding a new style.
 

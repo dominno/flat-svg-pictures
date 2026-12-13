@@ -16,6 +16,6 @@
     <rect x="27" y="8" width="42" height="6" rx="3" fill="#343c4b"/>
   </g>
   <g class="sign" data-sign="prohibit" transform="translate(76 4)">
-    <circle cx="8" cy="8" r="8" fill="#d64545"/><circle cx="8" cy="8" r="5.2" fill="#ffffff"/><path d="M4.4 4.4 L11.6 11.6" stroke="#d64545" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="8" cy="8" r="8" fill="#d64545"/><circle cx="8" cy="8" r="5.2" fill="#ffffff"/><path d="M4.4 4.4 L11.6 11.6" stroke="#d64545" stroke-width="2.4" stroke-linecap="round" fill="none"/>
   </g>
 </svg>

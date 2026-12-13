@@ -1,0 +1,10 @@
+{
+  "name": "routing",
+  "duration": 10,
+  "still_at": "store",
+  "stations": [
+    {"id": "send", "x": 200, "y": 228, "dwell": 0.8, "react": "bob"},
+    {"id": "route", "x": 262, "y": 228, "dwell": 1.4, "react": "none"},
+    {"id": "store", "x": 552, "y": 213, "dwell": 4.6, "react": "none"}
+  ]
+}

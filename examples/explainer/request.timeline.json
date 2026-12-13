@@ -1,0 +1,12 @@
+{
+  "name": "request",
+  "duration": 12,
+  "still_at": "answer",
+  "stations": [
+    {"id": "ask", "x": 212, "y": 223, "dwell": 1.0, "react": "bob"},
+    {"id": "route", "x": 340, "y": 223, "dwell": 1.0, "react": "bob"},
+    {"id": "compute", "x": 650, "y": 223, "dwell": 1.2, "react": "pulse"},
+    {"id": "store", "x": 900, "y": 223, "dwell": 1.2, "react": "pulse"},
+    {"id": "answer", "x": 1000, "y": 223, "dwell": 1.6, "react": "appear"}
+  ]
+}

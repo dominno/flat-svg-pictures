@@ -22,6 +22,17 @@ Mistakes that happen again and again with drawn and animated pictures, what they
 | A still state that moves | A blocked or unknown object looks alive | States table: `moves: false`; ship no animation in that file | lint: states |
 | A state file on another canvas | The object jumps or resizes when its state changes | One canvas, floor line and origin for all of an object's files | lint: states; `new-object --state` copies them |
 | Outlines | Ink lines make the style heavy and break the flat look | No stroke on bodies; strokes only inside signs | lint: stroke |
+| Black sign stroke | `look` fails `geometry: look fill needs a known hex/rgb token colour: #000000` on a sign's bar | A stroked path without `fill` is filled black: write `fill="none"` on every stroked path of a sign (`new-object` does) | look: geometry |
 | Isometric composite overlap | A cap or a hatch covers a neighbouring component that should be in front | Leave screen clearance between projected parts; average x+y+z sorting does not resolve every intersection. Add a deliberate component `bias` and regenerate when overlap is intentional | lint: iso-order checks declared depth order; inspect the composition for clearance |
 | Gradients and filters | Soft shading and blurred shadows break the flat style and slow rendering | Three flat tones and one flat contact shadow | lint: flat |
+| Nothing seems to happen | Reviewers call the picture dead although parts spin | Add one travelling token and make each station react at its arrival; spinning parts alone do not tell a story | [pictures of a system](infographics.md#5-a-story-not-decoration) |
+| Everything moves | The eye cannot follow the story | At most 2 to 3 moving things at once; stations are still outside their moment | your look at `capture --at` frames |
+| Reactions missing from the still pose | The thumbnail or the printed copy shows stations before anything happened | Frame 0 (reduced motion) shows every station with its reaction visible | `capture --reduced-motion` |
+| Moving labels | A caption slides with its object and cannot be read | Captions stay in `<g class="captions">` and never animate | lint: text; your look |
+| One concept, two objects | The same service is a cloud in one view and a building in the next | Keep one concept-to-object list for the whole set and draw every view from it | your consistency sheet |
+| Caption overflow after a rename | A longer name or a translation runs out of its card or over a drawing | Size caption boxes for about 1.5 times the text; recapture every view that shows the renamed thing | your look after each rename |
+| Translated picture with a missing word | The second language shows the first language, or an empty caption | Translate from one table; make a missing entry fail the build | your build |
+| Over budget | A renderer drops objects, or the view needs a magnifier to read | 8 to 12 objects per view; split into an overview and a detail view | your count; the renderer's limit |
+| Out-of-date picture | The picture shows a part the system no longer has | Keep the generator and inputs; record digests; list every view of a concept before changing it | `digest` |
+| Route through an object | A connection or a travelling token passes over a body | Route around bodies along the floor or above them; move the object, not the route's end | your look |
 | Claimed but not checked | A report says "looks right" for a frame nobody captured | Report each rung of the ladder as done or not run | [verification](verification.md) |

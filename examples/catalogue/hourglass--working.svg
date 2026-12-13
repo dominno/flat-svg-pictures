@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="hourglass" data-state="working" data-floor="88" data-origin="48">
+  <title>Hourglass</title>
+  <desc>An hourglass that turns over on a stand, marking a wait.</desc>
+  <style>.turn { transform-box: fill-box; transform-origin: center; animation: turn 8s ease-in-out infinite } @keyframes turn { 0%, 35% { transform: rotate(0deg) } 50%, 85% { transform: rotate(180deg) } 100% { transform: rotate(360deg) } } .drain { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0.8); animation: drain 8s ease-in-out infinite } .pile { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(1, 0.5); animation: pile 8s ease-in-out infinite } .stream { animation: stream 8s ease-in-out infinite } @keyframes drain { 0% { transform: scale(1, 1); transform-origin: 50% 100% } 35% { transform: scale(0, 0); transform-origin: 50% 100% } 50% { transform: scale(1, 0); transform-origin: 50% 0% } 85% { transform: scale(1, 1); transform-origin: 50% 0% } 100% { transform: scale(1, 1); transform-origin: 50% 100% } } @keyframes pile { 0% { transform: scale(1, 0); transform-origin: 50% 100% } 35% { transform: scale(1, 1); transform-origin: 50% 100% } 50% { transform: scale(1, 1); transform-origin: 50% 0% } 85% { transform: scale(0, 0); transform-origin: 50% 0% } 100% { transform: scale(1, 0); transform-origin: 50% 100% } } @keyframes stream { 0%, 30% { opacity: 1 } 35%, 50% { opacity: 0 } 55%, 80% { opacity: 1 } 85%, 95% { opacity: 0 } 100% { opacity: 1 } } @media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="44" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="6" y="80" width="84" height="8" rx="4" fill="#a67a45"/>
+    <rect x="6" y="80" width="84" height="6" rx="3" fill="#c99a62"/>
+    <rect x="10" y="81" width="76" height="2" rx="1" fill="#e3bf8f"/>
+    <rect x="8" y="34" width="6" height="48" rx="3" fill="#c99a62"/>
+    <rect x="11" y="34" width="3" height="48" rx="1.5" fill="#a67a45"/>
+    <rect x="82" y="34" width="6" height="48" rx="3" fill="#c99a62"/>
+    <rect x="85" y="34" width="3" height="48" rx="1.5" fill="#a67a45"/>
+    <rect x="13" y="42" width="19" height="4" rx="2" fill="#6d7c91"/>
+    <rect x="64" y="42" width="19" height="4" rx="2" fill="#6d7c91"/>
+    <g class="turn">
+      <rect x="30" y="15" width="36" height="8" rx="4" fill="#a67a45"/>
+      <rect x="30" y="15" width="36" height="6" rx="3" fill="#c99a62"/>
+      <rect x="34" y="16" width="28" height="2" rx="1" fill="#e3bf8f"/>
+      <rect x="30" y="65" width="36" height="8" rx="4" fill="#a67a45"/>
+      <rect x="30" y="65" width="36" height="6" rx="3" fill="#c99a62"/>
+      <rect x="34" y="66" width="28" height="2" rx="1" fill="#e3bf8f"/>
+      <rect x="31" y="23" width="4" height="42" rx="2" fill="#c99a62"/>
+      <rect x="61" y="23" width="4" height="42" rx="2" fill="#a67a45"/>
+      <path d="M38 23H58Q60 23 59 25.5L49.5 42.5V45.5L59 62.5Q60 65 58 65H38Q36 65 37 62.5L46.5 45.5V42.5L37 25.5Q36 23 38 23Z" fill="#79cbc7"/>
+      <g class="drain"><path d="M39.5 25.5H56.5L49 42.5H47Z" fill="#e3bf8f"/></g>
+      <g class="pile"><path d="M56.5 62.5H39.5L47 45.5H49Z" fill="#e3bf8f"/></g>
+      <rect x="41" y="24" width="14" height="2" rx="1" fill="#ffffff"/>
+    </g>
+    <g class="stream"><rect x="47" y="44" width="2" height="16" rx="1" fill="#e3bf8f"/></g>
+  </g>
+</svg>

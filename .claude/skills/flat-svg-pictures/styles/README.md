@@ -20,6 +20,9 @@ test fixtures, excluded from discovery and doctor and parsed directly by tests.
 | [assembly-line](assembly-line/STYLE.md) | flat | Cargo crosses occupied production rooms in a front-elevation cutaway. | Transformation chains and node-and-edge processes. |
 | [line-cutaway](line-cutaway/STYLE.md) | ink | Thin technical sections name parts and follow one accent path. | Hidden mechanisms and material or force transfer inside an object. |
 | [transit-map](transit-map/STYLE.md) | ink | Coloured services join stations around a current passenger. | Branching workflows, retries and reachability. |
+| [toy-tycoon](toy-tycoon/STYLE.md) | flat | Chunky bevelled toy bodies on a raised tiled board; identity-coloured robots work and output is counted as stacked blocks, coins and meter cells. | Progress and throughput of work, gamified dashboards, onboarding milestones and empty states. |
+| [sticker](sticker/STYLE.md) | flat | Two-tone objects on a white die-cut margin with a hard drop and a fixed tilt, pressed onto a plain surface. | Badge collections, achievements, onboarding checklists, mood boards and release highlights. |
+| [ui-glyph](ui-glyph/STYLE.md) | flat | One-ink filled glyphs on a 24 px grid stand beside their words; a sign hue marks only a state. | Buttons, menu items, table cells, status chips and settings lists. |
 
 Run `fsp lint --list-styles` to see installed packs, `fsp lint <target> --tokens <file> --style flat` to select one,
 and `fsp lint --style flat --explain stroke` to read its advice. All three support `--json`. `fsp doctor` validates

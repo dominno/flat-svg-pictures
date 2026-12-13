@@ -20,16 +20,20 @@ The agent starts it when a request matches its description, or you invoke it by 
 - **A method** in [`SKILL.md`](.claude/skills/flat-svg-pictures/SKILL.md): settle the palette, find the mechanism,
   list the objects (use, improve or new), draw what is missing into the catalogue, compose at one scale per view,
   animate on a story timeline, verify on a ladder of checks, report what was and was not checked.
-- **Twelve styles** as data packs ([table](.claude/skills/flat-svg-pictures/styles/README.md)): the default flat
+- **Fifteen styles** as data packs ([table](.claude/skills/flat-svg-pictures/styles/README.md)): the default flat
   side view plus drafting, sketchnote, whiteboard, night-board, line-cutaway, transit-map, iso-diorama, pictogram,
-  paper-cut, assembly-line and silkscreen, each with its own `STYLE.md`, tokens and a proof picture in
+  paper-cut, assembly-line, silkscreen, toy-tycoon, sticker and ui-glyph, each with its own `STYLE.md`, tokens and a proof picture in
   [`examples/styles`](examples/styles). [Making a new style](.claude/skills/flat-svg-pictures/references/making-a-style.md)
   is the method for adding one.
 - **References** for the details: [style](.claude/skills/flat-svg-pictures/references/style.md),
   [objects](.claude/skills/flat-svg-pictures/references/objects.md),
   [animation](.claude/skills/flat-svg-pictures/references/animation.md),
   [verification](.claude/skills/flat-svg-pictures/references/verification.md),
-  [pitfalls](.claude/skills/flat-svg-pictures/references/pitfalls.md).
+  [pitfalls](.claude/skills/flat-svg-pictures/references/pitfalls.md),
+  [pictures of a system](.claude/skills/flat-svg-pictures/references/infographics.md) (a metaphor dictionary for
+  software and processes, one vocabulary across a set of views, story motion, budgets, keeping a set up to date).
+- **An example catalogue** of 24 objects with their states ([sheet](examples/catalogue/index.html)) and five
+  animated explainers ([examples](examples/README.md)).
 - **A helper** with one command per step ([commands](.claude/skills/flat-svg-pictures/references/commands.md)):
 
   | Command | Does |

@@ -8,7 +8,7 @@ to the current folder.
 |---|---|---|
 | `--version` | Prints `flat-svg-pictures <version>` | no |
 | `doctor [--json]` | Checks Python, validates all style packs and checks whether the optional browser for `capture` (Playwright with Chromium) is ready | no |
-| `new-object <name> --dir <folder> --what <text> [--state <s>] [--json]` | Writes the starting file of one catalogue object: the base file with its states table, or one state file on the base file's canvas | writes one new `.svg`; never overwrites |
+| `new-object <name> --dir <folder> [--what <text>] [--state <s>] [--json]` | Writes the starting file of one catalogue object: the base file with its states table, or one state file copied from the base file | writes one new `.svg`; never overwrites |
 | `lint <folder or file> --tokens <file> [--style <slug>] [--strict] [--json]` | Checks every `.svg` against the selected pack's rules; exits 1 on an error (with `--strict`, also on a warning) | no |
 | `lint --list-styles [--json]` | Lists installed packs, with slug, title, family and summary; needs no target or tokens | no |
 | `lint --explain <rule> [--style <slug>] [--json]` | Shows the selected pack's advice; `camera` also lists allowed moves and their expressions; needs no target or tokens | no |
@@ -30,16 +30,18 @@ to the current folder.
 |---|---|---|
 | `<name>` | required | lowercase words joined by single hyphens, starting with a letter (`cargo-box`) |
 | `--dir` | required | the catalogue folder; created when missing |
-| `--what` | required | one sentence: what the object shows (becomes `<desc>`) |
-| `--state` | `idle` | `idle` writes `<name>.svg`; any other state of the base file's table writes `<name>--<state>.svg` with the base file's canvas |
+| `--what` | required for the base file | one sentence: what the object shows (becomes `<desc>`); a state file copies the base file's `<desc>`, so leave it out there |
+| `--state` | `idle` | `idle` writes `<name>.svg`; any other state of the base file's table writes `<name>--<state>.svg`: the base file's canvas, title, `<desc>` and drawing (shadow and body), the state's sign and, for a moving state, the eased motion around the drawing but not its shadow |
 | `--width`, `--height` | 96 | the canvas in px at 1x (16 to 1024; base file only) |
 | `--floor` | height - 8 | y of the floor line, in the lower half of the canvas (base file only) |
 | `--origin` | width / 2 | x of the anchor on the floor line (base file only) |
-| `--material` | the first with three tones | the material token; `<material>-shade` and `<material>-light` must exist too |
+| `--material` | the first with three tones | the material token; `<material>-shade` and `<material>-light` must exist too (base file only; a state file keeps the base file's drawing) |
 | `--tokens` | the skill's `assets/tokens.css` | the token file (CSS or JSON); needs `shadow`, and `sign-<kind>` plus `sign-ink` for a state with a sign |
 
-Refused (exit 4): a bad name, an existing file, a state file before its base file, a state that is not in the table,
-a floor line outside the lower half, a material without its tones, a sign without its colours.
+Refused (exit 4): a bad name, an existing file, a base file without `--what`, a state file before its base file, a
+state that is not in the table, a state file whose `--what` or `--material` differs from the base file (a state file
+never restates them; the same values pass), a floor line outside the lower half, a material without its tones, a sign
+without its colours.
 
 ## lint
 
@@ -51,6 +53,10 @@ Reads every `.svg` under the folder (hidden folders skipped), or the one file na
 `registration`, `plates-per-area`, `knockout`. What each
 one means: [style](style.md), [animation](animation.md), [objects](objects.md). A folder with no `.svg` file is a
 failure (exit 1), not a pass.
+
+`rate` reads a stroke's duration only from the rule that starts the animation (the `animation` shorthand or
+`animation-duration` beside `animation-name`); a rule that declares no duration is not rate-checked, never read as a
+0 s stroke.
 
 `--style <slug>` defaults to `flat` and loads `<skill>/styles/<slug>/pack.json` through the files port. A root
 `data-style="<slug>"` is optional; a different value produces a `style` finding. The marker does not choose a pack.

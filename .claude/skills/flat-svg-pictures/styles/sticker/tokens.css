@@ -1,0 +1,20 @@
+:root {
+  --page: #ece5d3;
+  --rule: #d2d8dc;
+  --board: #46505e;
+  --die: #fffdf6;
+  --drop: #20232c4a;
+  --caption: #2e2a36;
+  --berry: #d4465c;
+  --berry-light: #f2919e;
+  --leaf: #3d9459;
+  --leaf-light: #93d39c;
+  --sky: #3478bd;
+  --sky-light: #8dc0ec;
+  --plum: #7656a6;
+  --plum-light: #bba3e0;
+  --locked: #8e8e99;
+  --locked-light: #c4c4cc;
+  --star: #e9a32a;
+  --star-light: #ffd679;
+}

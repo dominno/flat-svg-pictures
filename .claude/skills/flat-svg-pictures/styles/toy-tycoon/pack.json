@@ -1,0 +1,122 @@
+{
+  "slug": "toy-tycoon",
+  "title": "Toy Tycoon",
+  "family": "flat",
+  "summary": "Chunky toy bodies with a thick light top bevel and a dark plinth stand on a tiled floor with a raised front edge, robots in identity colours do the work and output is counted as stacked blocks, coins and meter cells; approved reveals are a drop-and-settle arrival, a meter cell filling and a worker hop.",
+  "roles": {
+    "ground": [
+      "ground"
+    ],
+    "type": [
+      "caption",
+      "caption-soft"
+    ],
+    "floor": [
+      "tile",
+      "tile-alt",
+      "lip",
+      "lip-light"
+    ],
+    "contact": [
+      "shadow"
+    ],
+    "worker-identity": [
+      "aqua",
+      "aqua-shade",
+      "aqua-light",
+      "grape",
+      "grape-shade",
+      "grape-light",
+      "candy",
+      "candy-shade",
+      "candy-light"
+    ],
+    "equipment": [
+      "caramel",
+      "caramel-shade",
+      "caramel-light"
+    ],
+    "output": [
+      "gold",
+      "gold-shade",
+      "gold-light"
+    ],
+    "trim": [
+      "rubber",
+      "rubber-shade",
+      "rubber-light"
+    ],
+    "sign": [
+      "sign-safe",
+      "sign-warning",
+      "sign-prohibit",
+      "sign-info",
+      "sign-unknown",
+      "sign-ink"
+    ]
+  },
+  "max_accents": 0,
+  "allow": [],
+  "weights": [],
+  "read_rate": 3,
+  "read_pad": 0.6,
+  "limits": {
+    "max_inks": 32,
+    "min_text_px": 18,
+    "max_text_px": 40,
+    "max_motion_hz": 3,
+    "max_stops": 16,
+    "max_keyframes": 12,
+    "min_delta_e": 10,
+    "min_subject_share": 0.15,
+    "max_subject_share": 0.85,
+    "min_edge_margin": 0.03
+  },
+  "camera": {
+    "hold": "Let the counters and piles be compared at rest.",
+    "push": "Bring one counter or worker forward when its number changes.",
+    "pull": "Show where a counted unit sits in the whole operation.",
+    "pan": "Follow the work from one station to the next on the same floor.",
+    "return": "Reconnect a finished pile with the station that started it.",
+    "full-view": "Show the whole floor and every counter together."
+  },
+  "rules": {},
+  "pitfalls": [
+    {
+      "id": "radius",
+      "symptom": "Candidate: the top bevel pokes out past the rounded corners of its body.",
+      "cause": "The bevel was drawn as a short rect, so the radius table gave it a smaller corner than the body.",
+      "fix": "Draw the bevel and the base tone as paths that reuse the body's top corners and end in a square edge."
+    },
+    {
+      "id": "colour",
+      "symptom": "Candidate: a robot or a coin reads as a warning or an all-clear.",
+      "cause": "A sign hue was borrowed to make a material more cheerful.",
+      "fix": "Use the identity, equipment or output tokens; sign hues stay in sign groups only."
+    },
+    {
+      "id": "transform",
+      "symptom": "Candidate: the landing block jumps to the corner when it bounces.",
+      "cause": "The settle reaction was put on the group that carries the block's placement.",
+      "fix": "Put the settle class on an outer wrapper without a transform, around the travelling token."
+    },
+    {
+      "id": "linear",
+      "symptom": "Candidate: a meter cell or a dropping block moves like a machine part.",
+      "cause": "Linear timing was used for an arrival.",
+      "fix": "Ease every arrival; only whole turns may be linear."
+    },
+    {
+      "id": "readtime",
+      "symptom": "Candidate: the +1 caption vanishes before it is read.",
+      "cause": "The counter caption was revealed at a late station.",
+      "fix": "Reveal counter captions at a station early enough to hold the reading time before the loop ends."
+    },
+    {
+      "id": "opacity",
+      "symptom": "Candidate: an empty meter cell is drawn as a faded full cell.",
+      "cause": "Translucency stood in for 'not yet'.",
+      "fix": "Draw empty cells opaque in the trim light token."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "approval",
+  "duration": 12,
+  "still_at": "gate",
+  "stations": [
+    {"id": "stamp", "x": 200, "y": 262, "dwell": 2.2, "react": "none"},
+    {"id": "gate", "x": 460, "y": 262, "dwell": 2.2, "react": "none"},
+    {"id": "vault", "x": 910, "y": 262, "dwell": 2.4, "react": "none"}
+  ]
+}

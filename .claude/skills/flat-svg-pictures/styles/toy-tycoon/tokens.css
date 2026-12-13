@@ -1,0 +1,51 @@
+/* toy-tycoon: cheerful toy materials, a lilac tiled floor on a cream ground, sign hues kept for state.
+   A material is <name>, <name>-shade (the dark base) and <name>-light (the thick top bevel). */
+:root {
+  /* Ground and live text. */
+  --ground: #fff6e4;
+  --caption: #2b2540;
+  --caption-soft: #5f5679;
+
+  /* Tiled floor and its raised front edge (zones). */
+  --tile: #ece4f6;
+  --tile-alt: #dfd4ef;
+  --lip: #b7a6d8;
+  --lip-light: #f7f2fc;
+
+  /* Contact shadow: the only translucent colour. */
+  --shadow: #2b25402e;
+
+  /* Worker identities: one colour per robot, never on a machine or an output. */
+  --aqua: #1fb5c2;
+  --aqua-shade: #0e8796;
+  --aqua-light: #86e3ea;
+  --grape: #8a5bdc;
+  --grape-shade: #6338b4;
+  --grape-light: #c1a2f7;
+  --candy: #f2629f;
+  --candy-shade: #c4407c;
+  --candy-light: #ffa6cb;
+
+  /* Equipment: toy-wood machines, stalls and furniture. */
+  --caramel: #d6965c;
+  --caramel-shade: #a86a36;
+  --caramel-light: #f4c793;
+
+  /* Output: finished units wherever they are counted (blocks, coins, filled meter cells). */
+  --gold: #ffd447;
+  --gold-shade: #d9a514;
+  --gold-light: #fff09b;
+
+  /* Trim: treads, visors, meter tracks; rubber-light is an empty meter cell. */
+  --rubber: #3d3560;
+  --rubber-shade: #272143;
+  --rubber-light: #8b82ad;
+
+  /* Signs: the only places these hues appear. */
+  --sign-safe: #2fae62;
+  --sign-warning: #ff8a1f;
+  --sign-prohibit: #e5484d;
+  --sign-info: #2f7fd8;
+  --sign-unknown: #8a8f98;
+  --sign-ink: #ffffff;
+}

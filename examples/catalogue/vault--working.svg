@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="vault" data-state="working" data-floor="88" data-origin="48">
+  <title>Vault</title>
+  <desc>A strongbox with a round dial and a handle that keeps things safe.</desc>
+  <style>.dial { transform-box: fill-box; transform-origin: center; animation: dial 3s ease-in-out infinite } @keyframes dial { 0%, 100% { transform: rotate(0deg) } 40% { transform: rotate(150deg) } 70% { transform: rotate(-60deg) } } @media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="34" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="18" y="80" width="60" height="8" rx="4" fill="#1f232b"/>
+    <rect x="11" y="34" width="5" height="10" rx="2.5" fill="#6d7c91"/><rect x="11" y="60" width="5" height="10" rx="2.5" fill="#6d7c91"/>
+    <rect x="14" y="22" width="68" height="60" rx="8" fill="#343c4b"/><rect x="14" y="22" width="68" height="57" rx="8" fill="#4a5568"/><rect x="20" y="25" width="56" height="3" rx="1.5" fill="#6d788c"/>
+    <rect x="20" y="31" width="54" height="44" rx="6" fill="#343c4b"/><rect x="22" y="33" width="50" height="40" rx="6" fill="#4a5568"/>
+    <circle cx="42" cy="55" r="13" fill="#6d7c91"/><circle cx="42" cy="53" r="13" fill="#8c9bb0"/><rect x="37" y="41" width="10" height="2.5" rx="1.25" fill="#b7c3d3"/>
+    <g class="dial"><circle cx="42" cy="53" r="9" fill="#b7c3d3"/><rect x="41" y="45" width="2" height="4" rx="1" fill="#6d7c91" transform="rotate(45 42 53)"/><rect x="41" y="45" width="2" height="4" rx="1" fill="#6d7c91" transform="rotate(90 42 53)"/><rect x="41" y="45" width="2" height="4" rx="1" fill="#6d7c91" transform="rotate(135 42 53)"/><rect x="41" y="45" width="2" height="4" rx="1" fill="#6d7c91" transform="rotate(180 42 53)"/><rect x="41" y="45" width="2" height="4" rx="1" fill="#6d7c91" transform="rotate(225 42 53)"/><rect x="41" y="45" width="2" height="4" rx="1" fill="#6d7c91" transform="rotate(270 42 53)"/><rect x="41" y="45" width="2" height="4" rx="1" fill="#6d7c91" transform="rotate(315 42 53)"/><rect x="40.5" y="44" width="3" height="9" rx="1.5" fill="#4a5568"/><circle cx="42" cy="53" r="3" fill="#6d7c91"/></g>
+    <rect x="61" y="40" width="7" height="26" rx="3.5" fill="#6d7c91"/><rect x="61" y="40" width="6" height="24" rx="3" fill="#8c9bb0"/><circle cx="64" cy="53" r="3.5" fill="#6d7c91"/>
+  </g>
+</svg>
