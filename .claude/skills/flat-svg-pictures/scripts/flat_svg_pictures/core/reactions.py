@@ -1,32 +1,50 @@
-"""Part reactions of a timeline: turn, lift or press one part of a station (class <name>-at-<id>-part), with an
-optional mark (<name>-at-<id>-mark) that appears when the move lands. Each move is eased and at least 1/3 s; the
-rule's own transform is the still pose. Looping parts return to rest before the loop closes; one-shot parts play
-once and hold their end pose. Pure."""
+"""Part reactions of a timeline: turn (through one angle or several), lift, press, swing, sweep or flip one part of
+a station (class <name>-at-<id>-part), with an optional mark (<name>-at-<id>-mark) that appears when the first stroke
+lands. Each stroke is eased and at least 1/3 s; the rule's own transform is the still pose. Looping parts return to
+rest before the loop closes; one-shot parts play once and hold their end pose. Pure."""
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass
 from typing import List, Optional, Sequence, Tuple
 
-from . import config, svg
+from . import config, poses, svg
 from .errors import Refused
 
-KINDS = ('turn', 'lift', 'press')
+KINDS = ('turn', 'lift', 'press', 'swing', 'sweep', 'flip')
 COMMON = {'delay', 'move', 'back', 'hold', 'mark'}
-OWN = {'turn': {'angle', 'origin'}, 'lift': {'dx', 'dy'}, 'press': {'depth'}}
+OWN = {'turn': {'angle', 'angles', 'origin'}, 'lift': {'dx', 'dy'}, 'press': {'depth'},
+       'swing': {'angle', 'origin', 'count'}, 'sweep': {'dx', 'dy', 'count'}, 'flip': {'origin'}}
 PARAMETERS = COMMON | {key for keys in OWN.values() for key in keys}
+ROW = {'id', 'x', 'y', 'dwell', 'react', 'at'}
+Strokes = Tuple[Tuple[float, str], ...]
 
 
 @dataclass(frozen=True)
 class Part:
     kind: str
-    pose: str  # the reacted transform
+    strokes: Strokes  # (seconds, pose reached) of each stroke after the start, in order
     rest: str
     delay: float
-    move: float
     back: float  # seconds of the return stroke (up, for a press)
-    hold: Optional[float]  # None: hold until the move back lands at the loop's end (turn, lift)
+    hold: Optional[float]  # None: hold until the move back lands at the loop's end (turn, lift, flip)
     mark: bool
+    timed_return: bool = False  # hold or back was given
+
+    @property
+    def move(self) -> float:
+        """Seconds of the first stroke: the mark appears when it lands."""
+        return self.strokes[0][0]
+
+    @property
+    def pose(self) -> str:
+        """The reacted pose: where the last stroke lands."""
+        return self.strokes[-1][1]
+
+    @property
+    def settles(self) -> bool:
+        """The last stroke lands at rest (swing, sweep, a turn whose angles end at 0): no hold, no way back."""
+        return self.pose == self.rest
 
 
 @dataclass(frozen=True)
@@ -40,76 +58,104 @@ class Clock:
 
 def parse(row: dict, kind: str, fade: float, where: str) -> Part:
     """The part reaction of a station or parts row; refuses unknown or unsafe parameters."""
-    unknown = sorted(set(row) - PARAMETERS - {'id', 'x', 'y', 'dwell', 'react', 'at'})
+    unknown = sorted(set(row) - COMMON - OWN[kind] - ROW)
     if unknown:
         raise Refused('{}: unknown parameter {} for react {}'.format(where, ', '.join(unknown), kind))
     mark = row.get('mark', False)
     if not isinstance(mark, bool):
         raise Refused('{}: mark is true or false'.format(where))
-    move = _number(row, 'move', fade, where)
-    back = _number(row, 'back', move, where)
-    if min(move, back) < config.MIN_STROKE - 1e-9:
-        raise Refused('{}: move {:g} s and back {:g} s: faster than 3 Hz; at least {:.2f} s each'.format(
-            where, move, back, config.MIN_STROKE))
-    hold = _number(row, 'hold', math.nan, where) if 'hold' in row else (0.0 if kind == 'press' else None)
-    delay = _number(row, 'delay', 0, where)
+    rest, targets = _poses(row, kind, where)
+    moves = _moves(row, len(targets), fade, where)
+    back = poses.number(row, 'back', moves[-1], where)
+    if min(moves + [back]) < config.MIN_STROKE - 1e-9:
+        raise Refused('{}: move {} s and back {:g} s: faster than 3 Hz; at least {:.2f} s each'.format(
+            where, ', '.join('{:g}'.format(move) for move in moves), back, config.MIN_STROKE))
+    hold = poses.number(row, 'hold', math.nan, where) if 'hold' in row else (0.0 if kind == 'press' else None)
+    delay = poses.number(row, 'delay', 0, where)
     if delay < 0 or (hold is not None and hold < 0):
         raise Refused('{}: delay and hold are seconds >= 0'.format(where))
-    pose, rest = _poses(row, kind, where)
-    return Part(kind, pose, rest, delay, move, back, hold, mark)
+    part = Part(kind, tuple(zip(moves, targets)), rest, delay, back, hold, mark, 'hold' in row or 'back' in row)
+    if part.settles and part.timed_return:
+        raise Refused('{}: this {} ends at rest by itself; leave out hold and back'.format(where, kind))
+    return part
+
+
+def _moves(row: dict, strokes: int, fade: float, where: str) -> List[float]:
+    """Seconds of each stroke: one shared `move` (default the fade), or with `angles` one per angle."""
+    value = row.get('move', fade)
+    if not isinstance(value, list):
+        return [poses.number(row, 'move', fade, where)] * strokes
+    if 'angles' not in row or len(value) != strokes:
+        raise Refused('{}: move is one number of seconds, or with angles a list of one per angle'.format(where))
+    return [poses.number({'move': item}, 'move', 0, where) for item in value]
 
 
 def refuse_parameters(row: dict, where: str) -> None:
     """Part parameters on a whole-station reaction are a mistake, never silently ignored."""
     given = sorted(set(row) & PARAMETERS)
     if given:
-        raise Refused('{}: {} belong(s) to turn, lift or press, not react {}'.format(
-            where, ', '.join(given), row.get('react', 'pulse')))
+        raise Refused('{}: {} belong(s) to a part reaction ({}), not react {}'.format(
+            where, ', '.join(given), ', '.join(KINDS), row.get('react', 'pulse')))
 
 
-def _poses(row: dict, kind: str, where: str) -> Tuple[str, str]:
-    if kind == 'turn':
-        angle = _number(row, 'angle', 0, where)
-        origin = row.get('origin')
-        if not isinstance(origin, list) or len(origin) != 2 or not all(_finite(value) for value in origin):
-            raise Refused('{}: turn needs origin [x, y], the pivot in the part\'s own px'.format(where))
-        if angle == 0 or abs(angle) > 360:
-            raise Refused('{}: turn needs an angle in degrees, not 0, at most 360 either way'.format(where))
-        x, y = origin
-
-        def turned(degrees: float) -> str:
-            return 'translate({:g}px, {:g}px) rotate({:g}deg) translate({:g}px, {:g}px)'.format(
-                x, y, degrees, -x, -y)
-        return turned(angle), turned(0)
-    if kind == 'lift':
-        dx, dy = _number(row, 'dx', 0, where), _number(row, 'dy', 0, where)
+def _poses(row: dict, kind: str, where: str) -> Tuple[str, List[str]]:
+    """The rest pose and the pose each stroke reaches, in the part's own px."""
+    if kind in ('turn', 'swing', 'flip'):
+        pivot = poses.origin(row, kind, where)
+        if kind == 'flip':
+            return poses.mirrored(pivot, False), [poses.mirrored(pivot, True)]
+        if kind == 'turn':
+            return poses.turned(pivot, 0), [poses.turned(pivot, angle) for angle in _angles(row, where)]
+        angle = poses.number(row, 'angle', 0, where)
+        if angle == 0 or abs(angle) > 180:
+            raise Refused('{}: swing needs an angle in degrees, not 0, at most 180 either way'.format(where))
+        return poses.turned(pivot, 0), _rocking(lambda side: poses.turned(pivot, side * angle), row, where)
+    if kind in ('lift', 'sweep'):
+        dx, dy = poses.number(row, 'dx', 0, where), poses.number(row, 'dy', 0, where)
         if dx == dy == 0:
-            raise Refused('{}: lift needs dx or dy in px'.format(where))
-        return 'translate({:g}px, {:g}px)'.format(dx, dy), 'translate(0px, 0px)'
-    depth = _number(row, 'depth', 4, where)
+            raise Refused('{}: {} needs dx or dy in px'.format(where, kind))
+        if kind == 'lift':
+            return poses.shifted(0, 0), [poses.shifted(dx, dy)]
+        return poses.shifted(0, 0), _rocking(lambda side: poses.shifted(side * dx, side * dy), row, where)
+    depth = poses.number(row, 'depth', 4, where)
     if depth <= 0:
         raise Refused('{}: press needs a depth > 0 px (down)'.format(where))
-    return 'translateY({:g}px)'.format(depth), 'translateY(0px)'
+    return 'translateY(0px)', ['translateY({:g}px)'.format(depth)]
 
 
-def _finite(value) -> bool:
-    return type(value) in (int, float) and math.isfinite(value)
+def _rocking(side, row: dict, where: str) -> List[str]:
+    return [pose for _, pose in poses.oscillation(side, poses.count(row, where), 0)]
 
 
-def _number(row: dict, key: str, default: float, where: str) -> float:
-    value = row.get(key, default)
-    if not _finite(value):
-        raise Refused('{}: {} must be a finite number'.format(where, key))
-    return float(value)
+def _angles(row: dict, where: str) -> List[float]:
+    """One `angle`, or the `angles` a turn passes through in order (the first not 0, no angle twice in a row)."""
+    if 'angles' not in row:
+        angle = poses.number(row, 'angle', 0, where)
+        if angle == 0 or abs(angle) > 360:
+            raise Refused('{}: turn needs an angle in degrees, not 0, at most 360 either way'.format(where))
+        return [angle]
+    if 'angle' in row:
+        raise Refused('{}: give angle or angles, not both'.format(where))
+    angles = row['angles']
+    if (not isinstance(angles, list) or not 1 <= len(angles) <= 8 or not all(poses.finite(a) for a in angles)
+            or angles[0] == 0 or any(abs(a) > 360 for a in angles) or any(a == b for a, b in zip(angles, angles[1:]))):
+        raise Refused('{}: angles lists 1 to 8 degrees in order, the first not 0, each at most 360 either way, '
+                      'none the same as the one before'.format(where))
+    return [float(angle) for angle in angles]
 
 
 def part_points(part: Part, start: float, clock: Clock, where: str) -> List[Tuple[float, str]]:
     """(seconds, transform) stops of the part, starting its move at `start` (arrival or `at`)."""
     t = start + part.delay
-    landed = t + part.move
-    points = [(0.0, part.rest), (t, part.rest), (landed, part.pose)]
-    if part.kind != 'press' and not clock.loop:
-        if part.hold is not None or part.back != part.move:
+    points = [(0.0, part.rest), (t, part.rest)]
+    for move, pose in part.strokes:
+        t += move
+        points.append((t, pose))
+    landed = t
+    if part.settles:
+        done = landed
+    elif part.kind != 'press' and not clock.loop:
+        if part.timed_return:
             raise Refused('{}: a one-shot {} holds its pose to the end; leave out hold and back'.format(
                 where, part.kind))
         done = landed
@@ -138,7 +184,8 @@ def mark_points(part: Part, start: float, clock: Clock, where: str) -> List[Tupl
 
 
 def still(part: Part, loop: bool) -> str:
-    """The pose with animations off: the reacted pose, except a one-shot press, which ends back up."""
+    """The pose with animations off: the reacted pose (the last angle of a turn); a swing or sweep, and a one-shot
+    press, show the rest pose they end in."""
     return part.rest if part.kind == 'press' and not loop else part.pose
 
 

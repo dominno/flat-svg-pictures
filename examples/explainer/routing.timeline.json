@@ -4,7 +4,10 @@
   "still_at": "store",
   "stations": [
     {"id": "send", "x": 200, "y": 228, "dwell": 0.8, "react": "bob"},
-    {"id": "route", "x": 262, "y": 228, "dwell": 1.4, "react": "none"},
+    {"id": "route", "x": 262, "y": 228, "dwell": 1.4, "react": "flip", "origin": [48, 29.5], "move": 0.6},
     {"id": "store", "x": 552, "y": 213, "dwell": 4.6, "react": "turn", "angle": 180, "origin": [48, 40], "move": 1.5, "hold": 3.0, "back": 0.6, "mark": true}
+  ],
+  "parts": [
+    {"id": "bell", "at": 6.8, "react": "swing", "angle": 10, "origin": [40, 22], "count": 4, "move": 0.4, "mark": true}
   ]
 }

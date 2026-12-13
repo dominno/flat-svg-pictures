@@ -198,7 +198,7 @@
     },
     "swaps/toy-tycoon-with-flat.svg": {
       "bytes": 16906,
-      "sha256": "12ee00760b8bd69d854e7090da78019ce38dca0b12bd7451fc0fc1d2e080d2b0"
+      "sha256": "b360aeece1ad61b8207fa1ede98d38f84e0354c9141d536e2a0660e12aa37c02"
     },
     "swaps/transit-map-with-line-cutaway.svg": {
       "bytes": 4984,
@@ -245,7 +245,7 @@
       "sha256": "77903499b8af6190e5c7021381e7ccb8b1ae8a056d19bde61291ac41b2a1b860"
     }
   },
-  "generated": "2026-12-13T20:04:07Z",
+  "generated": "2026-12-13T20:27:54Z",
   "inputs": {
     "../../.claude/skills/flat-svg-pictures/styles/README.md": "29f34cdc504fa326c148ddce5a469e099b61d42f3067db7c97aca5ad50d11ce6",
     "../../.claude/skills/flat-svg-pictures/styles/assembly-line/STYLE.md": "e26f96b8c185e77ad25ca0e75efec837dbd184a3ea878242071ef6c4dbfa7384",

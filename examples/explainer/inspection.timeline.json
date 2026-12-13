@@ -4,7 +4,22 @@
   "still_at": "check",
   "stations": [
     {"id": "queue", "x": 314, "y": 150, "dwell": 1.0, "react": "bob"},
-    {"id": "check", "x": 536, "y": 201, "dwell": 1.8, "react": "appear"},
+    {"id": "check", "x": 536, "y": 201, "dwell": 1.8, "react": "sweep", "dx": -8, "count": 2, "move": 0.6,
+     "mark": true},
     {"id": "post", "x": 794, "y": 176, "dwell": 1.0, "react": "turn", "angle": 90, "origin": [64, 46], "move": 0.6, "hold": 0.42, "back": 0.48}
+  ],
+  "ambient": [
+    {"id": "glass", "kind": "sequence", "period": 8, "origin": [48, 44], "still": 1.4, "poses": [
+      {"t": 0}, {"t": 2.8}, {"t": 4, "rotate": 180}, {"t": 6.8, "rotate": 180}, {"t": 8, "rotate": 360}]},
+    {"id": "top-sand", "kind": "sequence", "period": 8, "origin": [48, 42.5], "still": 1.4, "poses": [
+      {"t": 0}, {"t": 2.8, "scale": 0}, {"t": 4, "scale": [1, 0], "origin": [48, 25.5]},
+      {"t": 6.8, "origin": [48, 25.5]}, {"t": 8}]},
+    {"id": "low-sand", "kind": "sequence", "period": 8, "origin": [48, 62.5], "still": 1.4, "poses": [
+      {"t": 0, "scale": [1, 0]}, {"t": 2.8}, {"t": 4, "origin": [48, 45.5]},
+      {"t": 6.8, "scale": 0, "origin": [48, 45.5]}, {"t": 8, "scale": [1, 0]}]},
+    {"id": "stream", "kind": "sequence", "period": 8, "still": 1.4, "poses": [
+      {"t": 0, "opacity": 1}, {"t": 2.4, "opacity": 1}, {"t": 2.8, "opacity": 0}, {"t": 4, "opacity": 0},
+      {"t": 4.4, "opacity": 1}, {"t": 6.4, "opacity": 1}, {"t": 6.8, "opacity": 0}, {"t": 7.6, "opacity": 0},
+      {"t": 8, "opacity": 1}]}
   ]
 }

@@ -12,6 +12,10 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - `fsp palette <tokens> [--min N] [--json]`: material bases, touching tones and sign hues that sit too close.
 - Timeline part reactions `turn`, `lift` and `press` (with a `mark` that appears at the press) on a class the author
   puts on the moving part, and one-shot timelines (`"loop": false`) for a state change that plays once and holds.
+- Timelines: `swing`, `sweep` and `flip` part reactions; `turn` takes `angles` (a sequence of poses, `move` shared or
+  one per angle); `ambient` loops (`turn`, `sweep`, `swing`, `sequence`) with their own period, which must divide the
+  duration (exit 4 otherwise), at most 3 Hz, linear only for whole turns, a `still` moment for reduced motion. Look
+  samples ambient loops on their own period and interpolates transforms function by function, as browsers do.
 - `look` measures the own motion of catalogue state files without a timeline (loop closes, no blank frame, rate).
 - Three named styles in the flat family, each with `STYLE.md`, `pack.json`, tokens, a proof picture, a second
   subject and a token swap: `toy-tycoon` (chunky bevelled toy bodies, output counted as blocks, coins and meter cells),
@@ -43,7 +47,9 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Default tokens: `slate-light`, `rubber`, `rubber-light`, `rubber-shade` moved apart from `steel-shade` and
   `slate-shade` (ΔE 1.96 → 9.23, 4.04 → 11.26); examples recoloured. `fsp palette` still lists two pairs that never
   touch in a drawing, documented in `references/style.md`.
-- The `approval` explainer and the `ui-glyph` proof use the new reactions, so `look` measures their motion.
+- All five explainers animate only from their timeline specs, so `look` measures their motion; the `ui-glyph` proof
+  uses a one-shot timeline. Explainer renders refreshed. The toy-tycoon swap into the flat palette follows the new
+  default tokens; a test keeps `*-with-flat` swaps on current tokens.
 
 ## 0.1.0 — 2026-12-10
 

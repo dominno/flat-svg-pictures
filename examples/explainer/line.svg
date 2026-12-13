@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" data-view="line">
   <title>A crate travels from the robot through the press to the lamp, which turns green when it arrives</title>
   <style>
-.gear-spin { transform-box: fill-box; transform-origin: center; animation: gear-spin 4.5s linear infinite }
-@keyframes gear-spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
 .captions text { font: 600 16px system-ui, -apple-system, "Segoe UI", sans-serif }
 /* timeline:line begin */
@@ -15,7 +13,9 @@
 @keyframes line-at-press { 0% { transform: scale(1) } 40.359% { transform: scale(1) } 44.248% { transform: scale(1.08) } 48.137% { transform: scale(1) } 100% { transform: scale(1) } }
 .line-at-done { transform-box: fill-box; transform-origin: 50% 100%; animation: line-at-done 9s ease-in-out infinite }
 @keyframes line-at-done { 0% { opacity: 0 } 78.889% { opacity: 0 } 82.778% { opacity: 1 } 94.444% { opacity: 1 } 98.333% { opacity: 0 } 100% { opacity: 0 } }
-@media (prefers-reduced-motion: reduce) { .line-token, .line-at-load, .line-at-press, .line-at-done { animation: none !important } }
+.line-ambient-gear { transform-box: view-box; transform-origin: 0 0; transform: translate(48px, 40px) rotate(0deg) translate(-48px, -40px); animation: line-ambient-gear 4.5s linear infinite }
+@keyframes line-ambient-gear { 0% { transform: translate(48px, 40px) rotate(0deg) translate(-48px, -40px) } 25% { transform: translate(48px, 40px) rotate(90deg) translate(-48px, -40px) } 50% { transform: translate(48px, 40px) rotate(180deg) translate(-48px, -40px) } 75% { transform: translate(48px, 40px) rotate(270deg) translate(-48px, -40px) } 100% { transform: translate(48px, 40px) rotate(360deg) translate(-48px, -40px) } }
+@media (prefers-reduced-motion: reduce) { .line-token, .line-at-load, .line-at-press, .line-at-done, .line-ambient-gear { animation: none !important } }
 /* timeline:line end */
   </style>
   <g class="zone">
@@ -52,11 +52,11 @@
     <g class="line-at-press"><g transform="translate(-48 -88)">
 <g class="shadow"><ellipse cx="48" cy="88" rx="31" ry="3" fill="#1d243029"/></g>
   <g class="body">
-    <g class="gear-spin"><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(0 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(45 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(90 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(135 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(180 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(225 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(270 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(315 48 40)"/></g>
+    <g class="line-ambient-gear"><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(0 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(45 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(90 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(135 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(180 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(225 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(270 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(315 48 40)"/></g>
     <circle cx="48" cy="42" r="20" fill="#6d7c91"/>
     <circle cx="48" cy="40" r="20" fill="#8c9bb0"/>
     <rect x="41" y="23" width="14" height="3" rx="1.5" fill="#b7c3d3"/>
-    <g class="gear-spin"><circle cx="60.00" cy="40.00" r="3" fill="#6d7c91"/><circle cx="48.00" cy="52.00" r="3" fill="#6d7c91"/><circle cx="36.00" cy="40.00" r="3" fill="#6d7c91"/><circle cx="48.00" cy="28.00" r="3" fill="#6d7c91"/><circle cx="48" cy="40" r="6" fill="#4a5568"/><circle cx="48" cy="40" r="2.2" fill="#b7c3d3"/></g>
+    <g class="line-ambient-gear"><circle cx="60.00" cy="40.00" r="3" fill="#6d7c91"/><circle cx="48.00" cy="52.00" r="3" fill="#6d7c91"/><circle cx="36.00" cy="40.00" r="3" fill="#6d7c91"/><circle cx="48.00" cy="28.00" r="3" fill="#6d7c91"/><circle cx="48" cy="40" r="6" fill="#4a5568"/><circle cx="48" cy="40" r="2.2" fill="#b7c3d3"/></g>
     <rect x="20" y="62" width="56" height="26" rx="4" fill="#343c4b"/>
     <rect x="20" y="62" width="56" height="23" rx="4" fill="#4a5568"/>
     <rect x="24" y="65" width="48" height="3" rx="1.5" fill="#676c76"/>

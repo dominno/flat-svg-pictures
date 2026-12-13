@@ -106,14 +106,35 @@ or last dwell shorter than the fade, a leg shorter than 1/3 s, two stations in a
 both markers. `--json` prints `name`, `duration`, `arrivals` (`id`, `arrive`, `leave` in seconds, `arrive_pct`),
 `stops`, `written`, `css` and `loop`.
 
-Part reactions (`turn`, `lift`, `press`, on a station or in a `parts` list) and one-shot plans (`"loop": false`) are
-described in [moving a part](animation.md#moving-a-part-turn-lift-press) and
-[one-shot state changes](animation.md#one-shot-state-changes). Also refused (exit 4): a missing or zero `angle`, a
-missing `origin`, a `lift` with neither `dx` nor `dy`, a `depth` <= 0, `move` or `back` under 1/3 s, a part that
-returns after the loop's end or lands after a one-shot's duration, `hold` or `back` on a one-shot `turn`/`lift`, a mark
-that lands after `end`, unknown part parameters, part parameters on `pulse`/`bob`/`appear`/`none`, a non-boolean
-`loop`, `"loop": false` with stations, more than 12 `@keyframes` together, and with `--into` a part or mark class that
-no element carries or that sits on an element with a `transform` attribute (checked before writing).
+Part reactions (`turn`, `lift`, `press`, `swing`, `sweep`, `flip`, on a station or in a `parts` list), ambient
+loops (`ambient`) and one-shot plans (`"loop": false`) are described in [moving a part](animation.md#moving-a-part),
+[ambient motion](animation.md#ambient-motion) and [one-shot state changes](animation.md#one-shot-state-changes).
+
+| Spec field | Where | Values |
+|---|---|---|
+| `react` | station, `parts` row | `pulse`, `bob`, `appear`, `none`, `turn`, `lift`, `press`, `swing`, `sweep`, `flip` |
+| `angle` / `angles` | `turn` | one angle (not 0, at most 360 either way), or 1 to 8 angles in order (the first not 0, none repeated in a row) |
+| `origin` | `turn`, `swing`, `flip` | `[x, y]`, the pivot (for `flip` the mirror line x) in the part's own px |
+| `dx`, `dy` | `lift`, `sweep` | px; at least one not 0 |
+| `depth` | `press` | px down, > 0 (default 4) |
+| `count` | `swing`, `sweep` | swings to alternate sides, 1 to 12 (default 2) |
+| `delay`, `move`, `back`, `hold`, `mark` | all part reactions | seconds (`move` a list of one per angle with `angles`), `mark` true/false |
+| `at` | `parts` row | start in seconds, >= 0 |
+| `ambient` | top level | rows of `id`, `kind` (`turn`, `sweep`, `swing`, `sequence`), `period`, `still` and the kind's parameters |
+| `period` | `ambient` row | seconds; must divide `duration` a whole number of times |
+| `poses` | `sequence` | 2 to 16 of `{t, rotate, scale, dx, dy, opacity, origin}`, `t` from 0 to the period, last pose = first |
+
+Also refused (exit 4): a missing or zero `angle`, both `angle` and `angles`, a `move` list without `angles` or of
+another length, a missing `origin`, a `lift` or `sweep` with neither `dx` nor `dy`, a `depth` <= 0, a `count` outside
+1 to 12, `move` or `back` under 1/3 s, a part that returns after the loop's end or lands after a one-shot's duration,
+`hold` or `back` on a one-shot `turn`/`lift`/`flip` or on a part that ends at rest by itself (`swing`, `sweep`,
+`angles` ending at 0), a mark that lands after `end`, unknown part parameters, part parameters on
+`pulse`/`bob`/`appear`/`none`, a non-boolean `loop`, `"loop": false` with stations or with `ambient`, an ambient
+`period` that does not divide `duration` (the message names the period), an ambient stroke under 1/3 s (whole
+turns: each quarter), ambient motion that ends after its period, a `sequence` whose last pose differs from its first
+or whose `t` does not rise from 0 to the period, a `still` outside the period, repeated ambient ids, more than 12
+`@keyframes` together, and with `--into` a part, mark or ambient class that no element carries or that sits on an
+element with a `transform` attribute (checked before writing).
 
 A `draw` list adds ordered one-shot path reveals, and may replace `stations` entirely. See
 [Drawing on](animation.md#drawing-on). Invalid draw times, overlapping entries, repeated IDs and a combined

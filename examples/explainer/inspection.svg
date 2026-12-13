@@ -1,16 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" data-view="inspection">
   <title>Crates wait in a queue on a belt while an hourglass runs; the magnifier inspects each one, and a crate that passes goes into the mailbox, whose flag rises</title>
   <style>
-.hg-turn { transform-box: fill-box; transform-origin: center; animation: hg-turn 8s ease-in-out infinite }
-@keyframes hg-turn { 0%, 35% { transform: rotate(0deg) } 50%, 85% { transform: rotate(180deg) } 100% { transform: rotate(360deg) } }
-.hg-drain { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0.8); animation: hg-drain 8s ease-in-out infinite }
-.hg-pile { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(1, 0.5); animation: hg-pile 8s ease-in-out infinite }
-.hg-stream { animation: hg-stream 8s ease-in-out infinite }
-@keyframes hg-drain { 0% { transform: scale(1, 1); transform-origin: 50% 100% } 35% { transform: scale(0, 0); transform-origin: 50% 100% } 50% { transform: scale(1, 0); transform-origin: 50% 0% } 85% { transform: scale(1, 1); transform-origin: 50% 0% } 100% { transform: scale(1, 1); transform-origin: 50% 100% } }
-@keyframes hg-pile { 0% { transform: scale(1, 0); transform-origin: 50% 100% } 35% { transform: scale(1, 1); transform-origin: 50% 100% } 50% { transform: scale(1, 1); transform-origin: 50% 0% } 85% { transform: scale(0, 0); transform-origin: 50% 0% } 100% { transform: scale(1, 0); transform-origin: 50% 100% } }
-@keyframes hg-stream { 0%, 30% { opacity: 1 } 35%, 50% { opacity: 0 } 55%, 80% { opacity: 1 } 85%, 95% { opacity: 0 } 100% { opacity: 1 } }
-.inspect-sweep { animation: inspect-sweep 8s ease-in-out infinite }
-@keyframes inspect-sweep { 0%, 36.8% { transform: translateX(0) } 44.3% { transform: translateX(-8px) } 52.3% { transform: translateX(8px) } 59.3%, 100% { transform: translateX(0) } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
 .captions text { font: 600 16px system-ui, -apple-system, "Segoe UI", sans-serif }
 .captions .title { font: 700 20px system-ui, -apple-system, "Segoe UI", sans-serif }
@@ -20,11 +10,21 @@
 @keyframes inspect-travel { 0% { transform: translate(314px, 150px); opacity: 0 } 5% { transform: translate(314px, 150px); opacity: 0 } 9.375% { transform: translate(314px, 150px); opacity: 1 } 17.5% { transform: translate(314px, 150px); opacity: 1 } 36.794% { transform: translate(536px, 201px); opacity: 1 } 59.294% { transform: translate(536px, 201px); opacity: 1 } 81.25% { transform: translate(794px, 176px); opacity: 1 } 89.375% { transform: translate(794px, 176px); opacity: 1 } 93.75% { transform: translate(794px, 176px); opacity: 0 } 100% { transform: translate(314px, 150px); opacity: 0 } }
 .inspect-at-queue { transform-box: fill-box; transform-origin: 50% 100%; animation: inspect-at-queue 8s ease-in-out infinite }
 @keyframes inspect-at-queue { 0% { transform: translateY(0) } 5% { transform: translateY(0) } 9.375% { transform: translateY(-4px) } 13.75% { transform: translateY(0) } 100% { transform: translateY(0) } }
-.inspect-at-check { transform-box: fill-box; transform-origin: 50% 100%; animation: inspect-at-check 8s ease-in-out infinite }
-@keyframes inspect-at-check { 0% { opacity: 0 } 36.794% { opacity: 0 } 41.169% { opacity: 1 } 93.75% { opacity: 1 } 98.125% { opacity: 0 } 100% { opacity: 0 } }
+.inspect-at-check-part { transform-box: view-box; transform-origin: 0 0; transform: translate(0px, 0px); animation: inspect-at-check-part 8s ease-in-out infinite }
+@keyframes inspect-at-check-part { 0% { transform: translate(0px, 0px) } 36.794% { transform: translate(0px, 0px) } 44.294% { transform: translate(-8px, 0px) } 51.794% { transform: translate(8px, 0px) } 59.294% { transform: translate(0px, 0px) } 100% { transform: translate(0px, 0px) } }
+.inspect-at-check-mark { animation: inspect-at-check-mark 8s ease-in-out infinite }
+@keyframes inspect-at-check-mark { 0% { opacity: 0 } 44.294% { opacity: 0 } 48.669% { opacity: 1 } 93.75% { opacity: 1 } 98.125% { opacity: 0 } 100% { opacity: 0 } }
 .inspect-at-post-part { transform-box: view-box; transform-origin: 0 0; transform: translate(64px, 46px) rotate(90deg) translate(-64px, -46px); animation: inspect-at-post-part 8s ease-in-out infinite }
 @keyframes inspect-at-post-part { 0% { transform: translate(64px, 46px) rotate(0deg) translate(-64px, -46px) } 81.25% { transform: translate(64px, 46px) rotate(0deg) translate(-64px, -46px) } 88.75% { transform: translate(64px, 46px) rotate(90deg) translate(-64px, -46px) } 94% { transform: translate(64px, 46px) rotate(90deg) translate(-64px, -46px) } 100% { transform: translate(64px, 46px) rotate(0deg) translate(-64px, -46px) } }
-@media (prefers-reduced-motion: reduce) { .inspect-token, .inspect-at-queue, .inspect-at-check, .inspect-at-post-part { animation: none !important } }
+.inspect-ambient-glass { transform-box: view-box; transform-origin: 0 0; transform: translate(48px, 44px) rotate(0deg) translate(-48px, -44px); animation: inspect-ambient-glass 8s ease-in-out infinite }
+@keyframes inspect-ambient-glass { 0% { transform: translate(48px, 44px) rotate(0deg) translate(-48px, -44px) } 35% { transform: translate(48px, 44px) rotate(0deg) translate(-48px, -44px) } 50% { transform: translate(48px, 44px) rotate(180deg) translate(-48px, -44px) } 85% { transform: translate(48px, 44px) rotate(180deg) translate(-48px, -44px) } 100% { transform: translate(48px, 44px) rotate(360deg) translate(-48px, -44px) } }
+.inspect-ambient-top-sand { transform-box: view-box; transform-origin: 0 0; transform: translate(48px, 42.5px) scale(0.5, 0.5) translate(-48px, -42.5px); animation: inspect-ambient-top-sand 8s ease-in-out infinite }
+@keyframes inspect-ambient-top-sand { 0% { transform: translate(48px, 42.5px) scale(1, 1) translate(-48px, -42.5px) } 35% { transform: translate(48px, 42.5px) scale(0, 0) translate(-48px, -42.5px) } 50% { transform: translate(48px, 25.5px) scale(1, 0) translate(-48px, -25.5px) } 85% { transform: translate(48px, 25.5px) scale(1, 1) translate(-48px, -25.5px) } 100% { transform: translate(48px, 42.5px) scale(1, 1) translate(-48px, -42.5px) } }
+.inspect-ambient-low-sand { transform-box: view-box; transform-origin: 0 0; transform: translate(48px, 62.5px) scale(1, 0.5) translate(-48px, -62.5px); animation: inspect-ambient-low-sand 8s ease-in-out infinite }
+@keyframes inspect-ambient-low-sand { 0% { transform: translate(48px, 62.5px) scale(1, 0) translate(-48px, -62.5px) } 35% { transform: translate(48px, 62.5px) scale(1, 1) translate(-48px, -62.5px) } 50% { transform: translate(48px, 45.5px) scale(1, 1) translate(-48px, -45.5px) } 85% { transform: translate(48px, 45.5px) scale(0, 0) translate(-48px, -45.5px) } 100% { transform: translate(48px, 62.5px) scale(1, 0) translate(-48px, -62.5px) } }
+.inspect-ambient-stream { transform-box: view-box; transform-origin: 0 0; opacity: 1; animation: inspect-ambient-stream 8s ease-in-out infinite }
+@keyframes inspect-ambient-stream { 0% { opacity: 1 } 30% { opacity: 1 } 35% { opacity: 0 } 50% { opacity: 0 } 55% { opacity: 1 } 80% { opacity: 1 } 85% { opacity: 0 } 95% { opacity: 0 } 100% { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { .inspect-token, .inspect-at-queue, .inspect-at-check-part, .inspect-at-check-mark, .inspect-at-post-part, .inspect-ambient-glass, .inspect-ambient-top-sand, .inspect-ambient-low-sand, .inspect-ambient-stream { animation: none !important } }
 /* timeline:inspect end */
   </style>
   <g class="zone">
@@ -46,7 +46,7 @@
     <rect x="85" y="34" width="3" height="48" rx="1.5" fill="#a67a45"/>
     <rect x="13" y="42" width="19" height="4" rx="2" fill="#6d7c91"/>
     <rect x="64" y="42" width="19" height="4" rx="2" fill="#6d7c91"/>
-    <g class="hg-turn">
+    <g class="inspect-ambient-glass">
       <rect x="30" y="15" width="36" height="8" rx="4" fill="#a67a45"/>
       <rect x="30" y="15" width="36" height="6" rx="3" fill="#c99a62"/>
       <rect x="34" y="16" width="28" height="2" rx="1" fill="#e3bf8f"/>
@@ -56,11 +56,11 @@
       <rect x="31" y="23" width="4" height="42" rx="2" fill="#c99a62"/>
       <rect x="61" y="23" width="4" height="42" rx="2" fill="#a67a45"/>
       <path d="M38 23H58Q60 23 59 25.5L49.5 42.5V45.5L59 62.5Q60 65 58 65H38Q36 65 37 62.5L46.5 45.5V42.5L37 25.5Q36 23 38 23Z" fill="#79cbc7"/>
-      <g class="hg-drain"><path d="M39.5 25.5H56.5L49 42.5H47Z" fill="#e3bf8f"/></g>
-      <g class="hg-pile"><path d="M56.5 62.5H39.5L47 45.5H49Z" fill="#e3bf8f"/></g>
+      <g class="inspect-ambient-top-sand"><path d="M39.5 25.5H56.5L49 42.5H47Z" fill="#e3bf8f"/></g>
+      <g class="inspect-ambient-low-sand"><path d="M56.5 62.5H39.5L47 45.5H49Z" fill="#e3bf8f"/></g>
       <rect x="41" y="24" width="14" height="2" rx="1" fill="#ffffff"/>
     </g>
-    <g class="hg-stream"><rect x="47" y="44" width="2" height="16" rx="1" fill="#e3bf8f"/></g>
+    <g class="inspect-ambient-stream"><rect x="47" y="44" width="2" height="16" rx="1" fill="#e3bf8f"/></g>
   </g>
     </g>
   </g>
@@ -141,7 +141,7 @@
     <rect x="20" y="18" width="3" height="60" rx="1.5" fill="#6d7c91"/>
     <rect x="17" y="16" width="66" height="6" rx="3" fill="#6d7c91"/>
     <rect x="17" y="16" width="66" height="4" rx="2" fill="#8c9bb0"/>
-    <g class="inspect-sweep">
+    <g class="inspect-at-check-part">
       <rect x="56" y="14" width="12" height="12" rx="6" fill="#343c4b"/>
       <rect x="56" y="14" width="12" height="10" rx="5" fill="#4a5568"/>
       <rect x="54" y="18" width="6" height="15" rx="3" fill="#26282d" transform="rotate(43 57 25.5)"/>
@@ -153,7 +153,7 @@
       <circle cx="39.5" cy="36" r="2.6" fill="#ffffff"/>
     </g>
   </g>
-      <g class="inspect-at-check"><g class="sign" data-sign="safe" transform="translate(76 4)"><circle cx="8" cy="8" r="8" fill="#2e9e5b"/><path d="M4.4 8.4 L7 11 L11.8 5.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+      <g class="inspect-at-check-mark"><g class="sign" data-sign="safe" transform="translate(76 4)"><circle cx="8" cy="8" r="8" fill="#2e9e5b"/><path d="M4.4 8.4 L7 11 L11.8 5.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
     </g>
   </g>
   <g id="mailbox" data-class="machine" data-s="1.5" transform="translate(800 228) scale(1.5)">

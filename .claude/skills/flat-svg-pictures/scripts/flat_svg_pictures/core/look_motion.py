@@ -3,6 +3,7 @@ file's own keyframes over their own durations, rather than pixels."""
 from __future__ import annotations
 
 import math
+import re
 from typing import Dict, List, Optional, Tuple
 from . import css, svg
 from .errors import Refused
@@ -12,6 +13,7 @@ from .look_scene import Shape, declarations, matches, styles
 from .timeline import TimelinePlan
 
 
+NUMBER = re.compile(r'(?<![A-Za-z])-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?')
 Poses = List[Tuple[str, Dict[str, str]]]  # (selector, declarations) applied over the static styles at one moment
 
 
@@ -37,16 +39,16 @@ def inspect(root: svg.Element, shapes: List[Shape], plan: Optional[TimelinePlan]
     if any(installed_frames.get(name) != stops for name, stops in frames.items()):
         return {'source': 'not run: timeline keyframes are overridden outside the plan',
                 'loop_difference': None, 'blank_times': [], 'samples': 0, 'ok': False}
-    loop_names = {a.name for a in css.animations(plan.css) if 'infinite' in _rule(plan.css, a.selector)}
-    difference = sum(_endpoints(frames.get(name, [])) for name in sorted(loop_names))
-    times = {0.0, plan.duration}
-    for stops in frames.values():
-        times.update(stop.at*plan.duration/100 for stop in stops)
-    ordered = sorted(times)
-    times.update((a+b)/2 for a,b in zip(ordered, ordered[1:]))
     planned = css.animations(plan.css)
+    loop_names = {a.name for a in planned if 'infinite' in _rule(plan.css, a.selector)}
+    difference = sum(_endpoints(frames.get(name, [])) for name in sorted(loop_names))
+    # A loop on its own period (an ambient part) runs on its own clock; the rest run on the plan's.
+    clocks = {a.name: (a.duration, True) if a.name in loop_names and a.timed and a.duration > 0
+              else (plan.duration, False) for a in planned}
+    times = _sample_times([(clocks[a.name][0], frames.get(a.name, [])) for a in planned], plan.duration)
     blanks = [at for at in sorted(times)
-              if not _visible(root, shapes, [(a.selector, _pose(frames.get(a.name, []), at/plan.duration*100))
+              if not _visible(root, shapes, [(a.selector, _pose(frames.get(a.name, []),
+                                                                 _percent_at(at, *clocks[a.name])))
                                              for a in planned], canvas)]
     extra = {a.name for a in animations} - {a.name for a in planned}
     source = 'timeline plan' + ('' if plan.loop else ' (one-shot)')
@@ -67,13 +69,7 @@ def _object_loops(root: svg.Element, shapes: List[Shape], canvas: tuple, max_hz:
     difference = sum(_endpoints(frames[a.name]) for a in looping if not a.alternate)
     fastest = max(1 / shortest_stroke(frames[a.name], a.duration) for a in started)
     horizon = max(a.duration for a in started)
-    times = {0.0, horizon}
-    for a in started:
-        for lap in range(min(math.ceil(horizon / a.duration - 1e-9), 64)):
-            times.update(min(horizon, (lap + stop.at/100) * a.duration) for stop in frames[a.name])
-    ordered = sorted(times)
-    times.update((a+b)/2 for a, b in zip(ordered, ordered[1:]))
-
+    times = _sample_times([(a.duration, frames[a.name]) for a in started], horizon)
     try:
         blanks = [at for at in sorted(times) if not _visible(root, shapes, [
             (a.selector, _pose(frames[a.name], _percent_at(at, a.duration, a in looping))) for a in started], canvas)]
@@ -85,6 +81,17 @@ def _object_loops(root: svg.Element, shapes: List[Shape], canvas: tuple, max_hz:
                       'max {:g} Hz)'.format(len(started), 1/fastest, fastest, max_hz),
             'loop_difference': difference if looping else None, 'blank_times': blanks, 'samples': len(times),
             'ok': ok, 'max_hz': fastest}
+
+
+def _sample_times(clocks: List[Tuple[float, List[css.Stop]]], horizon: float) -> set:
+    """Every keyframe stop of every lap of each (duration, stops) up to `horizon`, and each midpoint between."""
+    times = {0.0, horizon}
+    for duration, stops in clocks:
+        for lap in range(min(math.ceil(horizon / duration - 1e-9), 64)):
+            times.update(min(horizon, (lap + stop.at/100) * duration) for stop in stops)
+    ordered = sorted(times)
+    times.update((a+b)/2 for a, b in zip(ordered, ordered[1:]))
+    return times
 
 
 def _percent_at(at: float, duration: float, looping: bool) -> float:
@@ -131,9 +138,19 @@ def _pose(stops: List[css.Stop], percent: float) -> Dict[str, str]:
     if 'opacity' in a and 'opacity' in b:
         result['opacity'] = str(float(a['opacity'])*(1-ratio)+float(b['opacity'])*ratio)
     if 'transform' in a and 'transform' in b:
-        ma, mb = transform(a['transform']), transform(b['transform'])
-        result['transform'] = 'matrix({})'.format(' '.join(str(x*(1-ratio)+y*ratio) for x,y in zip(ma,mb)))
+        result['transform'] = _mix(a['transform'], b['transform'], ratio)
     return result
+
+
+def _mix(a: str, b: str, ratio: float) -> str:
+    """A transform between two stops as a browser draws it: two lists of the same functions interpolate each
+    number (a rotation turns through its angles); other pairs fall back to the matrices."""
+    first, second = NUMBER.findall(a), NUMBER.findall(b)
+    if NUMBER.sub('#', a) == NUMBER.sub('#', b) and len(first) == len(second):
+        values = iter('{:.6f}'.format(float(x)*(1-ratio)+float(y)*ratio) for x, y in zip(first, second))
+        return NUMBER.sub(lambda _: next(values), a)
+    ma, mb = transform(a), transform(b)
+    return 'matrix({})'.format(' '.join(str(x*(1-ratio)+y*ratio) for x, y in zip(ma, mb)))
 
 
 def _visible(root: svg.Element, shapes: List[Shape], poses: Poses, canvas: tuple) -> bool:

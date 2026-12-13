@@ -63,9 +63,10 @@ station answers when the token arrives. `timeline` turns a small spec into the C
 | `fade` | Fade in and out, and the stroke of each reaction (at least 1/3 s) | 0.35 s |
 | `still_at` | The station where the still pose (reduced motion) shows the token | the first |
 | `stations` | 2 to 6 stops: `id`, `x`, `y` (scene px, the token's anchor), `dwell` (s), `react` | |
-| `react` | `pulse` (scale up and back), `bob` (up 4 px and back), `appear` (fade in, stay until the end), `none`; or a part reaction `turn`, `lift`, `press` ([moving a part](#moving-a-part-turn-lift-press)) | `pulse` |
+| `react` | `pulse` (scale up and back), `bob` (up 4 px and back), `appear` (fade in, stay until the end), `none`; or a part reaction `turn`, `lift`, `press`, `swing`, `sweep`, `flip` ([moving a part](#moving-a-part)) | `pulse` |
 | `parts` | Part reactions at given times instead of arrivals: `id`, `at` (s), `react` and its parameters | none |
 | `loop` | `false` plays the plan once and holds its end pose ([one-shot](#one-shot-state-changes)) | `true` |
+| `ambient` | Parts that move all the time, each on its own period ([ambient motion](#ambient-motion)) | none |
 
 What it computes:
 
@@ -102,7 +103,7 @@ It writes everything between `/* timeline:<name> begin */` and `/* timeline:<nam
 - An `appear` reaction fits a lamp that lights, a sign that shows, a tick that lands: draw the "after" layer over the
   "before" layer and give the after layer the class.
 
-### Moving a part: turn, lift, press
+### Moving a part
 
 `pulse`, `bob` and `appear` move the whole station group. A part reaction moves one part of the station: put
 `class="<name>-at-<id>-part"` on a `<g>` around that part, inside the placement and with no transform of its own
@@ -115,17 +116,26 @@ the coordinates its drawing uses.
 | `turn` | `angle` (degrees, not 0, at most 360 either way), `origin` `[x, y]` (the pivot, required) | `translate(x, y) rotate(angle) translate(-x, -y)` |
 | `lift` | `dx`, `dy` (px; at least one not 0; negative `dy` is up) | `translate(dx, dy)` |
 | `press` | `depth` (px down, > 0) | `translateY(depth)` |
-| all three | `delay` (s after the arrival, default 0), `move` (s of the stroke out, default the fade), `back` (s of the stroke back, default `move`), `hold` (s in the pose), `mark` (`true`/`false`) | |
+| `swing` | `angle` (degrees, not 0, at most 180 either way), `origin` `[x, y]` (required), `count` (swings, 1 to 12, default 2) | rocks to `+angle`, `-angle`, ... `count` times, then back to rest |
+| `sweep` | `dx`, `dy` (px; at least one not 0), `count` (as for swing) | slides to `+(dx, dy)`, `-(dx, dy)`, ... `count` times, then back to rest |
+| `flip` | `origin` `[x, y]` (required; the part mirrors about the vertical line through x) | `translate(x, y) scale(-1, 1) translate(-x, -y)` |
+| all | `delay` (s after the arrival, default 0), `move` (s of each stroke, default the fade), `back` (s of the stroke back, default `move`), `hold` (s in the pose), `mark` (`true`/`false`) | |
 
 - **Timing.** The move starts at arrival + `delay`, reaches the pose after `move`, holds it `hold` seconds and
   returns in `back`. `turn` and `lift` hold by default until the return lands exactly at the loop's end; `press`
   holds 0 s (a quick down and up). `move` and `back` are at least 1/3 s (3 Hz) and every stroke is eased; a return
   that would end after the loop is refused, so 0% and 100% are the rest pose and the loop has no seam.
+- **Swing and sweep** make `count` strokes to alternate sides and one stroke back to rest, each `move` seconds
+  (at least 1/3 s, eased): a bell that rings, a lens that scans. They end at rest by themselves, so `hold` and `back`
+  are refused.
 - **Mark.** `"mark": true` also animates `class="<name>-at-<id>-mark"`: it fades in (over the fade) when the move
   lands and stays until the timeline's `end`, then fades out with the token. Draw the stamped seal, the lit sign or
   the dropped pin there; it may sit inside the token's wrapper.
 - **Still pose.** The rule's own transform is the reacted pose, so reduced motion and a screenshot without
-  animation show the arm lifted, the needle turned, the stamp down, and the mark shown.
+  animation show the arm lifted, the needle turned, the stamp down, the sign flipped, and the mark shown. A swing or
+  sweep has no single reacted pose (a bell frozen at +10 degrees reads as crooked, not as ringing), so its still is
+  the rest pose **with its mark shown**: draw the sound lines, the scan beam or the tick as the mark, and the still
+  tells the story. Without a mark, a swing's still is just the part at rest.
 - **Rest pose.** The drawing is the rest pose. When the drawing shows the reacted pose, wrap it in a group that
   undoes the move (`<g transform="rotate(-180 48 40)">` inside the part group for a needle turned by 180 degrees).
 - **Budget.** Each part reaction is one `@keyframes`, a mark one more; with the travel and the other reactions
@@ -135,6 +145,28 @@ the coordinates its drawing uses.
 {"id": "gate", "x": 460, "y": 262, "dwell": 2.2, "react": "turn", "angle": -82, "origin": [28, 80],
  "delay": 0.33, "move": 1.4, "hold": 2.1, "back": 1.3}
 ```
+
+**A turn through several poses.** `angles` instead of `angle` lists the poses in order (1 to 8, degrees from rest,
+the first not 0, none the same as the one before); `move` is one number for every step or a list of one per angle. A
+vault dial that spins to 150, back past zero to -60, and settles at 0:
+
+```json
+{"id": "vault", "x": 910, "y": 262, "dwell": 2.4, "react": "turn", "angles": [150, -60, 0], "origin": [42, 53],
+ "delay": 0.2, "move": [1.0, 0.8, 0.7]}
+```
+
+The still pose is the last angle (here 0: the dial set). Angles that end at 0 are back at rest by themselves, so
+`hold` and `back` are refused; angles that end elsewhere hold and return as a single turn does.
+
+**A bell that rings** (a `parts` row at a given time, with the sound lines as its mark):
+
+```json
+{"id": "bell", "at": 6.8, "react": "swing", "angle": 10, "origin": [40, 22], "count": 4, "move": 0.4, "mark": true}
+```
+
+**A sign arm that turns on its post** to point the way: `flip` mirrors it about its post. Draw the arm pointing the
+new way and wrap it in a mirror inside the part group (`<g transform="matrix(-1 0 0 1 96 0)">` for a post at x = 48),
+so the rest pose points the old way and the reacted pose the new way.
 
 `look` counts these reactions as part of the plan; motion written by hand beside the plan still makes
 `motion_evidence` "not run".
@@ -149,7 +181,8 @@ turns on. It takes `parts` instead of `stations` (a travelling token always loop
  "parts": [{"id": "lock", "at": 0.8, "react": "lift", "dy": 3, "move": 0.6}]}
 ```
 
-- `turn` and `lift` move once and stay; `hold` and `back` are refused. `press` goes down and up once.
+- `turn`, `lift` and `flip` move once and stay (a turn with `angles` stays at its last angle); `hold` and `back`
+  are refused. `press` goes down and up once; `swing` and `sweep` rock `count` times and rest.
 - A mark appears when the move lands and stays to the end.
 - The still pose (reduced motion, no animation) is the end pose: turned, lifted, a press back up, the mark shown.
 - `duration` (2 to 60 s) is the length of the play; every move must land within it.
@@ -157,6 +190,49 @@ turns on. It takes `parts` instead of `stations` (a travelling token always loop
 
 `timeline --json` prints `loop`; the text summary says `once`. `look --timeline` samples the plan's stops and
 midpoints up to its end pose and reports `timeline plan (one-shot)` with no loop measure.
+
+### Ambient motion
+
+Some parts move all the time, whatever the token does: a gear turning, an hourglass running, a fan. Give each an
+`ambient` row and put `class="<name>-ambient-<id>"` on a `<g>` around the part, inside the placement and with no
+transform of its own (`timeline --into` refuses a missing class or one on a placed group). Poses are in the part's
+own px, as for part reactions.
+
+```json
+"ambient": [
+  {"id": "gear", "kind": "turn", "period": 4.5, "origin": [48, 40]},
+  {"id": "glass", "kind": "sequence", "period": 8, "origin": [48, 44], "still": 1.4, "poses": [
+    {"t": 0}, {"t": 2.8}, {"t": 4, "rotate": 180}, {"t": 6.8, "rotate": 180}, {"t": 8, "rotate": 360}]}
+]
+```
+
+| `kind` | Parameters | Motion |
+|---|---|---|
+| `turn` | `origin` (required), `angle` (default 360) | `angle` ±360: one whole turn per period, linear (the only linear motion). Otherwise back and forth: rest, `angle`, rest, eased, starting at `at` (default 0), each stroke `move` s (default half the period) |
+| `sweep` | `dx`, `dy`, `count` (default 2), `move` (default period / (count + 1)), `at` (default 0) | slides `+d`, `-d`, ... `count` times from `at`, back to rest, then rests until the period ends |
+| `swing` | `origin`, `angle` (not 0, at most 180), `count`, `move`, `at` | as sweep, turning `±angle` about the origin |
+| `sequence` | `poses` (2 to 16), `origin` (default `[0, 0]`) | each pose `{t, rotate, scale, dx, dy, opacity, origin}`: `t` rises from 0 to the period; `scale` is a number or `[x, y]`, about the pose's `origin` (default the row's); `opacity` 0 to 1 |
+| all | `id`, `kind`, `period` (s), `still` (s into the period, default 0) | |
+
+- **Period.** Each loop runs on its own `period`, which must divide the timeline `duration` a whole number of times (a
+  4.5 s gear in a 9 s story); otherwise `timeline` refuses it (exit 4) and names the period. So the whole view
+  repeats exactly once per story loop, with no seam.
+- **Rate and easing.** Every stroke takes at least 1/3 s (whole turns: each quarter turn), or the row is refused.
+  Strokes are eased; only whole turns are linear.
+- **A sequence closes.** Its last pose equals its first, apart from whole turns of `rotate`, or it is refused.
+  Express a part that changes shape (sand that drains) with `scale` about the edge it shrinks towards; the origin
+  may move between poses while the part is flat or full, as the hourglass's sand does at its turn-over.
+- **Still pose.** Reduced motion, and a screenshot without animation, show the pose at `still` seconds into the
+  period, each number interpolated linearly between the poses around it: an hourglass with sand in both bulbs
+  (`"still": 1.4`) says "running" better than a full top bulb.
+- **Few moving things.** Ambient loops count towards the 2 to 3 moving things at once. Spend them on parts whose motion
+  says something (the gear says "working"); everything else stays still, and a station's reaction is better tied to
+  the token's arrival.
+- **Budget.** Each ambient row is one `@keyframes` and shares the 12 blocks with the travel and the reactions.
+- `ambient` works with `stations`, with `parts`, or alone (a looping plan with no token); a one-shot plan
+  (`"loop": false`) refuses it.
+
+`look --timeline` samples each ambient loop on its own period, every lap, at each stop and midpoint.
 
 ### Caption reading time
 
@@ -195,7 +271,7 @@ those. Keep caption reveals on the generated timeline clock. Packs can disable t
 - Two stops at the same time with different values make a jump: `timeline` refuses that, and `lint` reports it as a
   stroke faster than 3 Hz.
 - Give every endless motion in a view (a wheel turning) a period that divides the story loop (a 4.5 s turn in a 9 s
-  story), so the whole picture repeats exactly once per loop.
+  story), so the whole picture repeats exactly once per loop: an `ambient` row checks it for you.
 - Check the seam with captures at `--at 0` and `--at <duration>`: they must be the same picture. One just before
   the end (`<duration minus 0.05>`) shows how close the last frame comes.
 

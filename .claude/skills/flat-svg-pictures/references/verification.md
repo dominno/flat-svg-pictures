@@ -55,8 +55,11 @@ For motion, the supplied timeline's generated block must occur unchanged in the 
 then samples keyframe stop times and interval midpoints, applying generated opacity and wrapper transforms to subject
 geometry. The report lists sample count and blank times. This checks planned poses, not every rendered browser frame;
 CSS easing, transform origins, stroke reveals and full browser layout remain the frame rung's job. Part reactions
-(`turn`, `lift`, `press` and their marks) are part of the plan, and their poses are exact in px because the generator
-writes the pivot into the transform. Additional animations outside the plan, inline animations, or an animated view
+(`turn`, `lift`, `press`, `swing`, `sweep`, `flip` and their marks) and ambient loops are part of the plan, and their
+poses are exact in px because the generator writes the pivot into the transform. An ambient loop is sampled on its own
+period, every lap of it within the story loop. Between two stops whose transforms list the same functions, look
+interpolates each number as a browser does (a turn passes through its angles); other pairs interpolate their
+matrices. Additional animations outside the plan, inline animations, or an animated view
 without a plan fail `motion_evidence` as "not run". Drawing-only plans are one-shot sequences and have no loop
 measurement. A one-shot plan (`"loop": false`) is sampled up to its end pose, which the forwards fill holds; it reports
 `timeline plan (one-shot)`, `end_time`, and no loop measure. A static SVG needs no plan and checks its single pose.

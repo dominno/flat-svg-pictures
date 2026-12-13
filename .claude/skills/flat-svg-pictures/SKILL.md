@@ -93,8 +93,10 @@ itself. [Animation](references/animation.md)
 
 1. Write a timeline spec: the token that travels, the stations it visits (x, y on the floor line, dwell seconds),
    and how each station reacts when it arrives: `pulse`, `bob`, `appear`, `none`, or a part of the station that
-   moves (`turn` a needle or an arm about a pivot, `lift` a part, `press` a stamp and leave its `mark`). A state
-   change that plays once and holds (a lock closing) is a one-shot spec with `"loop": false`.
+   moves (`turn` a needle or an arm about a pivot, also through several `angles`; `lift`; `press` a stamp and leave
+   its `mark`; `swing` a bell; `sweep` a lens; `flip` a board). Parts that move all the time go in `ambient` with a
+   period that divides the loop. A state change that plays once and holds (a lock closing) is a one-shot spec with
+   `"loop": false`. Hand-written motion beside a timeline leaves look's motion evidence "not run".
 2. Put the markers `/* timeline:<name> begin */` and `/* timeline:<name> end */` in the view's `<style>`, then
    `fsp timeline <spec.json> --into <view.svg>`. It computes arrival times from the distances, writes eased keyframes
    in scene px for the token's unscaled wrapper (`class="<name>-token"`), one reaction per station

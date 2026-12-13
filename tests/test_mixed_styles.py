@@ -126,3 +126,17 @@ def test_reciprocal_palette_swaps_are_current_and_preserve_every_nonpaint_byte()
         assert hashlib.sha256(geometry.encode()).hexdigest() == record['geometry_sha256']
         tokens = {name: values.get(value, value) for name, value in original.items()}
         assert lint.check_files({record['output']: actual}, tokens, stylepacks.load(record['source_style'])) == []
+
+
+SWAPS = ROOT / 'examples/styles/swaps'
+
+
+@pytest.mark.parametrize('name', sorted(path.name for path in SWAPS.glob('*-with-flat.svg')))
+def test_swaps_into_the_flat_palette_use_only_the_current_default_tokens(name):
+    """A swap drawn with the default flat tokens follows them when the palette changes: no retired colour stays."""
+    import re
+
+    tokens = colors.parse_tokens((SKILL / 'assets/tokens.css').read_text(), 'css')
+    palette = {value.lower() for value in tokens.values()}
+    used = {value.lower() for value in re.findall(r'#[0-9a-fA-F]{6}(?![0-9a-fA-F])', (SWAPS / name).read_text())}
+    assert sorted(used - palette) == []
