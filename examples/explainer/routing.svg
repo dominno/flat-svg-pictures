@@ -5,10 +5,6 @@
 .captions .title { font: 700 20px system-ui, -apple-system, "Segoe UI", sans-serif }
 .routing-turn { transform-box: fill-box; transform-origin: 27.27% 50%; animation: routing-turn 10s ease-in-out infinite }
 @keyframes routing-turn { 0% { transform: scaleX(-1) } 16% { transform: scaleX(-1) } 22% { transform: scaleX(1) } 94% { transform: scaleX(1) } 100% { transform: scaleX(-1) } }
-.routing-needle { transform-box: view-box; transform-origin: 48px 40px; animation: routing-needle 10s ease-in-out infinite }
-@keyframes routing-needle { 0% { transform: rotate(-180deg) } 49% { transform: rotate(-180deg) } 64% { transform: rotate(0deg) } 94% { transform: rotate(0deg) } 100% { transform: rotate(-180deg) } }
-.routing-warn { animation: routing-warn 10s ease-in-out infinite }
-@keyframes routing-warn { 0% { opacity: 0 } 64% { opacity: 0 } 68% { opacity: 1 } 92% { opacity: 1 } 96% { opacity: 0 } 100% { opacity: 0 } }
 .routing-swing { transform-box: view-box; transform-origin: 40px 22px; animation: routing-swing 10s ease-in-out infinite }
 @keyframes routing-swing { 0% { transform: rotate(0deg) } 68% { transform: rotate(0deg) } 72% { transform: rotate(10deg) } 76% { transform: rotate(-10deg) } 80% { transform: rotate(10deg) } 84% { transform: rotate(-10deg) } 88% { transform: rotate(0deg) } 100% { transform: rotate(0deg) } }
 .routing-ring { animation: routing-ring 10s ease-in-out infinite }
@@ -20,7 +16,11 @@
 @keyframes routing-travel { 0% { transform: translate(200px, 228px); opacity: 0 } 4% { transform: translate(200px, 228px); opacity: 0 } 7.5% { transform: translate(200px, 228px); opacity: 1 } 12% { transform: translate(200px, 228px); opacity: 1 } 16.047% { transform: translate(262px, 228px); opacity: 1 } 30.047% { transform: translate(262px, 228px); opacity: 1 } 49% { transform: translate(552px, 213px); opacity: 1 } 91.5% { transform: translate(552px, 213px); opacity: 1 } 95% { transform: translate(552px, 213px); opacity: 0 } 100% { transform: translate(200px, 228px); opacity: 0 } }
 .routing-at-send { transform-box: fill-box; transform-origin: 50% 100%; animation: routing-at-send 10s ease-in-out infinite }
 @keyframes routing-at-send { 0% { transform: translateY(0) } 4% { transform: translateY(0) } 7.5% { transform: translateY(-4px) } 11% { transform: translateY(0) } 100% { transform: translateY(0) } }
-@media (prefers-reduced-motion: reduce) { .routing-token, .routing-at-send { animation: none !important } }
+.routing-at-store-part { transform-box: view-box; transform-origin: 0 0; transform: translate(48px, 40px) rotate(180deg) translate(-48px, -40px); animation: routing-at-store-part 10s ease-in-out infinite }
+@keyframes routing-at-store-part { 0% { transform: translate(48px, 40px) rotate(0deg) translate(-48px, -40px) } 49% { transform: translate(48px, 40px) rotate(0deg) translate(-48px, -40px) } 64% { transform: translate(48px, 40px) rotate(180deg) translate(-48px, -40px) } 94% { transform: translate(48px, 40px) rotate(180deg) translate(-48px, -40px) } 100% { transform: translate(48px, 40px) rotate(0deg) translate(-48px, -40px) } }
+.routing-at-store-mark { animation: routing-at-store-mark 10s ease-in-out infinite }
+@keyframes routing-at-store-mark { 0% { opacity: 0 } 64% { opacity: 0 } 67.5% { opacity: 1 } 95% { opacity: 1 } 98.5% { opacity: 0 } 100% { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .routing-token, .routing-at-send, .routing-at-store-part, .routing-at-store-mark { animation: none !important } }
 /* timeline:routing end */
   </style>
   <g class="zone">
@@ -38,8 +38,8 @@
 <g class="shadow"><ellipse cx="48" cy="88" rx="27" ry="3" fill="#1d243029"/></g>
   <g class="body">
     <rect x="16" y="51" width="14" height="6" rx="3" fill="#6d7c91"/>
-    <rect x="24" y="76" width="48" height="12" rx="6" fill="#2f3440"/>
-    <circle cx="31" cy="82" r="3.5" fill="#4a505e"/><circle cx="43.7" cy="82" r="3.5" fill="#4a505e"/><circle cx="52.3" cy="82" r="3.5" fill="#4a505e"/><circle cx="65" cy="82" r="3.5" fill="#4a505e"/>
+    <rect x="24" y="76" width="48" height="12" rx="6" fill="#26282d"/>
+    <circle cx="31" cy="82" r="3.5" fill="#46464a"/><circle cx="43.7" cy="82" r="3.5" fill="#46464a"/><circle cx="52.3" cy="82" r="3.5" fill="#46464a"/><circle cx="65" cy="82" r="3.5" fill="#46464a"/>
     <rect x="28" y="46" width="40" height="32" rx="6" fill="#2b8581"/>
     <rect x="28" y="46" width="40" height="29" rx="6" fill="#3fa7a3"/>
     <rect x="32" y="49" width="32" height="3" rx="1.5" fill="#79cbc7"/>
@@ -65,7 +65,7 @@
     <rect x="48" y="12" width="4" height="69" rx="2" fill="#6d7c91"/>
     <rect x="36" y="80" width="24" height="8" rx="4" fill="#343c4b"/>
     <rect x="36" y="80" width="24" height="6" rx="3" fill="#4a5568"/>
-    <rect x="39" y="81.5" width="18" height="2" rx="1" fill="#6d788c"/>
+    <rect x="39" y="81.5" width="18" height="2" rx="1" fill="#676c76"/>
     <circle cx="48" cy="12" r="5" fill="#343c4b"/>
     <circle cx="48" cy="11" r="5" fill="#4a5568"/>
     <path d="M59 41 L23 41 L15.6 47.1 Q14 48.5 15.6 49.9 L23 56 L59 56 Q62 56 62 53 L62 44 Q62 41 59 41Z" fill="#a67a45"/>
@@ -120,18 +120,18 @@
     <rect x="48" y="58" width="4" height="23" rx="2" fill="#6d7c91"/>
     <rect x="30" y="80" width="36" height="8" rx="4" fill="#343c4b"/>
     <rect x="30" y="80" width="36" height="6" rx="3" fill="#4a5568"/>
-    <rect x="33" y="81.5" width="30" height="2" rx="1" fill="#6d788c"/>
+    <rect x="33" y="81.5" width="30" height="2" rx="1" fill="#676c76"/>
     <circle cx="48" cy="42" r="27" fill="#343c4b"/>
     <circle cx="48" cy="40" r="27" fill="#4a5568"/>
-    <rect x="38" y="15.5" width="20" height="3" rx="1.5" fill="#6d788c"/>
+    <rect x="38" y="15.5" width="20" height="3" rx="1.5" fill="#676c76"/>
     <circle cx="48" cy="40" r="21" fill="#c9cfd8"/>
     <circle cx="48" cy="39" r="20" fill="#eef0f3"/>
     <rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(-120 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(-80 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(-40 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(0 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(40 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(80 48 40)"/><rect x="46.5" y="21" width="3" height="7" rx="1.5" fill="#343c4b" transform="rotate(120 48 40)"/>
-    <g class="routing-needle"><rect x="46" y="21" width="4" height="25" rx="2" fill="#6e4f9d" transform="rotate(105 48 40)"/><rect x="46" y="21" width="4" height="22" rx="2" fill="#8e6bbf" transform="rotate(105 48 40)"/></g>
+    <g class="routing-at-store-part"><g transform="rotate(-180 48 40)"><rect x="46" y="21" width="4" height="25" rx="2" fill="#6e4f9d" transform="rotate(105 48 40)"/><rect x="46" y="21" width="4" height="22" rx="2" fill="#8e6bbf" transform="rotate(105 48 40)"/></g></g>
     <circle cx="48" cy="40" r="4.5" fill="#343c4b"/>
     <circle cx="48" cy="40" r="1.8" fill="#b69ce0"/>
   </g>
-<g class="routing-warn"><g class="sign" data-sign="warning" transform="translate(76 4)"><path d="M8 0.5 L15.6 15 L0.4 15 Z" fill="#f2b233"/><path d="M8 5.5 L8 10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="8" cy="12.6" r="1.1" fill="#ffffff"/></g></g>
+<g class="routing-at-store-mark"><g class="sign" data-sign="warning" transform="translate(76 4)"><path d="M8 0.5 L15.6 15 L0.4 15 Z" fill="#f2b233"/><path d="M8 5.5 L8 10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="8" cy="12.6" r="1.1" fill="#ffffff"/></g></g>
     </g>
   </g>
   <g id="bell" data-class="machine" data-s="1.5" transform="translate(870 228) scale(1.5)">
@@ -142,13 +142,13 @@
     <rect x="72" y="18" width="4" height="63" rx="2" fill="#343c4b"/>
     <rect x="56" y="80" width="32" height="8" rx="4" fill="#343c4b"/>
     <rect x="56" y="80" width="32" height="6" rx="3" fill="#4a5568"/>
-    <rect x="59" y="81.5" width="26" height="2" rx="1" fill="#6d788c"/>
+    <rect x="59" y="81.5" width="26" height="2" rx="1" fill="#676c76"/>
     <rect x="28" y="18" width="48" height="7" rx="3.5" fill="#343c4b"/>
     <rect x="28" y="18" width="48" height="5" rx="2.5" fill="#4a5568"/>
     <path d="M68 25 L56 25 L68 37Z" fill="#343c4b"/>
     <g class="routing-swing">
       <rect x="37" y="23" width="6" height="9" rx="3" fill="#8c9bb0"/>
-      <circle cx="40" cy="64" r="4.5" fill="#2f3440"/>
+      <circle cx="40" cy="64" r="4.5" fill="#26282d"/>
       <path d="M34 30 C26 30 25 36 25 44 L25 51 C25 55 20 57 20 60 L60 60 C60 57 55 55 55 51 L55 44 C55 36 54 30 46 30Z" fill="#6e4f9d"/>
       <path d="M34 29 C26 29 25 35 25 43 L25 49 C25 53 20 55 20 58 L60 58 C60 55 55 53 55 49 L55 43 C55 35 54 29 46 29Z" fill="#8e6bbf"/>
       <rect x="33" y="32" width="10" height="3" rx="1.5" fill="#b69ce0"/>
@@ -156,16 +156,16 @@
       <rect x="19" y="56" width="42" height="4" rx="2" fill="#8e6bbf"/>
     </g>
     <g class="routing-ring">
-      <rect x="6" y="37" width="8" height="3" rx="1.5" fill="#6d788c" transform="rotate(-25 10 38.5)"/>
-      <rect x="4" y="46" width="9" height="3" rx="1.5" fill="#6d788c"/>
-      <rect x="6" y="55" width="8" height="3" rx="1.5" fill="#6d788c" transform="rotate(25 10 56.5)"/>
+      <rect x="6" y="37" width="8" height="3" rx="1.5" fill="#676c76" transform="rotate(-25 10 38.5)"/>
+      <rect x="4" y="46" width="9" height="3" rx="1.5" fill="#676c76"/>
+      <rect x="6" y="55" width="8" height="3" rx="1.5" fill="#676c76" transform="rotate(25 10 56.5)"/>
     </g>
   </g>
     </g>
   </g>
   <g class="belt">
-    <rect x="160" y="228" width="326" height="9" rx="4.5" fill="#1f232b"/>
-    <rect x="160" y="228" width="326" height="7" rx="3.5" fill="#2f3440"/>
+    <rect x="160" y="228" width="326" height="9" rx="4.5" fill="#151519"/>
+    <rect x="160" y="228" width="326" height="7" rx="3.5" fill="#26282d"/>
   </g>
   <g class="routing-token">
     <g id="crate" data-class="item" data-s="1" transform="translate(-32 -56)">

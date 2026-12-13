@@ -32,7 +32,8 @@ The agent starts it when a request matches its description, or you invoke it by 
   [pitfalls](.claude/skills/flat-svg-pictures/references/pitfalls.md),
   [pictures of a system](.claude/skills/flat-svg-pictures/references/infographics.md) (a metaphor dictionary for
   software and processes, one vocabulary across a set of views, story motion, budgets, keeping a set up to date).
-- **An example catalogue** of 24 objects with their states ([sheet](examples/catalogue/index.html)) and five
+- **A starter catalogue** of 24 objects with their states, shipped inside the skill and copied into a project by
+  `fsp catalogue add` ([sheet](examples/catalogue/index.html)) and five
   animated explainers ([examples](examples/README.md)).
 - **A helper** with one command per step ([commands](.claude/skills/flat-svg-pictures/references/commands.md)):
 
@@ -42,7 +43,9 @@ The agent starts it when a request matches its description, or you invoke it by 
   | `new-object` | writes the starting file of one catalogue object (canvas, floor line, origin, states table) |
   | `lint` | style, motion and object rules: token colours, no outlines, radius by size, flat elements, text in captions, reduced motion, at most 3 Hz, keyframe budget, states |
   | `scale-check` | one scale per class in a view |
-  | `timeline` | a story timeline spec becomes CSS: arrival times, a travelling token, station reactions, a seamless loop |
+  | `timeline` | a story timeline spec becomes CSS: arrival times, a travelling token, station reactions (pulse, bob, appear, turn, lift, press), a seamless loop or a one-shot change |
+  | `catalogue` | lists the 24 starter objects shipped with the skill and copies chosen ones into a project, recoloured to its tokens |
+  | `palette` | reports material colours, tones and sign hues of a token file that sit too close to tell apart |
   | `sheet` | an HTML contact sheet at 1x and 2x |
   | `digest` | a sha256 manifest: CURRENT, STALE, CHANGED or MISSING |
   | `capture` | a PNG at any moment of the animation (optional Playwright with Chromium; "not run" without it) |

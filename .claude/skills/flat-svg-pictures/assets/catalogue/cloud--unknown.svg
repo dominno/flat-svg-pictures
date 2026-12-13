@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="cloud" data-state="unknown" data-floor="88" data-origin="48">
+  <title>Cloud</title>
+  <desc>A hosted service: a cloud resting on a short post.</desc>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="20" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="45" y="60" width="6" height="20" rx="3" fill="#8c9bb0"/>
+    <rect x="48" y="60" width="3" height="20" rx="1.5" fill="#6d7c91"/>
+    <rect x="34" y="80" width="28" height="8" rx="4" fill="#343c4b"/>
+    <rect x="34" y="80" width="28" height="6" rx="3" fill="#4a5568"/>
+    <rect x="38" y="81" width="20" height="2" rx="1" fill="#676c76"/>
+    <circle cx="27" cy="58" r="10" fill="#6d7c91"/>
+    <circle cx="40" cy="49" r="12" fill="#6d7c91"/>
+    <circle cx="57" cy="44" r="15" fill="#6d7c91"/>
+    <circle cx="71" cy="57" r="11" fill="#6d7c91"/>
+    <rect x="27" y="52" width="44" height="16" rx="4" fill="#6d7c91"/>
+    <circle cx="27" cy="55" r="10" fill="#8c9bb0"/>
+    <circle cx="40" cy="46" r="12" fill="#8c9bb0"/>
+    <circle cx="57" cy="41" r="15" fill="#8c9bb0"/>
+    <circle cx="71" cy="54" r="11" fill="#8c9bb0"/>
+    <rect x="27" y="49" width="44" height="16" rx="4" fill="#8c9bb0"/>
+    <rect x="51" y="29" width="12" height="3" rx="1.5" fill="#b7c3d3"/>
+    <rect x="35" y="37" width="8" height="3" rx="1.5" fill="#b7c3d3"/>
+    <path fill="#b7c3d3" d="M28 50 L28 54 L32 50 L28 50Z"/><path fill="#b7c3d3" d="M28 58 L28 62 L28 62 L40 50 L36 50Z"/><path fill="#b7c3d3" d="M32 62 L36 62 L48 50 L44 50Z"/><path fill="#b7c3d3" d="M40 62 L44 62 L56 50 L52 50Z"/><path fill="#b7c3d3" d="M48 62 L52 62 L64 50 L60 50Z"/><path fill="#b7c3d3" d="M56 62 L60 62 L70 52 L70 50 L68 50Z"/><path fill="#b7c3d3" d="M70 56 L64 62 L68 62 L70 60Z"/>
+  </g>
+  <g class="sign" data-sign="unknown" transform="translate(76 4)">
+    <circle cx="8" cy="8" r="8" fill="#8a8f98"/><path d="M5.6 6.2 C5.6 3.4 10.4 3.4 10.4 6.2 C10.4 8 8 8.2 8 9.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="8" cy="12.6" r="1.2" fill="#ffffff"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "name": "glyph",
+  "duration": 2,
+  "loop": false,
+  "parts": [
+    {"id": "lock", "at": 0.8, "react": "lift", "dy": 3, "move": 0.6}
+  ]
+}

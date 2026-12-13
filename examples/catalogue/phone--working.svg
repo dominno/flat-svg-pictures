@@ -6,9 +6,9 @@
   <g class="body">
     <rect x="24" y="80" width="48" height="8" rx="4" fill="#6d7c91"/>
     <rect x="24" y="80" width="48" height="6" rx="3" fill="#8c9bb0"/>
-    <rect x="34" y="12" width="28" height="66" rx="4" fill="#1f232b"/>
-    <rect x="34" y="12" width="28" height="63" rx="4" fill="#2f3440"/>
-    <rect x="38" y="14" width="12" height="2" rx="1" fill="#4a505e"/>
+    <rect x="34" y="12" width="28" height="66" rx="4" fill="#151519"/>
+    <rect x="34" y="12" width="28" height="63" rx="4" fill="#26282d"/>
+    <rect x="38" y="14" width="12" height="2" rx="1" fill="#46464a"/>
     <rect x="37" y="19" width="22" height="52" rx="4" fill="#b7c3d3"/>
     <rect x="37" y="19" width="22" height="5" rx="2.5" fill="#8c9bb0"/>
     <g class="pulse"><circle cx="48" cy="46" r="9" fill="#8e6bbf"/><circle cx="48" cy="46" r="6" fill="#b69ce0"/><circle cx="48" cy="46" r="3" fill="#8e6bbf"/></g>

@@ -6,6 +6,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ## Unreleased
 
 ### Added
+- Starter catalogue shipped inside the skill (`assets/catalogue/`, 24 objects, 67 files) and `fsp catalogue list` /
+  `fsp catalogue add <name> ... --dir <dir> [--tokens <file>] [--force]`, which copies objects with their states and
+  recolours them by token name to a project's palette (refusing missing tokens, ambiguous values and overwrites).
+- `fsp palette <tokens> [--min N] [--json]`: material bases, touching tones and sign hues that sit too close.
+- Timeline part reactions `turn`, `lift` and `press` (with a `mark` that appears at the press) on a class the author
+  puts on the moving part, and one-shot timelines (`"loop": false`) for a state change that plays once and holds.
+- `look` measures the own motion of catalogue state files without a timeline (loop closes, no blank frame, rate).
 - Three named styles in the flat family, each with `STYLE.md`, `pack.json`, tokens, a proof picture, a second
   subject and a token swap: `toy-tycoon` (chunky bevelled toy bodies, output counted as blocks, coins and meter cells),
   `sticker` (two-tone die-cut stickers with a white margin, a hard drop and a fixed tilt) and `ui-glyph` (one-ink
@@ -31,6 +38,12 @@ and the project uses [Semantic Versioning](https://semver.org/).
 - Eleven named styles (the first set), each with `STYLE.md`, tokens and a proof picture in `examples/styles`: drafting, sketchnote,
   whiteboard, night-board, line-cutaway, transit-map, iso-diorama, pictogram, paper-cut, assembly-line, silkscreen.
 - `references/making-a-style.md`: the method for adding a new style.
+
+### Changed
+- Default tokens: `slate-light`, `rubber`, `rubber-light`, `rubber-shade` moved apart from `steel-shade` and
+  `slate-shade` (ΔE 1.96 → 9.23, 4.04 → 11.26); examples recoloured. `fsp palette` still lists two pairs that never
+  touch in a drawing, documented in `references/style.md`.
+- The `approval` explainer and the `ui-glyph` proof use the new reactions, so `look` measures their motion.
 
 ## 0.1.0 — 2026-12-10
 

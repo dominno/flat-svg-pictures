@@ -87,7 +87,15 @@ Name the tokens by what they are, not by where they are used:
 - **Translucent**: `shadow` and `veil` (an "off" cover), nothing else.
 - **Captions**: the text colours of the live text beside the picture.
 
-`<skill>/assets/tokens.css` is a neutral starter palette in this shape.
+`<skill>/assets/tokens.css` is a neutral starter palette in this shape. Check a palette with `palette <tokens.css>`
+([commands](commands.md#palette)): it lists material bases under 20 Delta E apart, tones of different materials under
+8 (they would trip `look`'s contrast where two parts touch) and material bases within 20 of a sign colour. On the
+starter palette it lists two pairs, kept on purpose:
+
+- `steel-light` and `paper-shade` (about 6): a paper sheet lies on its own shade and highlight, and the catalogue never
+  sets a steel highlight strip against a paper shade edge. Check `look` if your object does.
+- `steel` and `sign-unknown` (about 8): the unknown sign is a neutral grey with almost no hue; steel keeps its blue
+  cast, and the sign is always a glyph on a disc in the free room above the object, never a body colour.
 
 ## Signs
 

@@ -155,3 +155,55 @@ def test_a_rounded_corner_arc_and_the_arc_edge_cases():
     from flat_svg_pictures.core.errors import Refused
     with pytest.raises(Refused):
         path('M0 0 A5 5 0 2 1 10 0 Z')
+
+
+def obj(style, body=BOX):
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" '
+            'data-object="o" data-state="working"><title>t</title><style>{}</style>{}</svg>'.format(style, body))
+
+
+SPIN = ('.spin { transform-box: fill-box; transform-origin: center; animation: spin 6s linear infinite } '
+        '@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }')
+WAVE = ('.arm { transform-box: view-box; transform-origin: 40px 40px; animation: wave 1.6s ease-in-out infinite } '
+        '@keyframes wave { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(-30deg) } }')
+
+
+@pytest.mark.parametrize('style', [SPIN, WAVE])
+def test_an_object_state_with_its_own_loop_is_measured_without_a_timeline(style):
+    body = BOX + '<g class="spin arm"><rect x="30" y="30" width="20" height="10" rx="4" fill="#ffffff"/></g>'
+    result = look.measure(obj(style, body), PALETTE)
+    measures = values(result)
+    assert result.ok, result.motion
+    assert result.motion['source'].startswith('object loop')
+    assert measures['loop_difference'].value == 0 and result.motion['samples'] >= 3
+    assert result.motion['max_hz'] == pytest.approx(1 / (6 if style == SPIN else .8))
+
+
+def test_an_object_loop_with_a_seam_too_fast_or_blank_fails_with_numbers():
+    seam = obj('.a { animation: a 2s ease-in-out infinite } @keyframes a { 0% { opacity: 1 } 100% { opacity: .5 } }')
+    assert values(look.measure(seam, PALETTE))['loop_difference'].value == 1
+    fast = look.measure(obj('.a { animation: a .4s ease-in-out infinite } '
+                            '@keyframes a { 0%, 100% { opacity: 1 } 50% { opacity: .5 } }',
+                            '<g class="a">' + BOX + '</g>'), PALETTE)
+    assert not values(fast)['motion_evidence'].ok and fast.motion['max_hz'] == pytest.approx(5)
+    blank = look.measure(obj('.a { animation: a 2s ease-in-out infinite } '
+                             '@keyframes a { 0%, 100% { opacity: 1 } 50% { opacity: 0 } }',
+                             '<g class="a">' + BOX + '</g>'), PALETTE)
+    assert blank.motion['blank_times'] == [1.0] and not blank.ok
+
+
+def test_a_view_or_an_undefined_keyframe_without_a_plan_is_still_not_run():
+    result = measured(BOX, WAVE)
+    assert 'not run' in result.motion['source'] and not result.ok
+    missing = look.measure(obj('.a { animation: nowhere 2s ease-in-out infinite }'), PALETTE)
+    assert 'not run' in missing.motion['source'] and not missing.ok
+
+
+def test_an_object_loop_that_flips_with_scale_x_is_measured_and_unknown_motion_is_not_run():
+    flip = ('.f { transform-box: fill-box; transform-origin: center; animation: f 2s ease-in-out infinite } '
+            '@keyframes f { 0%, 100% { transform: scaleX(1) } 50% { transform: scaleX(-1) scaleY(1) } }')
+    result = look.measure(obj(flip, '<g class="f">' + BOX + '</g>'), PALETTE)
+    assert result.motion['source'].startswith('object loop') and values(result)['loop_difference'].value == 0
+    odd = flip.replace('scaleY(1)', 'perspective(9px)')
+    unknown = look.measure(obj(odd, '<g class="f">' + BOX + '</g>'), PALETTE)
+    assert 'not run' in unknown.motion['source'] and not unknown.ok

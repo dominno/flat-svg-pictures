@@ -48,6 +48,8 @@ def _operation(name: str, v: List[float]) -> Matrix:
                 v[0] if name == 'translateY' else v[1] if len(v) == 2 else 0)
     if name == 'scale' and 1 <= len(v) <= 2:
         return (v[0], 0, 0, v[-1], 0, 0)
+    if name in ('scaleX', 'scaleY') and len(v) == 1:
+        return (v[0], 0, 0, 1, 0, 0) if name == 'scaleX' else (1, 0, 0, v[0], 0, 0)
     if name == 'rotate' and len(v) in (1, 3):
         c, s = math.cos(math.radians(v[0])), math.sin(math.radians(v[0]))
         x, y = (v[1], v[2]) if len(v) == 3 else (0, 0)

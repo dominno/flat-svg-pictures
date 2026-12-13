@@ -43,3 +43,9 @@ DEFAULT_STATES = (
     ('blocked', False, 'prohibit', 'still, prohibit sign'),
     ('unknown', False, 'unknown', 'grey body on hatching, unknown sign'),
 )
+# Palette check (references/style.md, Tokens): material bases at least PALETTE_MIN Delta E (CIE76) apart, tones of
+# different materials that could touch at least PALETTE_TONE_MIN (the flat pack's look contrast), every material
+# base at least PALETTE_SIGN_MIN from each sign colour.
+PALETTE_MIN = 20.0
+PALETTE_TONE_MIN = 8.0
+PALETTE_SIGN_MIN = 20.0

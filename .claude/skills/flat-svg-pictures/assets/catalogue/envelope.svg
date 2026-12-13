@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" data-object="envelope" data-state="idle" data-floor="56" data-origin="32">
+  <title>Envelope</title>
+  <desc>A sealed envelope: a message or request in transit.</desc>
+  <metadata>{"states": {"idle": {"moves": false, "sign": "", "look": "still, kraft paper, flap closed with a seal"}}}</metadata>
+  <g class="shadow"><ellipse cx="32" cy="56" rx="23" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="8" y="22" width="48" height="32" rx="6" fill="#a67a45"/>
+    <rect x="8" y="22" width="48" height="29" rx="6" fill="#c99a62"/>
+    <path d="M12 23 H52 L35 37 Q32 39.5 29 37 Z" fill="#a67a45" transform="translate(0 2)"/>
+    <path d="M12 23 H52 L35 37 Q32 39.5 29 37 Z" fill="#e3bf8f"/>
+    <circle cx="32" cy="36" r="4" fill="#8e6bbf"/>
+  </g>
+</svg>

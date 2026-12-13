@@ -17,6 +17,41 @@ same, and the catalogue grows each time a picture needs something new.
    never borrows the object of a different concept.
 6. **Report** the objects you added or improved.
 
+## Starter catalogue
+
+The skill ships 24 objects with their states in `assets/catalogue`, drawn in the starter palette `assets/tokens.css`
+and chosen for pictures of software, processes and rules (the metaphors are in
+[pictures of a system](infographics.md#2-a-dictionary-of-metaphors)). Check it first, before the project's own
+catalogue grows: in the inventory, mark each object **use**, **improve** or **new** against both. For **use**, copy
+it into the project with `fsp catalogue add <name>... --dir <catalogue> --tokens <tokens>`, which recolours it by
+token name to the project's palette; **improve** starts from the copied files; **new** is drawn as below.
+`fsp catalogue list` shows each object's title, canvas and states. [Commands](commands.md#catalogue)
+
+| Object | Stands for | States beyond the base |
+|---|---|---|
+| `crate`, `envelope` | a unit of work, a message | |
+| `robot` | a worker | working (waves) |
+| `gear` | a running process | working (turns) |
+| `lamp` | the state of a thing | working (green), blocked |
+| `conveyor` | a queue | working (rollers turn), blocked |
+| `server` | a machine that runs a service | working, blocked, unknown |
+| `database` | a store of records | working, blocked |
+| `cloud` | a service on another host | working, unknown |
+| `laptop`, `phone` | a person's device | working, blocked |
+| `padlock` | a lock, an exclusive lease | open, blocked |
+| `key` | a secret, a credential | working (turns), unknown |
+| `vault` | a protected store | working (dial turns), blocked |
+| `barrier` | a check that can refuse | open, working (lifts) |
+| `stamp` | approval, a signed record | working (presses, the seal appears) |
+| `document` | evidence, a record | blocked, unknown |
+| `magnifier` | inspection, a test | working (sweeps), blocked |
+| `mailbox` | delivery, an outbox | working (flag rises), blocked |
+| `hourglass` | waiting, a timeout | working (sand runs, turns over), unknown |
+| `signpost` | a router, a choice of way | working (a board turns), unknown |
+| `gauge` | a limit, a budget | working, warning, blocked |
+| `shelf` | a cache, a store close at hand | working (a box slides in), unknown |
+| `bell` | an alert | working (rings), blocked |
+
 ## The object file
 
 One object is one base file `<name>.svg` plus one file per further state, `<name>--<state>.svg`:

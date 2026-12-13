@@ -63,7 +63,9 @@ station answers when the token arrives. `timeline` turns a small spec into the C
 | `fade` | Fade in and out, and the stroke of each reaction (at least 1/3 s) | 0.35 s |
 | `still_at` | The station where the still pose (reduced motion) shows the token | the first |
 | `stations` | 2 to 6 stops: `id`, `x`, `y` (scene px, the token's anchor), `dwell` (s), `react` | |
-| `react` | `pulse` (scale up and back), `bob` (up 4 px and back), `appear` (fade in, stay until the end), `none` | `pulse` |
+| `react` | `pulse` (scale up and back), `bob` (up 4 px and back), `appear` (fade in, stay until the end), `none`; or a part reaction `turn`, `lift`, `press` ([moving a part](#moving-a-part-turn-lift-press)) | `pulse` |
+| `parts` | Part reactions at given times instead of arrivals: `id`, `at` (s), `react` and its parameters | none |
+| `loop` | `false` plays the plan once and holds its end pose ([one-shot](#one-shot-state-changes)) | `true` |
 
 What it computes:
 
@@ -99,6 +101,62 @@ It writes everything between `/* timeline:<name> begin */` and `/* timeline:<nam
 - **The reaction class goes inside the placement**, on a group with no transform of its own.
 - An `appear` reaction fits a lamp that lights, a sign that shows, a tick that lands: draw the "after" layer over the
   "before" layer and give the after layer the class.
+
+### Moving a part: turn, lift, press
+
+`pulse`, `bob` and `appear` move the whole station group. A part reaction moves one part of the station: put
+`class="<name>-at-<id>-part"` on a `<g>` around that part, inside the placement and with no transform of its own
+(**lint: transform**; `timeline --into` refuses a missing part or one on a placed group before writing). The
+generated keyframes set `transform-box: view-box; transform-origin: 0 0`, so every pose is in the part's own px,
+the coordinates its drawing uses.
+
+| `react` | Parameters | Pose |
+|---|---|---|
+| `turn` | `angle` (degrees, not 0, at most 360 either way), `origin` `[x, y]` (the pivot, required) | `translate(x, y) rotate(angle) translate(-x, -y)` |
+| `lift` | `dx`, `dy` (px; at least one not 0; negative `dy` is up) | `translate(dx, dy)` |
+| `press` | `depth` (px down, > 0) | `translateY(depth)` |
+| all three | `delay` (s after the arrival, default 0), `move` (s of the stroke out, default the fade), `back` (s of the stroke back, default `move`), `hold` (s in the pose), `mark` (`true`/`false`) | |
+
+- **Timing.** The move starts at arrival + `delay`, reaches the pose after `move`, holds it `hold` seconds and
+  returns in `back`. `turn` and `lift` hold by default until the return lands exactly at the loop's end; `press`
+  holds 0 s (a quick down and up). `move` and `back` are at least 1/3 s (3 Hz) and every stroke is eased; a return
+  that would end after the loop is refused, so 0% and 100% are the rest pose and the loop has no seam.
+- **Mark.** `"mark": true` also animates `class="<name>-at-<id>-mark"`: it fades in (over the fade) when the move
+  lands and stays until the timeline's `end`, then fades out with the token. Draw the stamped seal, the lit sign or
+  the dropped pin there; it may sit inside the token's wrapper.
+- **Still pose.** The rule's own transform is the reacted pose, so reduced motion and a screenshot without
+  animation show the arm lifted, the needle turned, the stamp down, and the mark shown.
+- **Rest pose.** The drawing is the rest pose. When the drawing shows the reacted pose, wrap it in a group that
+  undoes the move (`<g transform="rotate(-180 48 40)">` inside the part group for a needle turned by 180 degrees).
+- **Budget.** Each part reaction is one `@keyframes`, a mark one more; with the travel and the other reactions
+  they share the 12 blocks, or the spec is refused.
+
+```json
+{"id": "gate", "x": 460, "y": 262, "dwell": 2.2, "react": "turn", "angle": -82, "origin": [28, 80],
+ "delay": 0.33, "move": 1.4, "hold": 2.1, "back": 1.3}
+```
+
+`look` counts these reactions as part of the plan; motion written by hand beside the plan still makes
+`motion_evidence` "not run".
+
+### One-shot state changes
+
+`"loop": false` plays a plan once and holds its end pose (`animation: ... 1 both`): a lock that closes, a lamp that
+turns on. It takes `parts` instead of `stations` (a travelling token always loops, so the two together are refused):
+
+```json
+{"name": "glyph", "duration": 2, "loop": false,
+ "parts": [{"id": "lock", "at": 0.8, "react": "lift", "dy": 3, "move": 0.6}]}
+```
+
+- `turn` and `lift` move once and stay; `hold` and `back` are refused. `press` goes down and up once.
+- A mark appears when the move lands and stays to the end.
+- The still pose (reduced motion, no animation) is the end pose: turned, lifted, a press back up, the mark shown.
+- `duration` (2 to 60 s) is the length of the play; every move must land within it.
+- `parts` also works in a looping plan, with or without stations: each row then returns like a station's part.
+
+`timeline --json` prints `loop`; the text summary says `once`. `look --timeline` samples the plan's stops and
+midpoints up to its end pose and reports `timeline plan (one-shot)` with no loop measure.
 
 ### Caption reading time
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="cloud" data-state="working" data-floor="88" data-origin="48">
+  <title>Cloud</title>
+  <desc>A hosted service: a cloud resting on a short post.</desc>
+  <style>.bob { animation: bob 2.4s ease-in-out infinite } @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-3px) } } @media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="20" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="45" y="60" width="6" height="20" rx="3" fill="#8c9bb0"/>
+    <rect x="48" y="60" width="3" height="20" rx="1.5" fill="#6d7c91"/>
+    <rect x="34" y="80" width="28" height="8" rx="4" fill="#343c4b"/>
+    <rect x="34" y="80" width="28" height="6" rx="3" fill="#4a5568"/>
+    <rect x="38" y="81" width="20" height="2" rx="1" fill="#676c76"/>
+    <g class="bob">
+    <circle cx="27" cy="58" r="10" fill="#6e4f9d"/>
+    <circle cx="40" cy="49" r="12" fill="#6e4f9d"/>
+    <circle cx="57" cy="44" r="15" fill="#6e4f9d"/>
+    <circle cx="71" cy="57" r="11" fill="#6e4f9d"/>
+    <rect x="27" y="52" width="44" height="16" rx="4" fill="#6e4f9d"/>
+    <circle cx="27" cy="55" r="10" fill="#8e6bbf"/>
+    <circle cx="40" cy="46" r="12" fill="#8e6bbf"/>
+    <circle cx="57" cy="41" r="15" fill="#8e6bbf"/>
+    <circle cx="71" cy="54" r="11" fill="#8e6bbf"/>
+    <rect x="27" y="49" width="44" height="16" rx="4" fill="#8e6bbf"/>
+    <rect x="51" y="29" width="12" height="3" rx="1.5" fill="#b69ce0"/>
+    <rect x="35" y="37" width="8" height="3" rx="1.5" fill="#b69ce0"/>
+    </g>
+  </g>
+</svg>

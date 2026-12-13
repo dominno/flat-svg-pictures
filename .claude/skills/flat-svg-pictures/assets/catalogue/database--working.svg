@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="database" data-state="working" data-floor="88" data-origin="48">
+  <title>Database</title>
+  <desc>A database drum: stacked discs standing on the floor.</desc>
+  <style>.sweep { animation: sweep 3.6s ease-in-out infinite } @keyframes sweep { 0% { transform: translateY(0); opacity: 0 } 12% { transform: translateY(0); opacity: 1 } 70% { transform: translateY(-40px); opacity: 1 } 82% { transform: translateY(-40px); opacity: 0 } 100% { transform: translateY(0); opacity: 0 } } @media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="28" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <path d="M24 22 V80 C24 83.87 34.74 87 48 87 C61.26 87 72 83.87 72 80 V22 Z" fill="#6d7c91"/>
+    <path d="M24 22 V77 C24 80.87 34.74 84 48 84 C61.26 84 72 80.87 72 77 V22 Z" fill="#8c9bb0"/>
+    <path d="M24 40 C24 43.87 34.74 47 48 47 C61.26 47 72 43.87 72 40 V43 C72 46.87 61.26 50 48 50 C34.74 50 24 46.87 24 43 Z" fill="#6d7c91"/>
+    <path d="M24 58 C24 61.87 34.74 65 48 65 C61.26 65 72 61.87 72 58 V61 C72 64.87 61.26 68 48 68 C34.74 68 24 64.87 24 61 Z" fill="#6d7c91"/>
+    <rect x="27" y="32" width="3" height="40" rx="1.5" fill="#b7c3d3"/>
+    <ellipse cx="48" cy="22" rx="24" ry="7" fill="#b7c3d3"/>
+    <ellipse cx="48" cy="22" rx="17" ry="4" fill="#8c9bb0"/>
+    <g class="sweep"><path d="M24 68 C24 71.87 34.74 75 48 75 C61.26 75 72 71.87 72 68 V71 C72 74.87 61.26 78 48 78 C34.74 78 24 74.87 24 71 Z" fill="#ffffff"/></g>
+  </g>
+</svg>

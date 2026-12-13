@@ -30,6 +30,7 @@ def run(args) -> int:
         output.emit('{}: arrives {:.2f} s ({:g}%), leaves {:.2f} s'.format(arrival.id, arrival.arrive,
                                                                           arrival.arrive_pct, arrival.leave))
     output.emit('timeline {}: {:g} s {}, {} travel stops{}'.format(
-        result.name, result.duration, 'loop' if result.arrivals else 'drawing', result.stops,
+        result.name, result.duration,
+        'once' if not result.loop else 'loop' if 'infinite' in result.css else 'drawing', result.stops,
         ', wrote ' + result.written if result.written else ''))
     return 0

@@ -8,10 +8,10 @@
     <rect x="48" y="40" width="3" height="42" rx="1.5" fill="#6d7c91"/>
     <rect x="32" y="78" width="32" height="10" rx="5" fill="#343c4b"/>
     <rect x="32" y="78" width="32" height="8" rx="4" fill="#4a5568"/>
-    <rect x="36" y="79.5" width="24" height="2" rx="1" fill="#6d788c"/>
+    <rect x="36" y="79.5" width="24" height="2" rx="1" fill="#676c76"/>
     <rect x="30" y="12" width="36" height="32" rx="6" fill="#343c4b"/>
     <rect x="30" y="12" width="36" height="29" rx="6" fill="#4a5568"/>
-    <rect x="34" y="15" width="28" height="3" rx="1.5" fill="#6d788c"/>
+    <rect x="34" y="15" width="28" height="3" rx="1.5" fill="#676c76"/>
     <g class="glow"><circle cx="48" cy="28" r="13" fill="#2e9e5b"/></g>
     <circle cx="48" cy="28" r="10" fill="#2e9e5b"/>
     <circle cx="44.5" cy="24.5" r="2.6" fill="#ffffff"/>

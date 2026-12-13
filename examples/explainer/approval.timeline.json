@@ -3,8 +3,11 @@
   "duration": 12,
   "still_at": "gate",
   "stations": [
-    {"id": "stamp", "x": 200, "y": 262, "dwell": 2.2, "react": "none"},
-    {"id": "gate", "x": 460, "y": 262, "dwell": 2.2, "react": "none"},
-    {"id": "vault", "x": 910, "y": 262, "dwell": 2.4, "react": "none"}
+    {"id": "stamp", "x": 200, "y": 262, "dwell": 2.2, "react": "press", "depth": 6.5, "delay": 0.5, "move": 0.6,
+     "hold": 0.3, "mark": true},
+    {"id": "gate", "x": 460, "y": 262, "dwell": 2.2, "react": "turn", "angle": -82, "origin": [28, 80],
+     "delay": 0.33, "move": 1.4, "hold": 2.1, "back": 1.3},
+    {"id": "vault", "x": 910, "y": 262, "dwell": 2.4, "react": "turn", "angle": 150, "origin": [42, 53],
+     "delay": 0.2, "move": 1.0, "hold": 0, "back": 1.0}
   ]
 }

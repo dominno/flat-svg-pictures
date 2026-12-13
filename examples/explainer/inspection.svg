@@ -11,8 +11,6 @@
 @keyframes hg-stream { 0%, 30% { opacity: 1 } 35%, 50% { opacity: 0 } 55%, 80% { opacity: 1 } 85%, 95% { opacity: 0 } 100% { opacity: 1 } }
 .inspect-sweep { animation: inspect-sweep 8s ease-in-out infinite }
 @keyframes inspect-sweep { 0%, 36.8% { transform: translateX(0) } 44.3% { transform: translateX(-8px) } 52.3% { transform: translateX(8px) } 59.3%, 100% { transform: translateX(0) } }
-.inspect-flag { transform-box: fill-box; transform-origin: 100% 88.889%; transform: rotate(90deg); animation: inspect-flag 8s ease-in-out infinite }
-@keyframes inspect-flag { 0%, 81.25% { transform: rotate(0deg) } 88.75%, 94% { transform: rotate(90deg) } 100% { transform: rotate(0deg) } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
 .captions text { font: 600 16px system-ui, -apple-system, "Segoe UI", sans-serif }
 .captions .title { font: 700 20px system-ui, -apple-system, "Segoe UI", sans-serif }
@@ -24,7 +22,9 @@
 @keyframes inspect-at-queue { 0% { transform: translateY(0) } 5% { transform: translateY(0) } 9.375% { transform: translateY(-4px) } 13.75% { transform: translateY(0) } 100% { transform: translateY(0) } }
 .inspect-at-check { transform-box: fill-box; transform-origin: 50% 100%; animation: inspect-at-check 8s ease-in-out infinite }
 @keyframes inspect-at-check { 0% { opacity: 0 } 36.794% { opacity: 0 } 41.169% { opacity: 1 } 93.75% { opacity: 1 } 98.125% { opacity: 0 } 100% { opacity: 0 } }
-@media (prefers-reduced-motion: reduce) { .inspect-token, .inspect-at-queue, .inspect-at-check { animation: none !important } }
+.inspect-at-post-part { transform-box: view-box; transform-origin: 0 0; transform: translate(64px, 46px) rotate(90deg) translate(-64px, -46px); animation: inspect-at-post-part 8s ease-in-out infinite }
+@keyframes inspect-at-post-part { 0% { transform: translate(64px, 46px) rotate(0deg) translate(-64px, -46px) } 81.25% { transform: translate(64px, 46px) rotate(0deg) translate(-64px, -46px) } 88.75% { transform: translate(64px, 46px) rotate(90deg) translate(-64px, -46px) } 94% { transform: translate(64px, 46px) rotate(90deg) translate(-64px, -46px) } 100% { transform: translate(64px, 46px) rotate(0deg) translate(-64px, -46px) } }
+@media (prefers-reduced-motion: reduce) { .inspect-token, .inspect-at-queue, .inspect-at-check, .inspect-at-post-part { animation: none !important } }
 /* timeline:inspect end */
   </style>
   <g class="zone">
@@ -75,9 +75,9 @@
     <rect x="97" y="54" width="6" height="30" rx="3" fill="#8c9bb0"/>
     <rect x="100" y="54" width="3" height="30" rx="1.5" fill="#6d7c91"/>
     <rect x="25" y="68" width="78" height="4" rx="2" fill="#6d7c91"/>
-    <path d="M20 36H108C114.628 36 120 41.3724 120 48C120 54.6276 114.628 60 108 60H20C13.3724 60 8 54.6276 8 48C8 41.3724 13.3724 36 20 36Z" fill="#1f232b"/>
-    <path d="M20 36H108C114.075 36 119 40.9247 119 47C119 53.0753 114.075 58 108 58H20C13.9247 58 9 53.0753 9 47C9 40.9247 13.9247 36 20 36Z" fill="#2f3440"/>
-    <rect x="22" y="37.5" width="84" height="2" rx="1" fill="#4a505e"/>
+    <path d="M20 36H108C114.628 36 120 41.3724 120 48C120 54.6276 114.628 60 108 60H20C13.3724 60 8 54.6276 8 48C8 41.3724 13.3724 36 20 36Z" fill="#151519"/>
+    <path d="M20 36H108C114.075 36 119 40.9247 119 47C119 53.0753 114.075 58 108 58H20C13.9247 58 9 53.0753 9 47C9 40.9247 13.9247 36 20 36Z" fill="#26282d"/>
+    <rect x="22" y="37.5" width="84" height="2" rx="1" fill="#46464a"/>
     <rect x="14" y="41" width="100" height="12" rx="6" fill="#8c9bb0"/>
     <circle cx="26" cy="47" r="5.5" fill="#6d7c91"/><circle cx="26" cy="47" r="2" fill="#b7c3d3"/><circle cx="26" cy="43.5" r="1.2" fill="#b7c3d3"/>
     <circle cx="45" cy="47" r="5.5" fill="#6d7c91"/><circle cx="45" cy="47" r="2" fill="#b7c3d3"/><circle cx="45" cy="43.5" r="1.2" fill="#b7c3d3"/>
@@ -134,7 +134,7 @@
   <g class="body">
     <rect x="14" y="76" width="68" height="12" rx="6" fill="#343c4b"/>
     <rect x="14" y="76" width="68" height="10" rx="5" fill="#4a5568"/>
-    <rect x="18" y="77.5" width="60" height="2" rx="1" fill="#6d788c"/>
+    <rect x="18" y="77.5" width="60" height="2" rx="1" fill="#676c76"/>
     <rect x="26" y="70" width="44" height="6" rx="3" fill="#6d7c91"/>
     <rect x="26" y="70" width="44" height="5" rx="2.5" fill="#8c9bb0"/>
     <rect x="17" y="18" width="6" height="60" rx="3" fill="#8c9bb0"/>
@@ -144,7 +144,7 @@
     <g class="inspect-sweep">
       <rect x="56" y="14" width="12" height="12" rx="6" fill="#343c4b"/>
       <rect x="56" y="14" width="12" height="10" rx="5" fill="#4a5568"/>
-      <rect x="54" y="18" width="6" height="15" rx="3" fill="#2f3440" transform="rotate(43 57 25.5)"/>
+      <rect x="54" y="18" width="6" height="15" rx="3" fill="#26282d" transform="rotate(43 57 25.5)"/>
       <circle cx="43.5" cy="42" r="13" fill="#6d7c91"/>
       <circle cx="43.5" cy="40" r="13" fill="#8c9bb0"/>
       <rect x="37.5" y="29.5" width="12" height="2" rx="1" fill="#b7c3d3"/>
@@ -169,7 +169,7 @@
     <rect x="26" y="29" width="36" height="3" rx="1.5" fill="#b69ce0"/>
     <rect x="22" y="30" width="3" height="22" rx="1.5" fill="#6e4f9d"/>
     <rect x="17" y="38" width="4" height="8" rx="2" fill="#b69ce0"/>
-    <g class="inspect-flag">
+    <g class="inspect-at-post-part">
       <rect x="36" y="44" width="28" height="4" rx="2" fill="#2b8581"/>
       <rect x="32" y="30" width="14" height="18" rx="4" fill="#2b8581"/>
       <rect x="32" y="30" width="14" height="16" rx="4" fill="#3fa7a3"/>

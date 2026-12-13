@@ -6,7 +6,7 @@ Everything here was made with the skill's helper and checked with it. `fsp` belo
 
 | Folder | Holds |
 |---|---|
-| [`catalogue/`](catalogue/index.html) | 24 objects with their states (67 files), the contact sheet `index.html` and `digest.json`. The table below lists them. |
+| [`catalogue/`](catalogue/index.html) | 24 objects with their states (67 files), the contact sheet `index.html` and `digest.json`. The SVGs are a byte-identical copy of the starter catalogue shipped in `.claude/skills/flat-svg-pictures/assets/catalogue/` (a test holds them equal); change that one first. The table below lists them. |
 | [`explainer/`](explainer/) | Five animated explainers, each with its story timeline (`<name>.timeline.json`) and `digest.json`; the table below lists them. |
 | [`styles/`](styles/index.html) | One proof picture per named style, a second subject per style in `sketches/`, token swaps in `swaps/` (each style drawn with a neighbour's tokens), PNG captures and the timelines of the animated proofs. |
 | [`renders/`](renders/) | PNGs taken with `capture`: the contact sheet, each explainer at its arrival moments and its still pose (reduced motion, 2x), and the working gear and robot at 2x. |

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="gauge" data-state="idle" data-floor="88" data-origin="48">
+  <title>Gauge</title>
+  <desc>A dial meter on a stand whose needle shows how much of a limit is used.</desc>
+  <metadata>{"states": {"idle": {"moves": false, "sign": "", "look": "still, needle low"}, "working": {"moves": true, "sign": "", "look": "the needle swings up and settles back: 1.5 s per stroke, eased"}, "warning": {"moves": false, "sign": "warning", "look": "still, needle near the end of the dial, warning sign"}, "blocked": {"moves": false, "sign": "prohibit", "look": "still, needle low, prohibit sign"}}}</metadata>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="21" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="44" y="58" width="8" height="23" rx="4" fill="#8c9bb0"/>
+    <rect x="48" y="58" width="4" height="23" rx="2" fill="#6d7c91"/>
+    <rect x="30" y="80" width="36" height="8" rx="4" fill="#343c4b"/>
+    <rect x="30" y="80" width="36" height="6" rx="3" fill="#4a5568"/>
+    <rect x="33" y="81.5" width="30" height="2" rx="1" fill="#676c76"/>
+    <circle cx="48" cy="42" r="27" fill="#343c4b"/>
+    <circle cx="48" cy="40" r="27" fill="#4a5568"/>
+    <rect x="38" y="15.5" width="20" height="3" rx="1.5" fill="#676c76"/>
+    <circle cx="48" cy="40" r="21" fill="#c9cfd8"/>
+    <circle cx="48" cy="39" r="20" fill="#eef0f3"/>
+    <rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(-120 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(-80 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(-40 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(0 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(40 48 40)"/><rect x="47" y="22" width="2" height="5" rx="1" fill="#4a5568" transform="rotate(80 48 40)"/><rect x="46.5" y="21" width="3" height="7" rx="1.5" fill="#343c4b" transform="rotate(120 48 40)"/>
+    <g><rect x="46" y="21" width="4" height="25" rx="2" fill="#6e4f9d" transform="rotate(-75 48 40)"/><rect x="46" y="21" width="4" height="22" rx="2" fill="#8e6bbf" transform="rotate(-75 48 40)"/></g>
+    <circle cx="48" cy="40" r="4.5" fill="#343c4b"/>
+    <circle cx="48" cy="40" r="1.8" fill="#b69ce0"/>
+  </g>
+</svg>

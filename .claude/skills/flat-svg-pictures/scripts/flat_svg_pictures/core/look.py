@@ -54,7 +54,7 @@ def measure(document: str, tokens: Mapping[str, str], pack: StylePack = FLAT,
     # Touching shapes of one colour read as one region of one material, not as two neighbours to tell apart.
     distinct = [pair for pair in contacts if pair['delta_e'] > 0]
     contrast = min((pair['delta_e'] for pair in distinct), default=None)
-    motion = look_motion.inspect(root, shapes, plan, canvas)
+    motion = look_motion.inspect(root, shapes, plan, canvas, pack.limits.max_motion_hz)
     limits = pack.limits
     measures = [Measure('geometry', float(len(problems)), 0, 0, not problems, detail='; '.join(problems)),
                 Measure('delta_e', contrast, limits.min_delta_e, None,

@@ -11,6 +11,6 @@
     <g class="spin"><circle cx="60.00" cy="40.00" r="3" fill="#6d7c91"/><circle cx="48.00" cy="52.00" r="3" fill="#6d7c91"/><circle cx="36.00" cy="40.00" r="3" fill="#6d7c91"/><circle cx="48.00" cy="28.00" r="3" fill="#6d7c91"/><circle cx="48" cy="40" r="6" fill="#4a5568"/><circle cx="48" cy="40" r="2.2" fill="#b7c3d3"/></g>
     <rect x="20" y="62" width="56" height="26" rx="4" fill="#343c4b"/>
     <rect x="20" y="62" width="56" height="23" rx="4" fill="#4a5568"/>
-    <rect x="24" y="65" width="48" height="3" rx="1.5" fill="#6d788c"/>
+    <rect x="24" y="65" width="48" height="3" rx="1.5" fill="#676c76"/>
   </g>
 </svg>

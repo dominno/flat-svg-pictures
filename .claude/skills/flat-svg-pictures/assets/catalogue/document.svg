@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="document" data-state="idle" data-floor="88" data-origin="48">
+  <title>Document</title>
+  <desc>A sheet of paper with lines of writing and a folded corner, clipped to a small stand.</desc>
+  <metadata>{"states": {"idle": {"moves": false, "sign": "", "look": "still: a sheet with line bars on a wooden clipboard"}, "blocked": {"moves": false, "sign": "prohibit", "look": "still, prohibit sign"}, "unknown": {"moves": false, "sign": "unknown", "look": "grey board on hatching, faded bars, unknown sign"}}}</metadata>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="22" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <rect x="30" y="80" width="36" height="8" rx="4" fill="#343c4b"/>
+    <rect x="30" y="80" width="36" height="6" rx="3" fill="#4a5568"/>
+    <rect x="24" y="12" width="48" height="72" rx="6" fill="#a67a45"/>
+    <rect x="24" y="12" width="48" height="69" rx="6" fill="#c99a62"/>
+    <rect x="28" y="15" width="10" height="3" rx="1.5" fill="#e3bf8f"/>
+    <rect x="58" y="15" width="10" height="3" rx="1.5" fill="#e3bf8f"/>
+    <path d="M35 22H57L67 32V72Q67 78 61 78H35Q29 78 29 72V28Q29 22 35 22Z" fill="#c9cfd8"/>
+    <path d="M35 22H57L67 32V69Q67 75 61 75H35Q29 75 29 69V28Q29 22 35 22Z" fill="#eef0f3"/>
+    <rect x="33" y="24" width="18" height="3" rx="1.5" fill="#ffffff"/>
+    <path d="M57 22V29Q57 32 60 32H67Z" fill="#c9cfd8"/>
+    <rect x="35" y="31" width="16" height="4" rx="2" fill="#676c76"/>
+    <rect x="35" y="41" width="26" height="3" rx="1.5" fill="#8c9bb0"/>
+    <rect x="35" y="48" width="26" height="3" rx="1.5" fill="#8c9bb0"/>
+    <rect x="35" y="55" width="22" height="3" rx="1.5" fill="#8c9bb0"/>
+    <rect x="35" y="62" width="15" height="3" rx="1.5" fill="#8c9bb0"/>
+    <rect x="38" y="8" width="20" height="10" rx="5" fill="#6d7c91"/>
+    <rect x="38" y="8" width="20" height="8" rx="4" fill="#8c9bb0"/>
+    <rect x="42" y="9.5" width="12" height="2" rx="1" fill="#b7c3d3"/>
+  </g>
+</svg>

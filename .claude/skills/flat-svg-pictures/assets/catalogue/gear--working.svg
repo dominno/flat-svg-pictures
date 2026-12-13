@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" data-object="gear" data-state="working" data-floor="88" data-origin="48">
+  <title>Gear</title>
+  <desc>A gear wheel on a plinth: a machine that turns while it works.</desc>
+  <style>.spin { transform-box: fill-box; transform-origin: center; animation: spin 6s linear infinite } @keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } } @media (prefers-reduced-motion: reduce) { * { animation: none !important } }</style>
+  <g class="shadow"><ellipse cx="48" cy="88" rx="31" ry="3" fill="#1d243029"/></g>
+  <g class="body">
+    <g class="spin"><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(0 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(45 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(90 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(135 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(180 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(225 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(270 48 40)"/><rect x="44" y="14" width="8" height="12" rx="4" fill="#8c9bb0" transform="rotate(315 48 40)"/></g>
+    <circle cx="48" cy="42" r="20" fill="#6d7c91"/>
+    <circle cx="48" cy="40" r="20" fill="#8c9bb0"/>
+    <rect x="41" y="23" width="14" height="3" rx="1.5" fill="#b7c3d3"/>
+    <g class="spin"><circle cx="60.00" cy="40.00" r="3" fill="#6d7c91"/><circle cx="48.00" cy="52.00" r="3" fill="#6d7c91"/><circle cx="36.00" cy="40.00" r="3" fill="#6d7c91"/><circle cx="48.00" cy="28.00" r="3" fill="#6d7c91"/><circle cx="48" cy="40" r="6" fill="#4a5568"/><circle cx="48" cy="40" r="2.2" fill="#b7c3d3"/></g>
+    <rect x="20" y="62" width="56" height="26" rx="4" fill="#343c4b"/>
+    <rect x="20" y="62" width="56" height="23" rx="4" fill="#4a5568"/>
+    <rect x="24" y="65" width="48" height="3" rx="1.5" fill="#676c76"/>
+  </g>
+</svg>

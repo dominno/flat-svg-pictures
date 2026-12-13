@@ -16,6 +16,8 @@ from . import iso_cmd
 from . import paper_cmd
 from . import strip_cmd
 from . import look_cmd
+from . import palette_cmd
+from . import catalogue_cmd
 # add-command: imports
 
 COMMANDS = (
@@ -32,5 +34,7 @@ COMMANDS = (
     paper_cmd,
     strip_cmd,
     look_cmd,
+    palette_cmd,
+    catalogue_cmd,
     # add-command: commands
 )

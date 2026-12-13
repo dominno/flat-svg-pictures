@@ -43,7 +43,7 @@ def _animation(path: str, line: int, animation: css.Animation, frames: Dict[str,
             animation.selector, animation.name))]
     found = []
     # A rule that declares no duration (it comes from another rule, or nowhere) is not checkable here: skip the rate.
-    shortest = _shortest_stroke(stops, animation.duration) if animation.timed else float('inf')
+    shortest = shortest_stroke(stops, animation.duration) if animation.timed else float('inf')
     minimum = 1 / pack.limits.max_motion_hz
     if shortest < minimum - 1e-9:
         found.append(Finding(path, line, 'rate', '{} ({}): a stroke of {:.2f} s is faster than {:g} Hz; make each '
@@ -56,7 +56,7 @@ def _animation(path: str, line: int, animation: css.Animation, frames: Dict[str,
     return found
 
 
-def _shortest_stroke(stops: List[css.Stop], duration: float) -> float:
+def shortest_stroke(stops: List[css.Stop], duration: float) -> float:
     """The shortest time between two stops whose values differ (a hold is not a stroke), or the duration."""
     shortest = duration
     for before, after in zip(stops, stops[1:]):

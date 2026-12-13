@@ -19,9 +19,12 @@ to the current folder.
 | `digest <folder> [--input <file>]... [--write] [--tokens <file>] [--style <slug>] [--timeline <spec>] [--json]` | With `--write`, records the sha256 of the folder's `.svg`, `.html`, `.css` and `.png` files and of the inputs; without, reports CURRENT, STALE, CHANGED or MISSING (exit 1 unless CURRENT) | with `--write`, writes `<folder>/digest.json` |
 | `capture <file> --out <png> [--at <s> \| --range <a:b:step>] [--scale <k>] [--reduced-motion] [--json]` | Writes a PNG of an `.svg` or `.html` file with every animation paused at `--at` seconds; needs Playwright with Chromium, else exits 1 with "not run" | writes the PNG |
 | `strip <frames...> --out <html> [--title <text>] [--json]` | Lays PNG frames on the existing sheet page at 1x and 2x, in argument order | writes HTML with relative image sources |
-| `look <file or folder> --tokens <file> [--style <slug>] [--timeline <spec>] [--json]` | Measures source geometry, token contrast and timeline evidence; exits 1 if any measure fails, including a contrast warning | no |
+| `look <file or folder> --tokens <file> [--style <slug>] [--timeline <spec>] [--json]` | Measures source geometry, token contrast and motion evidence (a timeline plan, looping or one-shot, or an object state file's own loops); exits 1 if any measure fails, including a contrast warning | no |
 | `iso <scene.json> --out <fragment> [--tokens <file>] [--json]` | Builds isometric boxes, footprint prisms, faceted cylinders and stratified stacks as depth-sorted polygons | writes a `<g>` SVG fragment |
 | `paper --seed <int> --w <px> --h <px> --kind grain\|halftone-bands\|fibres --out <svg> [--tokens <file>] [--json]` | Generates one seeded paper group in a standalone SVG | writes one new `.svg`; never overwrites |
+| `palette <tokens.css> [--min <dE>] [--json]` | Lists material bases closer than `--min` (default 20 Delta E), tones of different materials closer than 8, and material bases within 20 of a sign colour; exits 1 when it lists a pair | no |
+| `catalogue list [--json]` | Lists each object of the starter catalogue shipped in the skill (`assets/catalogue`): name, title, canvas, states and desc | no |
+| `catalogue add <name>... --dir <folder> [--tokens <file>] [--force] [--json]` | Copies the named objects' base and state files into a project catalogue; with `--tokens`, recolours each colour by token name to the project's values | writes the object files; never overwrites without `--force` |
 <!-- add-command: rows -->
 
 ## new-object
@@ -101,7 +104,16 @@ The spec fields are in [animation](animation.md#the-story-timeline). Refused (ex
 to 60 s, fewer than 2 or more than 6 stations, repeated station ids, an unknown reaction, a fade under 1/3 s, first
 or last dwell shorter than the fade, a leg shorter than 1/3 s, two stations in a row at one point, `--into` without
 both markers. `--json` prints `name`, `duration`, `arrivals` (`id`, `arrive`, `leave` in seconds, `arrive_pct`),
-`stops`, `written` and `css`.
+`stops`, `written`, `css` and `loop`.
+
+Part reactions (`turn`, `lift`, `press`, on a station or in a `parts` list) and one-shot plans (`"loop": false`) are
+described in [moving a part](animation.md#moving-a-part-turn-lift-press) and
+[one-shot state changes](animation.md#one-shot-state-changes). Also refused (exit 4): a missing or zero `angle`, a
+missing `origin`, a `lift` with neither `dx` nor `dy`, a `depth` <= 0, `move` or `back` under 1/3 s, a part that
+returns after the loop's end or lands after a one-shot's duration, `hold` or `back` on a one-shot `turn`/`lift`, a mark
+that lands after `end`, unknown part parameters, part parameters on `pulse`/`bob`/`appear`/`none`, a non-boolean
+`loop`, `"loop": false` with stations, more than 12 `@keyframes` together, and with `--into` a part or mark class that
+no element carries or that sits on an element with a `transform` attribute (checked before writing).
 
 A `draw` list adds ordered one-shot path reveals, and may replace `stations` entirely. See
 [Drawing on](animation.md#drawing-on). Invalid draw times, overlapping entries, repeated IDs and a combined
@@ -228,6 +240,56 @@ Null contrast means there were no touching pairs; null loop difference means no 
 ```sh
 fsp look view.svg --tokens tokens.css --timeline trip.json --json
 fsp digest output --write --tokens tokens.css --timeline trip.json
+```
+
+## palette
+
+Reads a CSS or JSON token file (the `--tokens` kinds) and measures CIE76 Delta E, the same measure as `look`'s
+`delta_e`, over opaque colours only. A material is a name with `-shade` and `-light` beside it; a sign colour is a
+`sign-*` name other than `sign-ink`. It lists three kinds of pair, nearest first:
+
+| Kind | Pair | Listed below |
+|---|---|---|
+| `material` | the bases of two materials | `--min` (default 20) |
+| `tone` | a shade or light of one material and any tone of another (they meet where two parts touch) | 8, the flat pack's `look` contrast |
+| `sign` | a material base and a sign colour | 20 |
+
+Exit `0` when nothing is listed, `1` when a pair is listed, `4` when the file has no material or `--min` is not
+above 0 and at most 200. `--json` prints `ok`, `minimum`, `tone_minimum`, `sign_minimum`, `materials`, `signs` and
+`pairs` (each `kind`, `first`, `second`, `first_value`, `second_value`, `delta_e`, `minimum`). The starter palette
+lists two pairs on purpose; [style](style.md#tokens) says why.
+
+```sh
+fsp palette tokens.css
+fsp palette tokens.css --min 25 --json
+```
+
+## catalogue
+
+The skill ships a starter catalogue in `assets/catalogue`: 24 objects with their states (67 files), drawn in the
+starter palette `assets/tokens.css`. The list is in [objects](objects.md#starter-catalogue).
+
+`catalogue list` prints one line per object, `<name> "<title>" <W>x<H> floor <y> origin <x> [<states>]: <desc>`;
+`--json` prints `ok` and `objects` (each `name`, `title`, `desc`, `canvas` as width, height, floor y and origin x,
+`states` with the base file's first, and `files`).
+
+`catalogue add` copies each named object's base file and every state file into `--dir` (created when missing).
+
+| Option | Default | Meaning |
+|---|---|---|
+| `<name>...` | required | one or more shipped objects |
+| `--dir` | required | the project catalogue folder |
+| `--tokens` | none: copy unchanged | the project token file (CSS or JSON). Each colour literal is mapped to the starter token whose value it is, then written as that token's value in this file. A value two starter tokens share (`paper-light` and `sign-ink` are both `#ffffff`) is settled by where it is drawn: inside `<g class="sign">` by the `sign-` token, elsewhere by the other |
+| `--force` | off | replace files that already exist |
+
+Refused (exit 4), before any file is written: an unknown name (the message names close ones); a colour that is no
+starter token's value, or that still matches several tokens; tokens the project file lacks (all named at once); files
+that already exist, without `--force` (all named). Lint the result with the project's tokens afterwards.
+
+```sh
+fsp catalogue list
+fsp catalogue add lamp crate robot --dir pictures/catalogue --tokens design/tokens.css
+fsp lint pictures/catalogue --tokens design/tokens.css
 ```
 
 ## Exit codes

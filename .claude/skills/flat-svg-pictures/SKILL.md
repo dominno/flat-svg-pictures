@@ -42,16 +42,20 @@ frame you did not capture. Frames need `python3 -m pip install playwright && pyt
 Find the project's design tokens (a CSS file with custom properties, or a JSON token file). If there are none, copy
 `<skill>/assets/tokens.css` into the project and tell the user which values to change. Every colour in a picture is a
 token value: a material is `<name>`, `<name>-shade`, `<name>-light`; signs are `sign-<kind>` plus `sign-ink`;
-`shadow` and `veil` are the only translucent tokens. Material hues stay away from sign hues. [Style](references/style.md)
+`shadow` and `veil` are the only translucent tokens. Material hues stay away from sign hues: `fsp palette <tokens>`
+lists material pairs and sign hues that sit too close. [Style](references/style.md)
 
 ## 2. Find the mechanism, then the objects
 
 1. Write one sentence: *what moves where, and what decides?* Pick 3 to 6 actors, each a physical metaphor (a lamp
    for a status, a gate for a check, a crate for a unit of work, a robot for a worker). One reading direction.
    For a software system, a process or a set of rules, use the metaphor dictionary and the set rules in
-   [pictures of a system](references/infographics.md); the example catalogue already holds about two dozen such objects.
+   [pictures of a system](references/infographics.md).
 2. Write the **object inventory** before any layout: every object the picture needs, each marked **use** (exists in
-   the catalogue as it is), **improve** (exists; add a state or a part in its own file) or **new**.
+   the catalogue as it is), **improve** (exists; add a state or a part in its own file) or **new**. Check the
+   project catalogue and the starter catalogue shipped with the skill (`fsp catalogue list`: 24 objects such as
+   server, database, queue, gate, stamp, vault, key, gauge); `fsp catalogue add <name> ... --dir <catalogue>
+   --tokens <tokens>` copies a **use** object with its states, recoloured to the project's tokens.
 3. Never substitute a near miss: no generic box for a truck, no gear for a wrench, no line icon, no box with a word
    on it. A missing object is drawn and added to the catalogue. [Objects](references/objects.md)
 
@@ -88,7 +92,9 @@ Motion means "this is alive now", never decoration. Frame 0 is the still pose an
 itself. [Animation](references/animation.md)
 
 1. Write a timeline spec: the token that travels, the stations it visits (x, y on the floor line, dwell seconds),
-   and how each station reacts when it arrives (`pulse`, `bob`, `appear`, `none`).
+   and how each station reacts when it arrives: `pulse`, `bob`, `appear`, `none`, or a part of the station that
+   moves (`turn` a needle or an arm about a pivot, `lift` a part, `press` a stamp and leave its `mark`). A state
+   change that plays once and holds (a lock closing) is a one-shot spec with `"loop": false`.
 2. Put the markers `/* timeline:<name> begin */` and `/* timeline:<name> end */` in the view's `<style>`, then
    `fsp timeline <spec.json> --into <view.svg>`. It computes arrival times from the distances, writes eased keyframes
    in scene px for the token's unscaled wrapper (`class="<name>-token"`), one reaction per station

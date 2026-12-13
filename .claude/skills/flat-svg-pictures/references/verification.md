@@ -54,9 +54,21 @@ fail rather than receiving invented measurements. Look does not measure stroke-o
 For motion, the supplied timeline's generated block must occur unchanged in the SVG. Look checks its loop endpoints,
 then samples keyframe stop times and interval midpoints, applying generated opacity and wrapper transforms to subject
 geometry. The report lists sample count and blank times. This checks planned poses, not every rendered browser frame;
-CSS easing, transform origins, stroke reveals and full browser layout remain the frame rung's job. Additional animations
-outside the plan, inline animations, or an animated SVG without a plan fail `motion_evidence`. Drawing-only plans are
-one-shot sequences and have no loop measurement. A static SVG needs no plan and checks its single pose.
+CSS easing, transform origins, stroke reveals and full browser layout remain the frame rung's job. Part reactions
+(`turn`, `lift`, `press` and their marks) are part of the plan, and their poses are exact in px because the generator
+writes the pivot into the transform. Additional animations outside the plan, inline animations, or an animated view
+without a plan fail `motion_evidence` as "not run". Drawing-only plans are one-shot sequences and have no loop
+measurement. A one-shot plan (`"loop": false`) is sampled up to its end pose, which the forwards fill holds; it reports
+`timeline plan (one-shot)`, `end_time`, and no loop measure. A static SVG needs no plan and checks its single pose.
+
+An object state file (root `data-object`, for example `gear--working.svg`) with its own in-place motion needs no
+timeline: look samples each declared animation over its own duration (a looping one wraps, so a 1.6 s wave and a 6 s
+spin are both measured over 6 s), at every stop and interval midpoint. It reports `object loop: N animation(s) ...;
+fastest stroke S s (H Hz, max M Hz)` and `max_hz`. `loop_difference` counts unequal first and last keyframes of the
+looping animations (transforms compare as matrices, so a whole turn closes); `blank_frames` lists moments with no
+visible subject; `motion_evidence` fails when the fastest stroke is quicker than the pack's `max_motion_hz`, or when an
+animation names no timed `@keyframes` or a transform look cannot read ("not run"). Transform origins are not applied
+there either: a pivoting part is placed approximately, which is enough to find blank frames but not to judge the pose.
 
 Lint also checks **readtime** for captions revealed by timeline opacity keyframes. Each fully opaque hold must
 last `max(1.8, words / read_rate + read_pad)` seconds; defaults are 3 words/s and a 0.6 s pad. A finding identifies

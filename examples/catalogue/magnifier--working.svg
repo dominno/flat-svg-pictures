@@ -6,7 +6,7 @@
   <g class="body">
     <rect x="14" y="76" width="68" height="12" rx="6" fill="#343c4b"/>
     <rect x="14" y="76" width="68" height="10" rx="5" fill="#4a5568"/>
-    <rect x="18" y="77.5" width="60" height="2" rx="1" fill="#6d788c"/>
+    <rect x="18" y="77.5" width="60" height="2" rx="1" fill="#676c76"/>
     <rect x="26" y="70" width="44" height="6" rx="3" fill="#6d7c91"/>
     <rect x="26" y="70" width="44" height="5" rx="2.5" fill="#8c9bb0"/>
     <rect x="17" y="18" width="6" height="60" rx="3" fill="#8c9bb0"/>
@@ -16,7 +16,7 @@
     <g class="sweep">
       <rect x="56" y="14" width="12" height="12" rx="6" fill="#343c4b"/>
       <rect x="56" y="14" width="12" height="10" rx="5" fill="#4a5568"/>
-      <rect x="54" y="18" width="6" height="15" rx="3" fill="#2f3440" transform="rotate(43 57 25.5)"/>
+      <rect x="54" y="18" width="6" height="15" rx="3" fill="#26282d" transform="rotate(43 57 25.5)"/>
       <circle cx="43.5" cy="42" r="13" fill="#6d7c91"/>
       <circle cx="43.5" cy="40" r="13" fill="#8c9bb0"/>
       <rect x="37.5" y="29.5" width="12" height="2" rx="1" fill="#b7c3d3"/>
